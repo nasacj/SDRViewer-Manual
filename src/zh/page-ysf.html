@@ -1,17 +1,17 @@
 <!-- YSF 数字语音 | 在 Receiver 页面接收 Yaesu System Fusion：实时卡片、语音、位置罗盘，以及 RX History 里的记录。 -->
 <h1>YSF 数字语音（System Fusion）</h1>
-<p class="lede">System Fusion（简称 YSF 或 C4FM）是八重洲（Yaesu）电台的数字语音制式。SDRViewer 接收它的方式和 <a href="page-dstar.html">D-STAR</a> 完全一样：同一个 Digital 方式、同一张卡片、同一个 RX History。能听到语音，看到对方的呼号、电台 ID 和位置。目前支持 <b>DN</b> 和 <b>VW</b> 两种语音格式。</p>
+<p class="lede">System Fusion（简称 YSF 或 C4FM）是八重洲（Yaesu）电台的数字语音制式。SDRViewer 接收它的方式和 <a href="page-dstar.html">D-STAR</a> 完全一样：同一个 NFM/DIG 方式、同一张卡片、同一个 RX History。能听到语音，看到对方的呼号、电台 ID 和位置。目前支持 <b>DN</b> 和 <b>VW</b> 两种语音格式。</p>
 
 <h2>怎么开始收</h2>
 <ol class="steps">
 <li><strong>调到 YSF 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入频率，比如本地的 C4FM 直频或 YSF 中继的下行频率。</li>
-<li><strong>解调方式选 Digital</strong>点左边蓝色的方式按钮，选 <b>Digital</b>。D-STAR 和 YSF 不用分开选：两种信号各带校验，App 自己认出是哪一种。选 <b>NFM</b> 也一样：来了数字信号按钮会自动变成 Digital，来了模拟调频就变回 NFM 播出来，和八重洲车台的 AMS 一样。</li>
+<li><strong>解调方式选 NFM/DIG</strong>点左边蓝色的方式按钮，选 <b>NFM/DIG</b>。D-STAR、YSF 和 DMR 不用分开选：每种信号各带校验，App 自己认出是哪一种，按钮右上角的标签写着 <b>YSF</b>；来了模拟调频就照常播出来，和八重洲车台的 AMS 一样。</li>
 <li><strong>点播放，等人发射</strong>有人发射时，页面下方弹出卡片，扬声器里播放解码后的语音。</li>
 </ol>
 <div class="warn"><p><b>频率要准。</b>和 D-STAR 一样，接收机频率偏了就解不出来。使用前先完成<a href="connect.html">频率校准</a>；手持机离接收机太近（几米之内）信号过强也会解不出来。</p></div>
 
 <h2>收语音时弹出的卡片</h2>
-<figure class="phone"><img class="shot" src="img/ysf-card-voice.png" alt="Receiver 页面在 Digital 方式下，下方弹出一张 YSF 卡片"><figcaption>有人发射时，卡片出现在瀑布图下方；发射结束后停留几秒再消失。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/ysf-card-voice.png" alt="Receiver 页面在 NFM/DIG 方式下，下方弹出一张 YSF 卡片"><figcaption>有人发射时，卡片出现在瀑布图下方；发射结束后停留几秒再消失。</figcaption></figure>
 <div class="parts">
 <div class="part"><img src="img/ysf-card-gps.png" alt="带位置的 YSF 卡片"><div><b class="name">卡片上的内容</b>
 <p><b>第一行</b>：对方的呼号。左边的绿点和右上角的 RX 表示正在接收。</p>
@@ -35,6 +35,7 @@
 <p>对方电台没开 GPS，或者还没定到位，卡片就只有呼号、呼叫对象和发送格式三行，没有罗盘。语音照常播放。</p>
 
 <h3>没有呼号时</h3>
+<p>卡片上不显示“发给谁”：YSF 的通话几乎都是发给所有人的（目标栏是一串星号），八重洲电台自己也不显示这一项。只有对方指定了某个呼号或电台 ID 时，卡片上才多一行 <b>→</b> 写着对象；RX History 的详情里则会写“目标：所有人”。</p>
 <p>呼号所在的数据没通过校验（通常是信号太弱）时，发射期间不弹卡片，但语音仍然照常解码播放。发射结束后，这次通联以<b>（无呼号）</b>存进 RX History，可以回放。</p>
 
 <h2>RX History：收到过的通联</h2>

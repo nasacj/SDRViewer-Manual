@@ -5,13 +5,13 @@
 <h2>怎么开始收</h2>
 <ol class="steps">
 <li><strong>调到 D-STAR 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入频率，比如本地的 D-STAR 直频或中继的下行频率。</li>
-<li><strong>解调方式选 Digital</strong>点左边蓝色的方式按钮，选 <b>Digital</b>（八重洲的 <a href="page-ysf.html">System Fusion</a> 也在这个方式里一起接收）。选 <b>NFM</b> 也一样：来了 D-STAR 信号按钮会自动变成 Digital，信号结束再变回 NFM，同一频率上的模拟调频通话也照常播放。</li>
+<li><strong>解调方式选 NFM/DIG</strong>点左边蓝色的方式按钮，选 <b>NFM/DIG</b>（八重洲的 <a href="page-ysf.html">System Fusion</a> 和 <a href="page-dmr.html">DMR</a> 也在这个方式里一起接收）。来了 D-STAR 信号，按钮右上角出现 <b>D-STAR</b> 标签；同一频率上的模拟调频通话也照常播放。</li>
 <li><strong>点播放，等人发射</strong>有人发射时，页面下方会弹出一张卡片，扬声器里播放解码后的语音。</li>
 </ol>
 <div class="warn"><p><b>频率要准。</b>D-STAR 的信道只有 6.25 kHz 宽，接收机的频率偏一点就完全解不出来。使用前先完成<a href="connect.html">频率校准</a>。另外手持机离接收机太近（几米之内）信号会过强，反而解不出来，拉开距离再试。</p></div>
 
 <h2>收语音时弹出的卡片</h2>
-<figure class="phone"><img class="shot" src="img/dstar-card-voice.png" alt="Receiver 页面在 DV 方式下，下方弹出一张 D-STAR 卡片"><figcaption>有人发射时，卡片出现在瀑布图下方；发射结束后停留几秒再消失。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/dstar-card-voice.png" alt="Receiver 页面在 NFM/DIG 方式下，下方弹出一张 D-STAR 卡片"><figcaption>有人发射时，卡片出现在瀑布图下方；发射结束后停留几秒再消失。</figcaption></figure>
 <div class="parts">
 <div class="part"><img src="img/dstar-card-only.png" alt="D-STAR 卡片的内容"><div><b class="name">卡片上的内容</b>
 <p><b>第一行</b>：对方的呼号和后缀（通常是机型，如 ID52）。左边的绿点表示正在接收，右上角的 RX 同理。</p>

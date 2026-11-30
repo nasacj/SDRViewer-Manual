@@ -86,23 +86,22 @@
 <table>
 <tr><th>方式</th><th>用来收什么</th><th>典型频率</th></tr>
 <tr><td><b>WFM</b></td><td>FM 广播</td><td>87.5–108 MHz</td></tr>
-<tr><td><b>NFM</b></td><td>对讲机、业余无线电、海事、铁路等窄带调频通话</td><td>136–174 MHz、400–470 MHz</td></tr>
+<tr><td><b>NFM/DIG</b></td><td>对讲机、业余无线电、海事、铁路等窄带调频通话；D-STAR、System Fusion（YSF）和 DMR 数字语音也在这里，自动识别</td><td>136–174 MHz、400–470 MHz</td></tr>
 <tr><td><b>AM</b></td><td>航空管制通话</td><td>118–137 MHz</td></tr>
 <tr><td><b>USB / LSB</b></td><td>业余无线电和短波的单边带语音</td><td>144 MHz 附近的弱信号段等</td></tr>
 <tr><td><b>CW</b></td><td>莫尔斯电码</td><td>各业余波段的低端</td></tr>
-<tr><td><b>Digital</b></td><td>D-STAR、System Fusion（YSF）和 DMR 数字语音，自动识别</td><td>业余波段的 D-STAR、C4FM、DMR 频率和中继</td></tr>
 </table>
-<div class="note"><p><b>NFM 和 Digital 会自动互相切换。</b>像八重洲车台的 AMS 一样：在同一个频率上，来了 D-STAR、YSF 或 DMR 数字信号，按钮自动变成 <b>Digital</b>，播放数字语音并弹出卡片；数字信号结束，按钮变回 <b>NFM</b>，模拟调频通话照常播放。所以选这两个中的哪一个都可以，不需要事先知道对方用的是什么制式。没人说话时的底噪靠 <b>SQL</b> 挡住。</p></div>
+<div class="note"><p><b>NFM/DIG 同时收模拟和数字。</b>像八重洲车台的 AMS 一样：在同一个频率上，来了 D-STAR、YSF 或 DMR 数字信号，就播放数字语音并弹出卡片，按钮右上角出现一个小标签写着收到的制式（<b>D-STAR</b>、<b>YSF</b> 或 <b>DMR</b>），频率下面的小字也会写上；数字信号结束，标签消失，模拟调频通话照常播放。按钮上的字始终是 <b>NFM/DIG</b>，不会自己变。不需要事先知道对方用的是什么制式。没人说话时的底噪靠 <b>SQL</b> 挡住。</p></div>
 <p>选错了方式不会损坏任何东西，只是听起来不对：调频信号用 AM 听是很小的失真声，AM 信号用 NFM 听是沙沙声。换一个试试就知道了。</p>
 
 <h2>D-STAR 数字语音</h2>
-<p>把方式选成 <b>Digital</b> 并调到 D-STAR 的频率，就能听到数字语音，看到对方的呼号、留言、位置，还能收图片；收到的通联都记在右上角时钟图标的 <b>RX History</b> 里。这部分内容比较多，单独写了一篇：<a href="page-dstar.html">D-STAR 数字语音 →</a>。八重洲的 System Fusion 和 DMR 也在同一个方式里接收：<a href="page-ysf.html">YSF 数字语音 →</a>、<a href="page-dmr.html">DMR 数字语音 →</a></p>
+<p>方式选 <b>NFM/DIG</b> 并调到 D-STAR 的频率，就能听到数字语音，看到对方的呼号、留言、位置，还能收图片；收到的通联都记在右上角时钟图标的 <b>RX History</b> 里。这部分内容比较多，单独写了一篇：<a href="page-dstar.html">D-STAR 数字语音 →</a>。八重洲的 System Fusion 和 DMR 也在同一个方式里接收：<a href="page-ysf.html">YSF 数字语音 →</a>、<a href="page-dmr.html">DMR 数字语音 →</a></p>
 
 <h2>设置里和这一页有关的项</h2>
 <table>
 <tr><th>设置项</th><th>作用</th></tr>
 <tr><td><b>Sample rate</b></td><td>采样率，决定瀑布图一次能看到多宽。1.024 MSPS 对网络要求低，适合日常用；2.4 MSPS 能看到 2.4 MHz 宽，适合找信号，但需要更好的 Wi-Fi。</td></tr>
-<tr><td><b>Waterfall</b></td><td><b>Station</b>：正在听的频率始终在画面中间。<b>Whole band</b>：画面固定显示接收机收到的整段频谱，标记在上面移动。</td></tr>
+<tr><td><b>Waterfall</b></td><td><b>Whole band</b>（默认）：画面固定显示接收机收到的整段频谱，标记在上面移动。<b>Station</b>：正在听的频率始终在画面中间。</td></tr>
 <tr><td><b>Crystal error</b></td><td>频率校准，在接收机的编辑页里，见<a href="connect.html">在 App 里连接</a>。</td></tr>
 </table>
 
@@ -125,11 +124,12 @@
 <p>频率数字右边的圆点就是录音按钮，在不同方式下作用不同：</p>
 <table>
 <tr><th>方式</th><th>按钮</th><th>怎么录</th></tr>
-<tr><td><b>NFM / Digital</b></td><td>红色实心圆，下面写 <b>AUTO REC</b></td><td>自动录：静噪每打开一次（有人按下发射），就录成 RX History 里的一条。短于半秒的毛刺不录；10 秒内静噪开开关关 4 次以上（静噪设得太低在抖），会暂停录音，等它安静下来再恢复。自动录音默认关闭，点一下打开，再点关掉。</td></tr>
+<tr><td><b>NFM/DIG</b></td><td>红色实心圆，下面写 <b>AUTO REC</b></td><td>自动录：静噪每打开一次（有人按下发射），就录成 RX History 里的一条。短于半秒的毛刺不录；10 秒内静噪开开关关 4 次以上（静噪设得太低在抖），会暂停录音，等它安静下来再恢复。自动录音默认关闭，点一下打开，再点关掉。</td></tr>
 <tr><td><b>WFM</b></td><td>空心圆</td><td>手动录：广播电台从不停播，没法按“一次发射”切分，所以播放时点一下开始录，再点一下停止。录的是立体声。</td></tr>
 </table>
 <p>只有打开了 <b>SQL</b> 才会自动录——静噪关着时听到的是一直不停的底噪，那不是一次发射。数字语音（D-STAR、YSF、DMR）本来就单独记录，带着呼号，所以不会再录成一条模拟录音。</p>
 <p>录音占用的空间在设置的 <b>Recording</b> 一栏里设上限（默认 2 GB），超过后从最旧的记录开始删，数字记录也算在内。</p>
+<p>Receiver 页面的 RX History 只列这一页收到的记录；ATC 页面的录音只在 ATC 页面自己的 RX History 里。</p>
 
 <div class="pager">
 <a href="page-radio.html"><small>上一篇</small>Radio 收音机</a>

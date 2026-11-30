@@ -22,9 +22,15 @@
 <div class="part"><img src="img/radio-part-stations.png" alt="电台卡片"><div><b class="name">电台卡片</b><p>搜到的电台，左右滑动查看。<b>ST</b> 是立体声台，<b>MONO</b> 是单声道台，旁边的小格子是信号强弱。点一下播放，长按可以改名。</p></div></div>
 <div class="part"><img src="img/radio-part-frequency.png" alt="频率和播放按钮"><div><b class="name">频率和播放按钮</b><p>大号数字是当前频率，下面的小字是电台名（没有名字时显示频率）。左边的圆形按钮是播放 / 停止。</p></div></div>
 <div class="part"><img src="img/radio-part-stereo.png" alt="立体声按钮、左右声道电平"><div><b class="name">立体声和电平</b><p>左边的按钮点一下在 <b>AUTO / STEREO / MONO</b> 之间切换，下面的百分比是实际的立体声分离程度；信号弱、有沙沙声时切到 MONO 会干净很多。<b>L / R</b> 是左右声道的音量，<b>L−R</b> 是两个声道的差异（数值越接近 0 立体声感越强），<b>BUF</b> 是音频缓冲的占用，稳定在一个数值附近说明网络顺畅。</p></div></div>
-<div class="part"><img src="img/radio-part-spectrum.png" alt="频谱和瀑布图"><div><b class="name">频谱和瀑布图</b><p>当前频率附近的信号。上半部分是此刻的频谱，下半部分是随时间向下滚动的瀑布图，亮的竖条就是电台，中间的竖线是正在收听的频率。左上角的 <b>AUTO</b> 和 <b>CAL</b> 控制瀑布图的明暗：AUTO 自动调整，CAL 按当前的底噪重新校准一次。</p></div></div>
+<div class="part"><img src="img/radio-part-spectrum.png" alt="频谱和瀑布图"><div><b class="name">频谱和瀑布图</b><p>当前频率附近的信号。上半部分是此刻的频谱，下半部分是随时间向下滚动的瀑布图，亮的竖条就是电台，中间的竖线是正在收听的频率。左上角的 <b>AUTO</b> 和 <b>CAL</b> 控制瀑布图的明暗：AUTO 自动调整，CAL 按当前的底噪重新校准一次。右下角的 <b>2D / 3D</b> 切换立体显示，见下面。</p></div></div>
 <div class="part"><img src="img/radio-part-tuning.png" alt="调谐按钮和刻度盘"><div><b class="name">手动调台</b><p><b>‹ ›</b> 移动一个步进，<b>« »</b> 一次移动十个步进；中间的 <b>Step</b> 可以改步进大小（FM 广播用 100k）；拖动最下面的刻度盘可以连续调节。</p></div></div>
 </div>
+
+<h2>3D 频谱</h2>
+<p>点频谱窗口角上的 <b>2D / 3D</b> 切到 3D，思路来自八重洲的 3DSS：同样的频谱竖起来往后排，最新的一帧在最前面（黄色描边），越早的越往后、越暗，每一条竖线的高度是信号强度，颜色和瀑布图一样。上下拖动或捏合可以调节显示的电平范围，和 2D 时一样；低于这个范围底部的信号不画，所以背景噪声不会糊成一片。在 3D 里点一下，按最前面那一帧调谐。3D 只在 Radio 页面有：找弱信号、点着调台，2D 更好用。</p>
+
+<h2>设置</h2>
+<p>Radio 页面的设置（左上角齿轮）只有和收音机有关的三项：<b>Receiver</b>（用哪一台接收机）、<b>Waterfall</b>（默认 <b>Whole band</b>，画面固定显示整段频谱，标记在上面移动；<b>Station</b> 让正在听的频率始终在中间）和 <b>Sample rate</b>（采样率）。“我的位置”、DMR ID 和录音这些在 Receiver 页面的设置里。</p>
 
 <h2>给电台改名</h2>
 <p>电台默认显示频率。<b>长按</b>一个电台卡片，选 <b>Rename</b>，就可以写上它的名字，比如“音乐之声”。想恢复时长按选 <b>Use the original name</b>。</p>

@@ -1,11 +1,11 @@
 <!-- DMR 数字语音 | 在 Receiver 页面接收 DMR：时隙、色码、ID 和呼号，语音和 RX History。 -->
 <h1>DMR 数字语音</h1>
-<p class="lede">DMR（数字移动无线电）是摩托罗拉、海能达等手台和不少业余中继用的数字制式，一个频道分成两个时隙，可以同时跑两路通话。SDRViewer 接收它的方式和 <a href="page-dstar.html">D-STAR</a>、<a href="page-ysf.html">YSF</a> 一样：同一个 <b>Digital</b> 方式、同一张卡片、同一个 RX History，不用另选。</p>
+<p class="lede">DMR（数字移动无线电）是摩托罗拉、海能达等手台和不少业余中继用的数字制式，一个频道分成两个时隙，可以同时跑两路通话。SDRViewer 接收它的方式和 <a href="page-dstar.html">D-STAR</a>、<a href="page-ysf.html">YSF</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个 RX History，不用另选。</p>
 
 <h2>怎么开始收</h2>
 <ol class="steps">
 <li><strong>调到 DMR 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入频率，比如本地 DMR 中继的下行频率。</li>
-<li><strong>方式选 Digital 或 NFM</strong>两个都可以：来了 DMR 信号，按钮自动变成 <b>Digital</b> 并播放数字语音；信号结束变回 <b>NFM</b>。</li>
+<li><strong>方式选 NFM/DIG</strong>来了 DMR 信号，按钮右上角出现 <b>DMR</b> 标签并播放数字语音；信号结束标签消失，模拟调频照常播放。</li>
 <li><strong>点播放，等人发射</strong>有人发射时，页面下方弹出卡片，扬声器里播放解码后的语音。</li>
 </ol>
 <div class="warn"><p><b>频率要准。</b>和其它数字制式一样，接收机频率偏了就解不出来。使用前先完成<a href="connect.html">频率校准</a>。</p></div>

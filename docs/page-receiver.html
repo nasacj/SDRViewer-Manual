@@ -86,23 +86,22 @@
 <table>
 <tr><th>Mode</th><th>For</th><th>Typical frequencies</th></tr>
 <tr><td><b>WFM</b></td><td>FM broadcast</td><td>87.5–108 MHz</td></tr>
-<tr><td><b>NFM</b></td><td>Narrow FM voice: handhelds, amateur radio, marine, railways</td><td>136–174 MHz, 400–470 MHz</td></tr>
+<tr><td><b>NFM/DIG</b></td><td>Narrow FM voice: handhelds, amateur radio, marine, railways; and D-STAR, System Fusion (YSF) and DMR digital voice, recognised automatically</td><td>136–174 MHz, 400–470 MHz</td></tr>
 <tr><td><b>AM</b></td><td>Air traffic control voice</td><td>118–137 MHz</td></tr>
 <tr><td><b>USB / LSB</b></td><td>Single-sideband voice on the amateur and short-wave bands</td><td>The weak-signal segment near 144 MHz, among others</td></tr>
 <tr><td><b>CW</b></td><td>Morse code</td><td>The low end of the amateur bands</td></tr>
-<tr><td><b>Digital</b></td><td>D-STAR, System Fusion (YSF) and DMR digital voice, recognised automatically</td><td>D-STAR, C4FM and DMR simplex frequencies and repeaters</td></tr>
 </table>
-<div class="note"><p><b>NFM and Digital switch between each other by themselves.</b> As with the AMS on a Yaesu mobile: on one frequency, a D-STAR, YSF or DMR transmission turns the button to <b>Digital</b>, plays the digital voice and shows the card; when it ends the button turns back to <b>NFM</b> and analogue FM plays as usual. So either choice works, and you need not know in advance which mode a station uses. Between transmissions <b>SQL</b> keeps the hiss off.</p></div>
+<div class="note"><p><b>NFM/DIG receives analogue and digital together.</b> As with the AMS on a Yaesu mobile: on one frequency, a D-STAR, YSF or DMR transmission plays the digital voice and shows the card, and a small badge at the button's corner names what is on the air (<b>D-STAR</b>, <b>YSF</b> or <b>DMR</b>), as does the line under the frequency; when it ends the badge goes and analogue FM plays as usual. The button itself always reads <b>NFM/DIG</b>. You need not know in advance which mode a station uses. Between transmissions <b>SQL</b> keeps the hiss off.</p></div>
 <p>A wrong mode harms nothing; it just sounds wrong. FM heard in AM is faint and distorted, AM heard in NFM is hiss. Try another and you will know.</p>
 
 <h2>D-STAR digital voice</h2>
-<p>Choose <b>Digital</b> and tune to a D-STAR frequency to hear the voice, see the callsign, message and position, and receive pictures; everything received is kept in <b>RX History</b>, behind the clock at the top right. There is enough of it for a page of its own: <a href="page-dstar.html">D-STAR digital voice →</a>. Yaesu System Fusion and DMR are received in the same mode: <a href="page-ysf.html">YSF digital voice →</a>, <a href="page-dmr.html">DMR digital voice →</a></p>
+<p>Choose <b>NFM/DIG</b> and tune to a D-STAR frequency to hear the voice, see the callsign, message and position, and receive pictures; everything received is kept in <b>RX History</b>, behind the clock at the top right. There is enough of it for a page of its own: <a href="page-dstar.html">D-STAR digital voice →</a>. Yaesu System Fusion and DMR are received in the same mode: <a href="page-ysf.html">YSF digital voice →</a>, <a href="page-dmr.html">DMR digital voice →</a></p>
 
 <h2>Settings that matter on this page</h2>
 <table>
 <tr><th>Setting</th><th>What it does</th></tr>
 <tr><td><b>Sample rate</b></td><td>How wide a piece of spectrum the waterfall sees. 1.024 MSPS asks little of the network and suits everyday use; 2.4 MSPS shows 2.4 MHz at once, good for hunting, and wants better Wi-Fi.</td></tr>
-<tr><td><b>Waterfall</b></td><td><b>Station</b>: the frequency being heard stays in the middle. <b>Whole band</b>: the picture holds the whole piece of spectrum the receiver delivers and the marker moves across it.</td></tr>
+<tr><td><b>Waterfall</b></td><td><b>Whole band</b> (the default): the picture holds the whole piece of spectrum the receiver delivers and the marker moves across it. <b>Station</b>: the frequency being heard stays in the middle.</td></tr>
 <tr><td><b>Crystal error</b></td><td>Frequency calibration, in the receiver's editor; see <a href="connect.html">Connect in the app</a>.</td></tr>
 </table>
 
@@ -125,11 +124,12 @@
 <p>The dot right of the frequency is the record button, and what it does depends on the mode:</p>
 <table>
 <tr><th>Mode</th><th>Button</th><th>How it records</th></tr>
-<tr><td><b>NFM / Digital</b></td><td>Filled red dot, <b>AUTO REC</b> under it</td><td>By itself: each time the squelch opens — somebody keys up — what you hear becomes one row in RX History. Under half a second is a squelch blip and is not kept; a squelch that opens four times in ten seconds (set too low, flapping) pauses recording until it settles. Auto recording is off by default: tap to turn it on, and again to turn it off.</td></tr>
+<tr><td><b>NFM/DIG</b></td><td>Filled red dot, <b>AUTO REC</b> under it</td><td>By itself: each time the squelch opens — somebody keys up — what you hear becomes one row in RX History. Under half a second is a squelch blip and is not kept; a squelch that opens four times in ten seconds (set too low, flapping) pauses recording until it settles. Auto recording is off by default: tap to turn it on, and again to turn it off.</td></tr>
 <tr><td><b>WFM</b></td><td>Hollow dot</td><td>By hand: a station never stops, so there is no transmission to cut at. Tap while playing to start, tap again to stop. Recorded in stereo.</td></tr>
 </table>
 <p>Auto recording needs <b>SQL</b> on — with the squelch off you hear continuous hiss, which is not a transmission. Digital voice (D-STAR, YSF, DMR) is recorded on its own, with callsigns, so it is not recorded a second time as analogue.</p>
 <p>The space recordings may take is set in Settings under <b>Recording</b> (2 GB by default); past it the oldest records are deleted first, digital ones included.</p>
+<p>The Receiver page's RX History lists what this page received; the ATC page's recordings are in the ATC page's own RX History.</p>
 
 <div class="pager">
 <a href="page-radio.html"><small>Previous</small>Radio</a>
