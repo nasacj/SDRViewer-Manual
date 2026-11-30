@@ -27,10 +27,27 @@
 
 <h2>Tapping an aircraft</h2>
 <div class="pair">
-<figure class="phone"><img class="shot" src="img/adsb-card.png" alt="The card that appears when an aircraft is selected"><figcaption>Tap an aircraft: a card at the bottom.</figcaption></figure>
-<figure class="phone"><img class="shot" src="img/adsb-page.png" alt="The aircraft's full detail"><figcaption>Pull the card up: everything.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-card.png" alt="The card that appears when an aircraft is selected, with a small PFD on the right"><figcaption>Tap an aircraft: a card at the bottom, with the aircraft's own flight display on the right.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-page.png" alt="The aircraft's full detail: photo and every reading"><figcaption>Pull the card up: the photo and everything else.</figcaption></figure>
 </div>
-<p>The card has what is looked at most: how far and which way from you, altitude, speed, type. Pulled open it adds pressure and satellite altitude, vertical rate, track, position, the 24-bit address and how many messages were received. With a network connection it also looks up the <b>registration, the airline, the origin and destination</b>, and a photograph of the aircraft (the demonstration aircraft are invented, so there are none here).</p>
+<p>The left of the card shows how far away the aircraft is and in which direction, with the type and the 24-bit address beneath. When an online lookup finds the origin and destination, the distance cell becomes the route and how much of it has been flown. The right of the card is a <b>small PFD</b>, described below.</p>
+<p>Pulled open, the page shows the aircraft's <b>photo</b>, then pressure and satellite altitude, selected altitude, vertical rate, ground speed, track, position, the 24-bit address and how many messages were received. With a network connection it also looks up the <b>registration, the airline, the origin and destination</b>. Photos come from planespotters.net, credited to the photographer at the bottom left; tap one to open its page there. To show photos, put a web address or email in <b>Photo contact</b> in the ADS-B settings: planespotters asks every app for one. The aircraft and photo in these pictures are for demonstration.</p>
+
+<h3>The PFD on the card</h3>
+<div class="part"><img src="img/adsb-pfd.png" alt="The small PFD on the right of the card"><div><b class="name">The instruments the aircraft reports</b><p>A PFD (primary flight display) is the screen in front of each pilot. This one draws only what the aircraft actually broadcasts over ADS-B, in the places a real PFD puts it:</p></div></div>
+<table>
+<tr><th>Where</th><th>What</th><th>In the picture</th></tr>
+<tr><td>Left tape</td><td><b>Ground speed</b> (GS), the speed over the ground. Not airspeed: the two differ by the wind, and ADS-B does not usually send airspeed</td><td>352 km/h</td></tr>
+<tr><td>Right tape</td><td><b>Pressure altitude</b>, the current reading in the box</td><td>846 m</td></tr>
+<tr><td>Cyan figure, top right</td><td><b>Selected altitude</b>: the target the crew dialled into the autopilot. The magenta mark on the tape is where it lies, parked at the end of the tape when it is out of view. It is not the controller's cleared level, though it usually matches</td><td>1524 m (5000 ft)</td></tr>
+<tr><td>Cyan figure, bottom right</td><td><b>Barometric setting</b>, in hPa. Shows <b>STD</b> when set to standard pressure above the transition altitude</td><td>1018</td></tr>
+<tr><td>Thin strip, far right</td><td><b>Vertical speed</b>: the needle points up when climbing, down when descending. The scale is compressed, with the middle half covering the first 1000 ft/min</td><td>climbing about 600 ft/min</td></tr>
+<tr><td>Bottom</td><td><b>Track</b> (TRK): the direction the aircraft is actually moving. Not the heading: with a crosswind the nose points elsewhere</td><td>343°</td></tr>
+<tr><td>Top line</td><td><b>Autopilot</b>: <b>AP</b> when engaged; <b>LNAV</b> following the route laterally, <b>APP</b> approach; <b>VNAV</b> following the route vertically, <b>ALT</b> altitude hold</td><td>AP, LNAV, VNAV</td></tr>
+</table>
+<p>Units follow <b>CN / ICAO</b> at the top of the page: km/h and metres, or knots and feet.</p>
+<p><b>The horizon in the middle does not move.</b> Pitch is not broadcast at all, and bank angle only in a reply to a ground radar's interrogation, which this app does not decode. So the horizon stays level as a frame for the tapes and says nothing about the aircraft's attitude. Videos online that "rebuild a PFD from ADS-B" with a moving horizon are estimating it from the track and speed.</p>
+<p>Selected altitude, barometric setting and the autopilot modes come from a separate message (target state and status) that <b>not every aircraft sends</b>; older equipment does not. For those the top line and the two cyan figures are empty, leaving altitude, ground speed, vertical speed and track.</p>
 
 <h2>The chart over the scope</h2>
 <p>Once an <a href="data-file.html">airspace data file</a> is imported, the <b>layers button</b> at the top right puts the chart over the scope a layer at a time. Everything at once is crowded, as the first picture shows; <b>turn on what you want to look at</b>. Each picture below has one layer on.</p>
