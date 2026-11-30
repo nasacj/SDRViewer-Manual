@@ -1,0 +1,88 @@
+<!-- AIS Ships | Receiving the Automatic Identification System: ships on a map, coloured by type; tap one for its name, destination, size and track. -->
+<h1>AIS Ships</h1>
+<p class="lede">AIS (the Automatic Identification System) is what ships broadcast, automatically and over and over, on two channels near 162 MHz: position, speed, course, name, callsign, type, size, draught and destination. Larger merchant ships must keep it on. SDRViewer receives both channels at once, draws every ship on a map coloured by type, and shows a ship's details and the track it has just sailed when you tap it.</p>
+
+<h2>Starting to receive</h2>
+<ol class="steps">
+<li><strong>Set up the receiver</strong>As for the other pages, the RTL-SDR plugs into a computer or Raspberry Pi running <code>rtl_tcp</code>; see <a href="connect.html">Connect in the app</a>. Put the antenna high, with a view of the water: AIS travels in straight lines, so a harbour, a riverbank or a rooftop works best.</li>
+<li><strong>Choose the receiver</strong>Tap the <b>gear</b> on the right of the map and pick a receiver (the same list the other pages use).</li>
+<li><strong>Tap play</strong>The blue play button on the right. It turns red while receiving, and the status line at the top shows how many messages have been decoded on channels <b>A</b> and <b>B</b>; both should rise.</li>
+</ol>
+<div class="warn"><p><b>Both channels at once.</b> AIS channel A is 161.975 MHz and channel B 162.025 MHz. The app tunes the receiver to 162.000 MHz between them at 1.536 MSPS and decodes both together, so there is no frequency to set. The gain is fixed at 40.2 dB (no automatic gain), and the frequency correction comes from the receiver's settings.</p></div>
+
+<h2>The map</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/ais-sat.png" alt="Ships in the port of Antwerp on satellite imagery"><figcaption>Satellite imagery: ships berthed and moving in the port of Antwerp.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/ais-dark.png" alt="Ships in the Scheldt estuary on the dark map"><figcaption>The dark map, zoomed out: traffic in the Scheldt estuary and the North Sea.</figcaption></figure>
+</div>
+<p>Each ship is drawn as:</p>
+<ul>
+<li>an <b>arrow</b> when under way, pointing where the bow points (or along its course when no heading is sent);</li>
+<li>a <b>dot</b> when stopped: at anchor, moored, aground, or below 1 knot;</li>
+<li>a <b>diamond</b> for an aid to navigation (an AIS buoy or beacon).</li>
+</ul>
+<p>Colours follow the ship type, as on the usual ship-tracking websites:</p>
+<table>
+<tr><th>Colour</th><th>Type</th></tr>
+<tr><td>Green</td><td>Cargo</td></tr>
+<tr><td>Red</td><td>Tanker</td></tr>
+<tr><td>Blue</td><td>Passenger</td></tr>
+<tr><td>Yellow</td><td>High speed craft</td></tr>
+<tr><td>Cyan</td><td>Tug / special craft: tugs, pilot boats, search and rescue, dredgers and the like</td></tr>
+<tr><td>Salmon</td><td>Fishing</td></tr>
+<tr><td>Magenta</td><td>Pleasure craft</td></tr>
+<tr><td>White</td><td>Aid to navigation</td></tr>
+<tr><td>Lavender</td><td>Base station</td></tr>
+<tr><td>Orange</td><td>SAR aircraft</td></tr>
+<tr><td>Grey</td><td>Type not known yet</td></tr>
+</table>
+<p>A ship's type, name and size come in a separate message that large ships send only every six minutes or so, so many ships are grey at first and take their colours over the next few minutes. Names appear under the icons where there is room. A ship not heard for 20 minutes leaves the map.</p>
+<p>The buttons on the right, top to bottom: <b>play / stop</b>; the <b>gear</b> (receiver); <b>zoom in / out</b>; <b>locate</b> (back to your position); and the <b>globe</b> (satellite imagery, shared with the ADS-B page). Turn the map with two fingers and a compass appears at the top right; tap it to put north back at the top. The green dot is you.</p>
+<figure class="phone"><img class="shot" src="img/ais-rotated.png" alt="The map turned, with the compass at the top right"><figcaption>Turned with two fingers: the compass appears at the top right.</figcaption></figure>
+
+<h2>Tapping a ship</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/ais-cargo.png" alt="The card of the container ship ITAL ORDINE"><figcaption>A cargo ship: destination, estimated arrival, size and draught.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/ais-tug.png" alt="The card and track of the tug UNION PANDA"><figcaption>A tug under way: the white line is the track it has just sailed.</figcaption></figure>
+</div>
+<p>Tap a ship and its card slides up from the bottom; the ship gets a thick white outline and its <b>track</b> is drawn (up to the last 500 positions heard). Close it with the × or by tapping open water. The card shows:</p>
+<table>
+<tr><th>Item</th><th>What it is</th></tr>
+<tr><td>First line</td><td>The flag of the flag state and the ship's name, or its MMSI when no name is known</td></tr>
+<tr><td>Second line</td><td>The type's colour and name, and the flag state, which comes from the first three digits of the MMSI (the MID)</td></tr>
+<tr><td><b>Status</b></td><td>Navigational status: under way using engine, at anchor, moored, restricted manoeuvrability, constrained by draught, engaged in fishing, under way sailing, aground and so on</td></tr>
+<tr><td><b>Speed</b></td><td>Speed and course over the ground</td></tr>
+<tr><td><b>Heading</b></td><td>Where the bow actually points; with a current or crosswind it differs from the course</td></tr>
+<tr><td><b>Destination</b></td><td>The destination and estimated time of arrival (ETA, UTC) the crew entered. Typed by hand, so the spelling varies and it may be out of date</td></tr>
+<tr><td><b>Size</b></td><td>Length × beam in metres, and draught</td></tr>
+<tr><td><b>MMSI</b></td><td>MMSI, callsign and IMO number</td></tr>
+<tr><td><b>From you</b></td><td>Distance and bearing from you (when your position is set)</td></tr>
+<tr><td><b>Position</b></td><td>Latitude and longitude</td></tr>
+<tr><td><b>Heard</b></td><td>How many messages, and how long ago the last one was</td></tr>
+</table>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/ais-tanker.png" alt="The card of the Dutch tanker FAHRENHEIT"><figcaption>A Dutch inland tanker: its destination is a European inland location code.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/ais-aton.png" alt="The card of the aid to navigation PERISKAL"><figcaption>An aid to navigation: a position and an MMSI, no speed or size.</figcaption></figure>
+</div>
+
+<h2>Finding a ship</h2>
+<p>The search field at the top takes a <b>ship name, MMSI or callsign</b>: names and callsigns match any part, MMSIs match from the start. Up to eight results are listed, each with its type colour; tap one and the map flies to it and opens its card.</p>
+<p>The status line under it: <b>AIS · 11,077 ships</b> is how many ships are on the map; while receiving it adds the message counts on channels <b>A</b> and <b>B</b> and the measured sample rate; otherwise it says Not receiving, Connecting… or what went wrong.</p>
+
+<h2>What is received</h2>
+<p>The app decodes class A position reports (types 1, 2 and 3), base stations (4 and 11), class A static and voyage data (5: name, callsign, IMO, type, size, draught, destination and ETA), SAR aircraft (9), class B positions and static data (18, 19 and 24; small craft and yachts usually carry class B) and aids to navigation (21). Other types are counted but not shown, about 4% of traffic.</p>
+<p><b>The log.</b> While receiving, every message is written as it arrives to a file on the phone (<code>Documents/AIS/ais-date-timeZ.nmea</code>), one standard <code>!AIVDM</code> sentence per line with the time it was heard. It can be seen in the Files app and opened with tools such as pyais and AIS-catcher. Logs older than 30 days, and the oldest ones once the folder passes 500 MB, are deleted automatically. <b>What is received stays on the phone; the app uploads it nowhere.</b></p>
+<p><b>It pauses in the background.</b> iOS lets an app keep running in the background only while it plays sound, which the AIS page does not, so receiving pauses when you leave the app and resumes when you come back, and a line under the status says which period was missed.</p>
+
+<h2>When something is not right</h2>
+<table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>A and B stay at 0</td><td>No ships nearby, or the antenna is too low or blocked. AIS reaches only ships within line of sight; the coast or a riverbank is best. Check the receiver's frequency calibration too</td></tr>
+<tr><td>Only one channel rises</td><td>The frequency is off and one channel has slid to the edge of its filter. Calibrate again</td></tr>
+<tr><td>Many ships are grey with no name</td><td>Their static messages have not arrived yet; give it a few minutes</td></tr>
+<tr><td>The map is blank</td><td>No offline map has been downloaded here. Turn on satellite imagery (the globe) while online</td></tr>
+<tr><td>The destination looks odd</td><td>The crew types it by hand in no fixed format; inland vessels often use location codes</td></tr>
+</table>
+
+<h2>The data in these pictures</h2>
+<p>The pictures on this page use the sample data that comes with pyais, an open-source AIS decoding library (MIT licence): a set of real AIS messages, mostly from around Rotterdam and Antwerp in the North Sea, with some from other waters. The map is centred on the port of Antwerp. AIS is broadcast openly by ships, so their names, callsigns and positions are public.</p>

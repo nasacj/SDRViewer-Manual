@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIS 船舶 · SDRViewer 使用手册</title>
+<meta name="description" content="接收船舶自动识别系统：地图上的船、按类型着色、点开看船名、目的港、尺寸和航迹。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="../page-ais.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<a href="start.html">需要准备什么</a>
+<h4>安装 rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">树莓派</a>
+<a href="bridge-bl618.html">BL618 无线小板</a>
+<h4>连接</h4>
+<a href="connect.html">在 App 里连接</a>
+<a href="troubleshoot.html">连不上怎么办</a>
+<h4>航图数据</h4>
+<a href="aip-import.html">直接导入各国 AIP</a>
+<a href="data-file.html">航图数据文件（JSON）</a>
+<h4>各页面说明</h4>
+<a href="pages.html">页面一览</a>
+<a href="page-radio.html">Radio 收音机</a>
+<a href="page-receiver.html">Receiver 接收机</a>
+<a href="page-dstar.html">D-STAR 数字语音</a>
+<a href="page-ysf.html">YSF 数字语音</a>
+<a href="page-dmr.html">DMR 数字语音</a>
+<a href="page-aviation.html">Aviation 航空数据链</a>
+<a href="page-atc.html">ATC 航空管制</a>
+<a href="page-aprs.html">APRS</a>
+<a class="on" href="page-ais.html">AIS 船舶</a>
+<a href="page-adsb.html">ADS-B 飞机</a>
+</nav>
+<main>
+<h1>AIS 船舶</h1>
+<p class="lede">AIS（船舶自动识别系统）是船舶在 162 MHz 附近两个频道上自动、反复广播的数字信号：船位、航速、航向、船名、呼号、船型、尺寸、吃水和目的港。大一些的商船都必须开着它。SDRViewer 同时收两个频道，把每条船画在地图上，按船型着色，点一下就能看到这条船的详细信息和它刚走过的航迹。</p>
+
+<h2>怎么开始收</h2>
+<ol class="steps">
+<li><strong>准备接收机</strong>和其它页面一样，RTL-SDR 接在运行 <code>rtl_tcp</code> 的电脑或树莓派上，见<a href="connect.html">在 App 里连接</a>。天线最好放高、放在能看到水面的地方：AIS 是直线传播，在港口或江边、楼顶效果最好。</li>
+<li><strong>选接收机</strong>点地图右边的<b>齿轮</b>，选用哪台接收机（和其它页面共用同一个列表）。</li>
+<li><strong>点播放</strong>右边蓝色的播放按钮。按钮变红表示正在接收，上面的状态行会显示 <b>A</b> 和 <b>B</b> 两个频道各解出了多少条报文，两个数字都应该在涨。</li>
+</ol>
+<div class="warn"><p><b>两个频道一次收。</b>AIS 的 A 频道是 161.975 MHz，B 频道是 162.025 MHz。App 把接收机调到两者中间的 162.000 MHz，采样率 1.536 MSPS，两个频道同时解码，不需要你设频率。增益固定在 40.2 dB（不用自动增益），频率校准值取自接收机设置。</p></div>
+
+<h2>地图</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/ais-sat.png" alt="卫星图上安特卫普港内的船"><figcaption>卫星图：安特卫普港里停着和进出的船。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/ais-dark.png" alt="深色底图上斯海尔德河口一带的船"><figcaption>深色底图，缩小看：斯海尔德河口和北海上的船流。</figcaption></figure>
+</div>
+<p>每条船画成一个图标：</p>
+<ul>
+<li><b>箭头</b>：在航行的船，箭头朝船头方向（没有船首向时按航迹方向）。</li>
+<li><b>圆点</b>：停着的船：锚泊、系泊、搁浅，或者航速低于 1 节。</li>
+<li><b>菱形</b>：航标（AIS 航标，比如浮标和灯桩）。</li>
+</ul>
+<p>颜色按船型分，和常见的船舶地图网站一致：</p>
+<table>
+<tr><th>颜色</th><th>类型</th></tr>
+<tr><td>绿</td><td>货船（Cargo）</td></tr>
+<tr><td>红</td><td>油轮（Tanker）</td></tr>
+<tr><td>蓝</td><td>客船（Passenger）</td></tr>
+<tr><td>黄</td><td>高速船（High speed craft）</td></tr>
+<tr><td>青</td><td>拖轮和工作船（Tug / special craft：拖轮、引航船、搜救船、疏浚船等）</td></tr>
+<tr><td>浅红</td><td>渔船（Fishing）</td></tr>
+<tr><td>品红</td><td>游艇（Pleasure craft）</td></tr>
+<tr><td>白</td><td>航标（Aid to navigation）</td></tr>
+<tr><td>淡紫</td><td>岸台（Base station）</td></tr>
+<tr><td>橙</td><td>搜救飞机（SAR aircraft）</td></tr>
+<tr><td>灰</td><td>类型还不知道</td></tr>
+</table>
+<p>船的类型、船名和尺寸在另一种报文里，大船每 6 分钟左右才发一次，所以刚开始收时很多船是灰色的，过几分钟就会陆续变色。地图上有地方时，图标下面会写船名。20 分钟没收到的船会从地图上消失。</p>
+<p>右边的按钮从上到下：<b>播放 / 停止</b>；<b>齿轮</b>（选接收机）；<b>放大 / 缩小</b>；<b>定位</b>（回到你的位置）；<b>地球</b>（卫星图开关，和 ADS-B 页面共用）。地图可以用两指旋转，转过之后右上角出现指北针，点一下回到正北朝上。绿色的圆点是你的位置。</p>
+<figure class="phone"><img class="shot" src="../img/ais-rotated.png" alt="旋转后的地图，右上角是指北针"><figcaption>两指旋转后，右上角出现指北针。</figcaption></figure>
+
+<h2>点一条船</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/ais-cargo.png" alt="集装箱船 ITAL ORDINE 的信息卡"><figcaption>货船：目的港、预计到达时间、尺寸和吃水。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/ais-tug.png" alt="拖船 UNION PANDA 的信息卡和航迹"><figcaption>正在航行的拖轮：白线是它刚走过的航迹。</figcaption></figure>
+</div>
+<p>点地图上的船，底部弹出它的信息卡，地图上用白色粗边框标出这条船，并画出它的<b>航迹</b>（最近收到的最多 500 个位置）。点卡片右上角的 × 或点空白的海面关闭。卡片上的内容：</p>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>第一行</td><td>船旗国的国旗和船名，没有船名时显示 MMSI</td></tr>
+<tr><td>第二行</td><td>船型颜色和名称、船旗国。船旗国是从 MMSI 的前三位（MID）查出来的</td></tr>
+<tr><td><b>Status</b></td><td>航行状态：机动航行（Under way using engine）、锚泊（At anchor）、系泊（Moored）、操纵受限、吃水受限、捕鱼、帆船航行、搁浅等</td></tr>
+<tr><td><b>Speed</b></td><td>对地航速（节）和对地航向</td></tr>
+<tr><td><b>Heading</b></td><td>船首向：船头实际朝哪。有水流或侧风时和航向不同</td></tr>
+<tr><td><b>Destination</b></td><td>船员填的目的港和预计到达时间（ETA，UTC）。这是手工填写的，写法五花八门，也可能没更新</td></tr>
+<tr><td><b>Size</b></td><td>船长 × 船宽（米），吃水（米）</td></tr>
+<tr><td><b>MMSI</b></td><td>MMSI 号码、呼号、IMO 编号</td></tr>
+<tr><td><b>From you</b></td><td>离你多远、在哪个方向（设了位置时才有）</td></tr>
+<tr><td><b>Position</b></td><td>纬度、经度</td></tr>
+<tr><td><b>Heard</b></td><td>一共收到多少条报文，最后一条是多久以前</td></tr>
+</table>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/ais-tanker.png" alt="荷兰油轮 FAHRENHEIT 的信息卡"><figcaption>荷兰的内河油轮：目的地一栏是欧洲内河用的地点代码。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/ais-aton.png" alt="航标 PERISKAL 的信息卡"><figcaption>航标：只有位置和 MMSI，没有航速和尺寸。</figcaption></figure>
+</div>
+
+<h2>找一条船</h2>
+<p>最上面的搜索框可以输入<b>船名、MMSI 或呼号</b>，船名和呼号匹配任意一部分，MMSI 从开头匹配。下面列出最多 8 个结果，每个前面有船型颜色，点一下地图飞过去并打开它的信息卡。</p>
+<p>搜索框下面的状态行：<b>AIS · 11,077 ships</b> 是地图上一共有多少条船；接收时后面是 <b>A</b>、<b>B</b> 两个频道的报文数和实际采样率；没在收时显示 Not receiving、Connecting… 或错误信息。</p>
+
+<h2>收到的报文</h2>
+<p>App 解码这些 AIS 报文：A 类船的位置报告（1、2、3 号）、岸台（4、11 号）、A 类船的静态和航次信息（5 号：船名、呼号、IMO、船型、尺寸、吃水、目的港、ETA）、搜救飞机（9 号）、B 类船的位置和静态信息（18、19、24 号，小船和游艇常用 B 类）、航标（21 号）。其它类型只计数不显示，大约占 4%。</p>
+<p><b>记录。</b>接收时，每条报文都实时写进手机里的一个文件（<code>Documents/AIS/ais-日期-时间Z.nmea</code>），一行一条，标准的 <code>!AIVDM</code> 格式，每行带收到的时间，可以在"文件" App 里看到，也能用 pyais、AIS-catcher 等工具打开。超过 30 天的记录、以及总量超过 500 MB 时最旧的记录会自动删除。<b>收到的数据只保存在手机里，App 不会上传到任何地方。</b></p>
+<p><b>切到后台会暂停。</b>iOS 只允许正在播放声音的 App 在后台继续运行，AIS 页面不播放声音，所以切出 App 时会暂停接收，回来时自动继续，状态行下面会写明暂停了哪段时间。</p>
+
+<h2>常见情况</h2>
+<table>
+<tr><th>现象</th><th>原因和办法</th></tr>
+<tr><td>A、B 的数字一直是 0</td><td>附近没有船，或天线位置太低、被楼挡住。AIS 只能收到视线范围内的船，海边和江边效果最好。也检查一下接收机的频率校准</td></tr>
+<tr><td>只有一个频道在涨</td><td>频率偏了，一个频道落到了滤波器边上。重新做一次频率校准</td></tr>
+<tr><td>很多船是灰色的，没有名字</td><td>还没收到它们的静态报文，等几分钟</td></tr>
+<tr><td>地图是空白的</td><td>这里没有下载离线地图。联网时打开卫星图（地球按钮）</td></tr>
+<tr><td>目的港写得很奇怪</td><td>目的港是船员手工输入的，没有统一格式，内河船常写地点代码</td></tr>
+</table>
+
+<h2>本页截图的数据</h2>
+<p>本页截图用的是开源 AIS 解码库 pyais 附带的样本数据（MIT 许可）：一组真实的 AIS 报文，主要来自北海的鹿特丹和安特卫普一带，也有世界其它海域的。截图里地图中心放在安特卫普港。AIS 是船舶公开广播的信号，船名、呼号和位置本来就是公开的。</p>
+
+<div class="pager">
+<a href="page-aprs.html"><small>上一篇</small>APRS</a>
+<a class="next" href="page-adsb.html"><small>下一篇</small>ADS-B 飞机雷达</a>
+</div>
+<footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>
