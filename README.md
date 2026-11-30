@@ -22,3 +22,12 @@ only one language shows as "being written" in the other.
 
 Screenshots go in `docs/img`. They are taken with demonstration data and example
 addresses, and carry nothing personal.
+
+The one exception is the APRS page, whose pictures use the public WA8LMF TNC Test CD
+recording (about 25 minutes of 144.39 MHz traffic around Los Angeles, the standard test
+recording for APRS decoders), so the callsigns and positions in them are that recording's.
+The page says so at its foot. Transmit pictures use the placeholder callsign N0CALL.
+
+APRS 页面是唯一的例外：截图用的是公开的 WA8LMF TNC 测试光盘录音（洛杉矶 144.39 MHz
+约 25 分钟的流量，APRS 解调器的标准测试录音），里面的呼号和位置来自这段录音，页面末尾
+有说明。发射相关的截图用占位呼号 N0CALL。

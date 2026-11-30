@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APRS · SDRViewer Manual</title>
+<meta name="description" content="Positions, weather and messages from amateur stations, on a map and a range plot; each station&#x27;s track; beacons and messages of your own.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MANUAL = {copy: "Copy", copied: "Copied"};</script>
+<script src="assets/site.js"></script>
+</head>
+<body data-soon="soon">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="Contents">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>Manual</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="zh/page-aprs.html">中文</a>
+  <button class="iconbtn" id="theme" aria-label="Light or dark">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>Start</h4>
+<a href="index.html">Home</a>
+<a href="start.html">What you need</a>
+<h4>Install rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">Raspberry Pi</a>
+<a href="bridge-bl618.html">BL618 Wi-Fi board</a>
+<h4>Connect</h4>
+<a href="connect.html">Connect in the app</a>
+<a href="troubleshoot.html">If it will not connect</a>
+<h4>Airspace data</h4>
+<a href="aip-import.html">Importing an AIP directly</a>
+<a href="data-file.html">Airspace data file (JSON)</a>
+<h4>The pages</h4>
+<a href="pages.html">All pages</a>
+<a href="page-radio.html">Radio</a>
+<a href="page-receiver.html">Receiver</a>
+<a href="page-dstar.html">D-STAR digital voice</a>
+<a href="page-ysf.html">YSF digital voice</a>
+<a href="page-dmr.html">DMR digital voice</a>
+<a href="page-aviation.html">Aviation</a>
+<a href="page-atc.html">ATC</a>
+<a class="on" href="page-aprs.html">APRS</a>
+<a class="soon">AIS</a>
+<a href="page-adsb.html">ADS-B</a>
+</nav>
+<main>
+<h1>APRS</h1>
+<p class="lede">APRS (Automatic Packet Reporting System) is how amateur radio reports positions and weather and sends short messages: 1200-baud audio packets on one fixed frequency in the 2 m band. Mobile and handheld stations send their position every so often, weather stations send readings, digipeaters relay other stations' packets, and iGates pass what they hear to the internet. SDRViewer decodes every packet it hears and shows where each station is, where it is going and how far away it is, and it can send beacons and messages through your own radio.</p>
+
+<h2>Starting to receive</h2>
+<p>There are three ways to receive. Pick one; only one runs at a time:</p>
+<table>
+<tr><th>Source</th><th>What you need</th><th>Where to set it</th></tr>
+<tr><td><b>Microphone</b></td><td>A handheld radio, its speaker held to the phone or its earphone jack wired to the phone</td><td>The default. Tap the <b>microphone</b> button at the map's top left to start listening</td></tr>
+<tr><td><b>SDR</b></td><td>An RTL-SDR and <code>rtl_tcp</code>, as for the other pages</td><td>Settings → Receiver → turn on <b>Receive with SDR</b> and enter the frequency. The top-left button becomes <b>play</b></td></tr>
+<tr><td><b>KISS TNC</b></td><td>A TNC on the network, such as Dire Wolf on a computer</td><td>Settings → Radio → Connection → <b>KISS TNC over TCP</b>, then the host and port (8001 by default). The top-left button becomes a <b>plug</b></td></tr>
+</table>
+<div class="warn"><p><b>The frequency depends on where you are.</b> In mainland China APRS is on <b>144.640 MHz</b> (the app's default), in North America on 144.390 MHz and in Europe on 144.800 MHz. When receiving with an SDR, do the <a href="connect.html">frequency calibration</a> first.</p></div>
+
+<h2>The page</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/aprs-main.png" alt="The APRS page: map above, station list below"><figcaption>The map above, the stations heard below, newest first.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aprs-expanded.png" alt="The map full screen"><figcaption>The arrows at the top right make the map full screen.</figcaption></figure>
+</div>
+<p>On a phone held upright the map (or the range plot) is above and the list below; on its side, or on an iPad or Mac, they sit side by side with a divider you can drag. The <b>dotted circle</b> at the map's top right switches between the map and the <a href="#plot">range plot</a>; the <b>arrows</b> beside it make the map full screen.</p>
+<div class="parts">
+<div class="part"><img src="img/aprs-part-chips.png" alt="The controls above the list"><div><b class="name">Above the list</b>
+<p><b>Stations / Messages</b> switches between the station list and messages.</p>
+<p><b>Callsign</b> searches; any part of a callsign matches.</p>
+<p><b>Bin</b> deletes every station and message heard. <b>Gear</b> opens the settings.</p>
+<p><b>24 h</b> shows only stations heard in that time: 30 minutes, 2, 12 or 24 hours, or everything. Older stations are hidden, not deleted.</p>
+<p>The row after it filters by kind, each with a count: <b>All</b>, <b>Mobile</b> (cars, people, boats, aircraft), <b>Fixed</b>, <b>Weather</b>, <b>Digipeater</b>, <b>iGate</b> and <b>Balloon</b>. Swipe it sideways to see them all.</p></div></div>
+</div>
+<p>Each row of the list: a small compass pointing at the station; its symbol and callsign, with how many frames were heard and through which digipeater or iGate; then its distance, bearing and how long ago it was heard. <b>Tap the row</b> and the map flies to the station; <b>tap the arrow</b> at its right to open its page; <b>swipe left</b> to delete it.</p>
+
+<h2>The map</h2>
+<p>Each station is drawn as its own symbol: car, truck, house, weather station, the star of a digipeater and so on. Zoomed out, stations close together merge into a circle showing how many there are; tap it to zoom in until they separate. A ring pulses round a station when it transmits. The red dot is you.</p>
+<div class="parts">
+</div>
+<figure><img class="diagram" src="img/aprs-part-buttons.png" alt="The buttons down the map's right edge"></figure>
+<p><b>The buttons on the right (left to right here, top to bottom on the map)</b></p>
+<ul>
+<li><b>Full screen</b>; <b>zoom in / out</b>.</li>
+<li><b>Locate</b>: with GPS it starts <b>following</b>, keeping you at the centre, and the icon fills in; with only a fixed QTH it centres once.</li>
+<li><b>Map rotation</b> (the arrow with N) turns the map with the phone; see the next section.</li>
+<li><b>Range rings</b> (crosshair), shown only while the map rotates, turns the four rings round you on and off.</li>
+<li><b>Satellite</b> (globe), <b>terrain</b> (mountains) and <b>roads</b> (only over satellite imagery).</li>
+<li>The blue button at the bottom is the <a href="#beacon">beacon</a> button.</li>
+</ul>
+<div class="parts">
+<div class="part"><img src="img/aprs-part-balloon.png" alt="The box that opens when a station is tapped"><div><b class="name">Tapping a station</b>
+<p>A box opens: compass, callsign, distance and bearing, the coordinates, then the time heard, course, speed and altitude, and on the last line the packet as received.</p></div></div>
+</div>
+<p><b>New positions while following.</b> While following, if you have not touched the map recently, a station that reports a position makes the map turn north up, fly to it and open its box, hold there for a few seconds (10 by default), then fly back to you and carry on following. Only stations that pass the current filter and search do this. Dragging the map pauses following, which resumes by itself after 30 seconds by default; all of these times can be changed in the settings.</p>
+
+<h2 id="rotate">Turning the map with the phone</h2>
+<figure class="phone"><img class="shot" src="img/aprs-rotate.png" alt="The map turned by the phone's heading, with range rings"><figcaption>With map rotation on, the direction the phone points is at the top of the screen. N marks north.</figcaption></figure>
+<p>Tap the arrow with an <b>N</b> on the right (it fills in when on). The map turns with the phone's compass: the direction you face is at the top of the screen, and the red arrow, which is you, always points up. A station on the screen is then in that direction in front of you, which is what you want when walking towards a signal.</p>
+<ul>
+<li>While the map rotates it shows <b>four range rings</b> with N, E, S and W, north in red; the crosshair button hides them.</li>
+<li>It turns only while <b>following</b>; turning rotation on starts following if it was not already. Flying to another station, tapping a row or dragging the map puts north back at the top.</li>
+<li>While it turns, the two-finger rotate gesture and the map's own compass are off: the phone decides the direction.</li>
+<li>It needs a magnetometer. On a device without one, such as a Mac, the button is grey.</li>
+<li>A separate setting, <b>Dial turns with the phone</b> (on by default), turns the <b>small compasses</b> in the list, the boxes and the station page, and changes bearings to <b>R 042°</b> (turn right 42°), <b>L 042°</b> or <b>AHEAD</b>.</li>
+</ul>
+
+<h2 id="plot">The range plot</h2>
+<figure class="phone"><img class="shot" src="img/aprs-plot.png" alt="The range plot: stations placed by distance and direction from you"><figcaption>The range plot: no map, just how far and which way.</figcaption></figure>
+<p>The dotted circle at the map's top right switches to the range plot. You are at the centre and every station sits at its <b>real distance and bearing</b>, with four rings marked in kilometres. The range is chosen automatically to hold 90% of the stations; pinch or drag up and down to change it, and <b>auto range</b> to go back. Stations beyond the range are small chevrons on the rim, and a note at the bottom right says how many. Symbols fade over 10 minutes and pulse when a station is heard. The plot needs no map download, so it works anywhere, and it turns with the phone when map rotation or the dials do.</p>
+<p>Distance and bearing are measured from <b>your position</b>: either turn on Follow my location in the settings to use GPS, or enter a fixed QTH. With neither, the plot asks you to set one.</p>
+
+<h2>A station's page</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/aprs-detail.png" alt="The page of the mobile station N6BOX-10"><figcaption>A mobile station: position, compass, history and how it was heard.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aprs-detail-digi.png" alt="The page of the digipeater N6EX-1"><figcaption>A digipeater: how many packets and stations it relayed to you.</figcaption></figure>
+</div>
+<p>Opened from the arrow at the right of a row. At the top: symbol, callsign and symbol name; how many frames, transmissions and positions; first and last heard; and the station's own status text. <b>Message</b> at the top right writes to it. Below are four tabs: <b>Overview</b>, <b>Track</b>, <b>Messages</b> and <b>Raw</b>.</p>
+<p><b>Overview</b> shows whichever of these apply:</p>
+<ul>
+<li><b>Weather</b>: wind, gust, temperature, humidity, pressure and rain, each with a line showing its trend.</li>
+<li><b>Relayed here</b>: for digipeaters and iGates, how many packets and stations reached you through it this session.</li>
+<li><b>Position</b>: distance, bearing, coordinates, Maidenhead square, course, speed and altitude, beside a compass whose blue needle points at the station and whose orange needle is its own course.</li>
+<li><b>Position history</b>: a small map of where it has been; tap it for the Track tab.</li>
+<li><b>Station</b>: the power, antenna height, gain and direction the station reports, and the range they imply.</li>
+<li><b>Reception</b>: heard direct, or through which digipeaters and how many copies of each.</li>
+<li><b>Path</b>: the latest packet's route hop by hop, and which digipeaters actually repeated it.</li>
+<li><b>Other SSIDs</b>: the same operator's other stations (a mobile -9 and a handheld -7, say); tap one to open it.</li>
+</ul>
+<figure class="phone"><img class="shot" src="img/aprs-detail-wx.png" alt="The weather station W6AHM"><figcaption>A weather station: the line under each reading is its trend. The orange note says it was heard only through a digipeater, never direct.</figcaption></figure>
+
+<h2 id="track">Track: where a station has been</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/aprs-track.png" alt="The track of N6BOX-10"><figcaption>The Track tab: the route on a map, and its figures.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aprs-track-paths.png" alt="The path menu, split into trips"><figcaption>Choose Path: split into trips, to look at one.</figcaption></figure>
+</div>
+<p>The <b>Track</b> tab joins every position the station has reported into a line on a map you can pan and zoom, with the same satellite, terrain and roads buttons at its bottom right. Below it: <b>Points</b>, <b>Distance</b> (the straight lines between reported positions, added up), <b>Max speed</b>, <b>Max altitude</b> and <b>Duration</b>; then each point with its time, coordinates, course, speed and altitude, and how long it stayed where it stopped.</p>
+<ul>
+<li><b>The time at the top right</b> (24 h) limits the points to that period, from 30 minutes to 30 days, or all.</li>
+<li><b>Choose Path at the top left</b> splits the track into <b>trips</b>, one line each with the date and the start and end times; pick one to see just that trip, or All. A new trip starts where more than 10 minutes pass with nothing heard; where two points are over 1 km and over 10 minutes apart; where the implied speed is over 300 km/h (a bad position); or where the station stayed within 0.5 km for 30 minutes or more. So a day of driving out, parking and driving back comes out as separate trips rather than one tangled line.</li>
+<li>Tracks are kept on the phone and are still there next time. The distance is the sum of straight lines between the points received; the road actually driven is usually longer.</li>
+</ul>
+<h3>Messages and Raw</h3>
+<figure class="phone"><img class="shot" src="img/aprs-raw.png" alt="The Raw tab: every packet heard"><figcaption>Raw: each packet, read and as received.</figcaption></figure>
+<p><b>Messages</b> lists messages to and from the station, and whether they were acknowledged. <b>Raw</b> lists every packet heard, newest first: its kind (position, weather, status, message…), how many copies arrived (<b>x3</b> means three, through different digipeaters), the reading, the packet itself in grey, and one TNC-2 line per copy, which shows the route each took.</p>
+
+<h2>Messages</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/aprs-messages.png" alt="The message list"><figcaption>Messages: your conversations, bulletins, and other stations' messages on the channel.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aprs-compose.png" alt="Writing a message"><figcaption>Writing a message: up to 67 characters.</figcaption></figure>
+</div>
+<p>Under <b>Messages</b>: <b>New Message or Bulletin</b> at the top; <b>Conversations</b>, your own exchanges, one per station; <b>Bulletins</b>; and <b>On channel</b>, messages between other stations, with a green ✓ when the recipient acknowledged and an orange ✗ when it rejected. Every station on the channel hears every message; that is how APRS works.</p>
+<p>To write one, choose <b>A station</b> and enter the callsign, or <b>Everyone (bulletin)</b> for BLN0 to BLN9. Plain ASCII only, up to 67 characters; anything else is dropped and you are told so. After <b>Send</b> the message goes out numbered and is sent again until acknowledged: after 30 seconds, then 1, 2, 4, 8 and 16 minutes, seven times in all, while the app is running. Under each message is its state: delivered, sending (try n of 7), rejected or given up; press and hold to stop retrying. Messages to your own callsign are acknowledged automatically, once a callsign is set and the licence switch is on. Bulletins are sent once and never acknowledged.</p>
+<div class="warn"><p><b>Transmitting needs an amateur licence.</b> Messages and beacons need a callsign in <b>My Station</b> and <b>I hold an amateur licence for this callsign</b> turned on. Until then the app only receives.</p></div>
+
+<h2 id="beacon">Beacons</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/aprs-beacon.png" alt="The beacon sheet"><figcaption>Beacon: press and hold the transmit button at the bottom right.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aprs-mystation.png" alt="My Station"><figcaption>My Station: callsign, SSID, symbol, path and the licence switch. N0CALL is a placeholder.</figcaption></figure>
+</div>
+<p>The blue transmit button at the map's bottom right: <b>tap</b> to send a beacon at once (Beacon sent appears); <b>press and hold</b> for the Beacon sheet. It turns red while transmitting, and has a green dot while automatic beacons are on.</p>
+<ul>
+<li><b>Position</b> from <b>GPS</b>, a <b>Fixed QTH</b>, or <b>No position</b> (a status only). <b>Precision</b> can blur it to about 2 or 20 km, so others know only the box you are in.</li>
+<li><b>Comment</b>: text sent with the beacon.</li>
+<li><b>Automatic</b>: <b>Off</b>; <b>Every…</b> 5 to 60 minutes; or <b>SmartBeaconing</b>, which follows speed and turns: every 2 minutes at 50 km/h, every minute at 100 km/h and above, every 20 minutes when stopped, and at once on a turn. A GPS fix more than 2 minutes old is not sent.</li>
+<li><b>Packet</b>: the exact packet that will be sent, and why not when something is missing.</li>
+<li><b>Send Now</b> sends at once; <b>Test Tone</b> sends 3 seconds of tone for setting the VOX and level.</li>
+</ul>
+<p><b>My Station</b> (the first row of the settings): <b>Callsign</b>; <b>SSID</b>, where -9 is the usual mobile and -7 the usual handheld, each option says what it is used for; <b>Symbol</b>, the icon others see; <b>Digipeat</b>, the path, WIDE1-1,WIDE2-1 by default, which asks nearby digipeaters to repeat it twice; and the licence switch.</p>
+<p><b>Getting the signal to the radio.</b> With <b>audio</b> (the default) the app plays 1200-baud audio from the phone's audio output into the radio's microphone input, and the radio's VOX keys the transmitter; <b>TX delay</b> and <b>TX level</b> in Settings → Radio set how early the tone starts and how loud it is. With a <b>KISS TNC</b> the app hands the packet to the TNC, which keys the radio.</p>
+
+<h2>Settings</h2>
+<figure class="phone"><img class="shot" src="img/aprs-settings.png" alt="APRS settings"><figcaption>The gear above the list.</figcaption></figure>
+<table>
+<tr><th>Item</th><th>What it does</th></tr>
+<tr><td><b>My Station</b></td><td>Your callsign, SSID, symbol, path and licence switch; see above</td></tr>
+<tr><td><b>Radio</b></td><td>Connection: <b>audio</b> (microphone + VOX) or <b>KISS TNC over TCP</b>; TX delay (300 ms by default) and TX level for audio, host and port for KISS</td></tr>
+<tr><td><b>Receiver</b></td><td><b>Receive with SDR</b>, the frequency (144.640 MHz by default) and which receiver</td></tr>
+<tr><td><b>Your position</b></td><td><b>Follow my location</b> uses GPS for your position, with the current coordinates and square below</td></tr>
+<tr><td><b>Fixed QTH</b></td><td>A fixed position when not using GPS: latitude first, or a Maidenhead square such as PM01SG</td></tr>
+<tr><td><b>Dial turns with the phone</b></td><td>The small compasses in the list, boxes and station page turn with the phone</td></tr>
+<tr><td><b>Following on the map</b></td><td><b>Resume following</b> after a drag; <b>Choosing a station</b>, centre it or just keep it in view; <b>Show a new position</b>, how long to stay on a station that reported</td></tr>
+<tr><td><b>Keep the screen on</b></td><td>The screen stays on while the APRS page is open (on by default)</td></tr>
+</table>
+
+<h2>When something is not right</h2>
+<table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>Every distance is thousands of kilometres</td><td>Your position is wrong. Turn on Follow my location, or enter a Fixed QTH</td></tr>
+<tr><td>The map is blank with No offline map here</td><td>No offline map was downloaded for this place or zoom. Zoom out, or turn on satellite imagery while online</td></tr>
+<tr><td>The map rotation button is grey</td><td>The device has no compass, as on a Mac</td></tr>
+<tr><td>Nothing heard through the microphone</td><td>Check the microphone permission, and set the radio's volume to the middle: too loud or too quiet both fail</td></tr>
+<tr><td>Send Now sends nothing</td><td>Read the Packet section of the Beacon sheet: usually no callsign, the licence switch off, or a GPS fix too old</td></tr>
+</table>
+
+<h2>The data in these pictures</h2>
+<p>The pictures on this page use a recording from WA8LMF's TNC Test CD: about 25 minutes of real APRS traffic on 144.39 MHz around Los Angeles, the public recording the amateur community uses to test APRS demodulators. The callsigns, positions and messages shown come from that public recording, received at a position set in downtown Los Angeles. The transmit pictures use the placeholder callsign N0CALL.</p>
+
+<div class="pager">
+<a href="page-atc.html"><small>Previous</small>ATC</a>
+<a class="next" href="page-adsb.html"><small>Next</small>ADS-B</a>
+</div>
+<footer>SDRViewer Manual · updated with the app. If something is wrong or unclear, tell the author.</footer>
+</main>
+</div>
+</body>
+</html>

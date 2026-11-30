@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APRS · SDRViewer 使用手册</title>
+<meta name="description" content="接收业余电台的位置、天气和消息，在地图和距离图上显示；看每个台站的轨迹；发信标、发消息。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="../page-aprs.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<a href="start.html">需要准备什么</a>
+<h4>安装 rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">树莓派</a>
+<a href="bridge-bl618.html">BL618 无线小板</a>
+<h4>连接</h4>
+<a href="connect.html">在 App 里连接</a>
+<a href="troubleshoot.html">连不上怎么办</a>
+<h4>航图数据</h4>
+<a href="aip-import.html">直接导入各国 AIP</a>
+<a href="data-file.html">航图数据文件（JSON）</a>
+<h4>各页面说明</h4>
+<a href="pages.html">页面一览</a>
+<a href="page-radio.html">Radio 收音机</a>
+<a href="page-receiver.html">Receiver 接收机</a>
+<a href="page-dstar.html">D-STAR 数字语音</a>
+<a href="page-ysf.html">YSF 数字语音</a>
+<a href="page-dmr.html">DMR 数字语音</a>
+<a href="page-aviation.html">Aviation 航空数据链</a>
+<a href="page-atc.html">ATC 航空管制</a>
+<a class="on" href="page-aprs.html">APRS</a>
+<a class="soon">AIS 船舶</a>
+<a href="page-adsb.html">ADS-B 飞机</a>
+</nav>
+<main>
+<h1>APRS</h1>
+<p class="lede">APRS（自动位置报告系统）是业余无线电里用来报位置、报天气、发短消息的数字协议，在 2 米波段的一个固定频率上用 1200 波特的音频传输。车台和手台每隔一段时间发一次自己的位置，气象站发天气，中继站（digipeater）帮别人转发，网关（iGate）把收到的包送上互联网。SDRViewer 把收到的每个包解出来，在地图上画出每个台站在哪、往哪走、离你多远，也能用你自己的电台发信标和消息。</p>
+
+<h2>怎么开始收</h2>
+<p>有三种收法，选一种就行，同一时间只用一种：</p>
+<table>
+<tr><th>收法</th><th>需要什么</th><th>在哪里设</th></tr>
+<tr><td><b>麦克风</b></td><td>一部对讲机。把它的扬声器对着手机，或者用音频线把耳机口接到手机</td><td>默认就是这种。点地图左上角的<b>麦克风</b>按钮开始听</td></tr>
+<tr><td><b>SDR</b></td><td>RTL-SDR 和 <code>rtl_tcp</code>，和其它页面一样</td><td>设置 → Receiver → 打开 <b>Receive with SDR</b>，填频率。左上角按钮变成<b>播放</b></td></tr>
+<tr><td><b>KISS TNC</b></td><td>网络上的 TNC，比如电脑上跑的 Dire Wolf</td><td>设置 → Radio → Connection 选 <b>KISS TNC over TCP</b>，填地址和端口（默认 8001）。左上角按钮变成<b>插头</b></td></tr>
+</table>
+<div class="warn"><p><b>频率因地区而异。</b>中国大陆的 APRS 频率是 <b>144.640 MHz</b>（App 默认值），北美是 144.390 MHz，欧洲是 144.800 MHz。用 SDR 收的话，先完成<a href="connect.html">频率校准</a>。</p></div>
+
+<h2>页面布局</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/aprs-main.png" alt="APRS 页面：上面是地图，下面是台站列表"><figcaption>上面是地图，下面是收到的台站，最新的在最上面。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aprs-expanded.png" alt="地图全屏"><figcaption>点右上角的箭头，地图全屏。</figcaption></figure>
+</div>
+<p>手机竖着拿时，上面是地图（或距离图），下面是列表；横过来或在 iPad、Mac 上，两者左右并排，中间的分隔线可以拖。地图右上角的<b>虚线圆</b>在地图和<a href="#plot">距离图</a>之间切换，旁边的<b>箭头</b>让地图全屏。</p>
+<div class="parts">
+<div class="part"><img src="../img/aprs-part-chips.png" alt="列表上方的分段、搜索和筛选"><div><b class="name">列表上方</b>
+<p><b>Stations / Messages</b>：在台站列表和消息之间切换。</p>
+<p><b>Callsign</b>：按呼号搜索，输入呼号的任意一部分都行。</p>
+<p><b>垃圾桶</b>：删掉所有收到的台站和消息。<b>齿轮</b>：设置。</p>
+<p><b>24 h</b>：只显示这段时间里收到过的台站，可选 30 分钟、2 小时、12 小时、24 小时或全部。超出时间的台站只是不显示，没有删除。</p>
+<p>后面一排按类别筛选，数字是每类有几个：<b>All</b> 全部、<b>Mobile</b> 移动台（车、人、船、飞机）、<b>Fixed</b> 固定台、<b>Weather</b> 气象站、<b>Digipeater</b> 中继、<b>iGate</b> 网关、<b>Balloon</b> 气球。左右滑动能看到全部。</p></div></div>
+</div>
+<p>列表里每一行：左边的小罗盘指向这个台站的方向；然后是图标和呼号，下面是收到几帧、经哪个中继或网关收到的；右边是距离、方位和多久以前收到。<b>点这一行</b>，地图飞到这个台站；<b>点右边的箭头</b>，打开它的详情页；<b>向左滑</b>可以删除这个台站。</p>
+
+<h2>地图</h2>
+<p>每个台站画成它自己的图标（车、卡车、房子、气象站、星形的中继站……）。缩小时，挨得近的台站合并成一个圆圈，里面的数字是有几个，点一下放大到能分开。刚收到某个台站的包时，它周围会闪一圈。红点是你自己的位置。</p>
+<div class="parts">
+</div>
+<figure><img class="diagram" src="../img/aprs-part-buttons.png" alt="地图右边的按钮"></figure>
+<p><b>右边的按钮（图里从左到右，就是地图上从上到下）</b></p>
+<ul>
+<li><b>全屏</b>；<b>放大 / 缩小</b>。</li>
+<li><b>定位</b>：有 GPS 时开始<b>跟随</b>，地图一直以你为中心，图标变成实心；只填了固定 QTH 时只居中一次。</li>
+<li><b>地图旋转</b>（带 N 的箭头）：让地图跟着手机转，见下一节。</li>
+<li><b>距离环</b>（准星）：只在地图旋转时出现，显示或隐藏以你为中心的四圈距离环。</li>
+<li><b>卫星图</b>（地球）、<b>地形</b>（山）、<b>道路</b>（只在卫星图上出现，在卫星图上叠加道路）。</li>
+<li>最下面蓝色的是<a href="#beacon">发信标</a>按钮。</li>
+</ul>
+<div class="parts">
+<div class="part"><img src="../img/aprs-part-balloon.png" alt="点一个台站弹出的信息框"><div><b class="name">点一个台站</b>
+<p>弹出信息框：罗盘、呼号、距离和方位，下面是坐标，然后是收到的时间、航向、速度、高度，最后一行是原始报文。</p></div></div>
+</div>
+<p><b>跟随时收到新位置。</b>开着跟随、且你最近没有动过地图时，有台站报来新位置，地图会自动转成正北朝上，飞过去打开它的信息框，停留几秒（默认 10 秒），再飞回你身边继续跟随。只有当前筛选和搜索条件下看得到的台站才会这样。用手指拖动地图会暂停跟随，默认 30 秒后自动恢复；这些时间都能在设置里改。</p>
+
+<h2 id="rotate">地图跟着手机转</h2>
+<figure class="phone"><img class="shot" src="../img/aprs-rotate.png" alt="地图随手机朝向旋转，带距离环"><figcaption>打开地图旋转后，手机朝向哪里，哪里就在屏幕上方。N 标出正北。</figcaption></figure>
+<p>点右边带 <b>N</b> 的箭头按钮（变成实心表示打开）。地图跟着手机的指南针转：你面向哪个方向，那个方向就在屏幕正上方，红色箭头是你自己，永远朝上。这时屏幕上的台站就在你面前对应的方向，适合拿着手机找人、找信号。</p>
+<ul>
+<li>地图旋转时会出现<b>四圈距离环</b>和 N、E、S、W 方位字母，正北是红色的；不想要可以用准星按钮关掉。</li>
+<li>只在<b>跟随</b>时转。打开旋转时如果还没在跟随，会同时开始跟随。飞去看别的台站、点列表里的某一行、或者拖动地图时，地图回到正北朝上。</li>
+<li>转动时双指旋转手势和地图自带的指北针会关掉，方向完全由手机决定。</li>
+<li>需要手机有磁力计（指南针）。没有指南针的设备（比如 Mac）上这个按钮是灰的。</li>
+<li>设置里另有一个 <b>Dial turns with the phone</b>（默认打开），管的是列表、信息框和详情页里的<b>小罗盘</b>：打开时罗盘按手机朝向转，方位文字也会变成 <b>R 042°</b>（右转 42°）、<b>L 042°</b>（左转）或 <b>AHEAD</b>（正前方）。</li>
+</ul>
+
+<h2 id="plot">距离图</h2>
+<figure class="phone"><img class="shot" src="../img/aprs-plot.png" alt="距离图：以你为中心按距离和方向摆放的台站"><figcaption>距离图：不需要地图，只看远近和方向。</figcaption></figure>
+<p>点地图右上角的虚线圆切换到距离图。你在中心，每个台站按<b>实际距离和方向</b>放在对应的位置，四圈环上标着公里数。范围默认自动选（装下 90% 的台站），也可以双指缩放或上下拖动来调，<b>auto range</b> 恢复自动。超出范围的台站画成边缘上的小箭头，右下角写着有几个在外面。台站的图标随时间慢慢变暗（10 分钟），新收到的会闪一下。距离图不需要下载地图，任何地方都能用；打开地图旋转或罗盘随手机转时，它也跟着转。</p>
+<p>距离和方向是从<b>你的位置</b>算的：要么打开设置里的 Follow my location 用 GPS，要么填一个固定 QTH。都没有时距离图会提示你先设位置。</p>
+
+<h2>台站详情</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/aprs-detail.png" alt="移动台 N6BOX-10 的详情页"><figcaption>移动台：位置、罗盘、位置历史、经哪些中继收到。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aprs-detail-digi.png" alt="中继站 N6EX-1 的详情页"><figcaption>中继站：它帮这里转发了多少包、多少个台站。</figcaption></figure>
+</div>
+<p>点列表右边的箭头打开。最上面是图标、呼号、符号类型，收到多少帧、多少次发射、多少个位置，第一次和最后一次收到的时间，以及台站自己的状态文字。右上角的 <b>Message</b> 直接给它发消息。下面有四个标签：<b>Overview</b>、<b>Track</b>、<b>Messages</b>、<b>Raw</b>。</p>
+<p><b>Overview</b> 按需要显示这些部分：</p>
+<ul>
+<li><b>Weather</b>：气象站的风速、阵风、温度、湿度、气压、雨量，每项下面有一条变化趋势线。</li>
+<li><b>Relayed here</b>：中继站和网关在这次收听中帮你转来了多少包、多少个台站。</li>
+<li><b>Position</b>：距离、方位、坐标、网格（Maidenhead）、航向、速度、高度，旁边是罗盘：蓝色指针指向这个台站，橙色指针是它自己的航向。</li>
+<li><b>Position history</b>：一张小地图画出它走过的路线，点一下进入 Track 标签。</li>
+<li><b>Station</b>：台站自报的发射功率、天线高度、增益和方向，以及估算的覆盖范围。</li>
+<li><b>Reception</b>：直接收到，还是经哪几个中继收到、各收到几份。</li>
+<li><b>Path</b>：最近一个包一跳一跳的路径，哪些中继真的转发了、哪些没用上。</li>
+<li><b>Other SSIDs</b>：同一个人的其它 SSID（比如车台 -9 和手台 -7），点一下打开。</li>
+</ul>
+<figure class="phone"><img class="shot" src="../img/aprs-detail-wx.png" alt="气象站 W6AHM 的天气数据"><figcaption>气象站：每项读数下面的线是这段时间的变化。橙色小字说明它只经中继收到，没有直接收到。</figcaption></figure>
+
+<h2 id="track">Track：一个台站走过的路</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/aprs-track.png" alt="N6BOX-10 的轨迹"><figcaption>Track 标签：地图上的路线和统计。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aprs-track-paths.png" alt="选择路径菜单，按行程分开"><figcaption>Choose Path：按行程分开，只看其中一段。</figcaption></figure>
+</div>
+<p>详情页的 <b>Track</b> 标签把这个台站报过的所有位置连成一条线，画在可以拖动缩放的地图上，地图右下角同样有卫星图、地形和道路按钮。下面是统计：<b>Points</b> 点数、<b>Distance</b> 路程（相邻两个位置之间的直线距离加起来）、<b>Max speed</b> 最高速度、<b>Max altitude</b> 最高高度、<b>Duration</b> 时长；再往下是每个点的时间、坐标、航向、速度和高度，停留的点会写停了多久。</p>
+<ul>
+<li><b>右上角的时间</b>（24 h）：只看这段时间里的点，可选 30 分钟到 30 天或全部。</li>
+<li><b>左上角的 Choose Path</b>：把轨迹按<b>行程</b>分开，每段一行，写着日期和起止时间，选一段就只看这一段，选 All 看全部。分段的规则：两点之间超过 10 分钟没收到；或者两点相距超过 1 公里又隔了 10 分钟以上；或者算出来的速度超过 300 km/h（明显是错的位置）；或者在 0.5 公里内停了 30 分钟以上。这样一天里开出去、停车、再开回来，会分成几段，而不是一条乱连的线。</li>
+<li>轨迹一直保存在手机里，下次打开 App 还在。路程是按收到的点算的直线距离，两点之间真实走的路通常更长。</li>
+</ul>
+<h3>Messages 和 Raw</h3>
+<figure class="phone"><img class="shot" src="../img/aprs-raw.png" alt="Raw 标签：每个收到的包"><figcaption>Raw：每个包的解读和原文。</figcaption></figure>
+<p><b>Messages</b> 列出这个台站收发的消息，以及有没有被确认。<b>Raw</b> 按时间列出收到的每个包：类型（位置、天气、状态、消息……）、收到几份（<b>x3</b> 表示经不同中继收到了 3 份），解读后的内容，灰色的是原始报文，下面每一行是一份拷贝的完整 TNC-2 格式，能看出它走了哪条路。</p>
+
+<h2>消息</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/aprs-messages.png" alt="消息列表"><figcaption>Messages：你的对话、公告和频道上别人之间的消息。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aprs-compose.png" alt="写新消息"><figcaption>写消息：最多 67 个字符。</figcaption></figure>
+</div>
+<p>切到 <b>Messages</b>：最上面是 <b>New Message or Bulletin</b>；<b>Conversations</b> 是你自己和别人的对话，每个台站一组；<b>Bulletins</b> 是公告；<b>On channel</b> 是频道上别人之间的消息，绿色 ✓ 表示对方确认收到了，橙色 ✗ 表示被拒绝。频道上所有人都能收到所有消息，这是 APRS 的特点。</p>
+<p>发消息：选 <b>A station</b> 填对方呼号，或者选 <b>Everyone (bulletin)</b> 发公告（BLN0 到 BLN9）。只能用英文字符，最多 67 个，中文和表情会被去掉并提示你。点 <b>Send</b> 后，消息带编号发出，没收到对方确认就自动重发：30 秒后，然后 1、2、4、8、16 分钟，一共 7 次。重发只在 App 运行时进行。对话里每条消息下面写着状态：已送达、发送中（第几次）、对方拒绝、或放弃。长按可以停止重发。发给你自己呼号的消息，App 会自动回确认（前提是已经设好呼号并打开执照确认）。公告只发一次，没有确认。</p>
+<div class="warn"><p><b>发射需要业余电台执照。</b>发消息和发信标都需要先在 <b>My Station</b> 里填呼号，并打开 <b>I hold an amateur licence for this callsign</b>。没打开时 App 不会发射任何东西，只收。</p></div>
+
+<h2 id="beacon">发信标</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/aprs-beacon.png" alt="信标设置"><figcaption>Beacon：长按右下角的发射按钮打开。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aprs-mystation.png" alt="我的台站设置"><figcaption>My Station：呼号、SSID、图标、路径和执照确认。图里是占位呼号 N0CALL。</figcaption></figure>
+</div>
+<p>地图右下角蓝色的发射按钮：<b>点一下</b>立刻发一次信标，屏幕上提示 Beacon sent；<b>长按</b>打开 Beacon 设置。发射时按钮变红，开着自动信标时按钮上有个绿点。</p>
+<ul>
+<li><b>Position</b>：位置来自 <b>GPS</b>、<b>Fixed QTH</b>（固定位置）或 <b>No position</b>（只发状态）。<b>Precision</b> 可以把位置模糊到约 2 公里或 20 公里，收到的人只知道你在一个方框里。</li>
+<li><b>Comment</b>：信标后面附的文字。</li>
+<li><b>Automatic</b>：<b>Off</b> 不自动发；<b>Every…</b> 每隔 5 到 60 分钟发一次；<b>SmartBeaconing</b> 按速度和转弯自动决定：时速 50 公里时每 2 分钟一次，100 公里以上每分钟一次，停着每 20 分钟一次，转弯时立刻发一次。超过 2 分钟没更新的 GPS 位置不会发出去。</li>
+<li><b>Packet</b>：将要发出的完整报文，发不出去时这里写原因。</li>
+<li>底部的 <b>Send Now</b> 立刻发送；<b>Test Tone</b> 发 3 秒测试音，用来调 VOX 和音量。</li>
+</ul>
+<p><b>My Station</b>（设置最上面一行）：<b>Callsign</b> 呼号；<b>SSID</b> 后缀，-9 是车台、-7 是手台的惯例，每个选项都写着常见用法；<b>Symbol</b> 地图上显示的图标；<b>Digipeat</b> 路径，默认 WIDE1-1,WIDE2-1，就是请附近的中继帮忙转发两次；最后是执照确认开关。</p>
+<p><b>怎么把信号送到电台。</b>用<b>音频</b>方式（默认）时，App 从手机的音频输出发出 1200 波特的音频，接到电台的麦克风输入，靠电台的 VOX（声控发射）按下发射；设置 → Radio 里的 <b>TX delay</b> 和 <b>TX level</b> 用来调 VOX 的启动时间和音量。用 <b>KISS TNC</b> 方式时，App 把数据交给 TNC，由 TNC 控制电台发射。</p>
+
+<h2>设置</h2>
+<figure class="phone"><img class="shot" src="../img/aprs-settings.png" alt="APRS 设置"><figcaption>点列表上方的齿轮打开。</figcaption></figure>
+<table>
+<tr><th>项目</th><th>作用</th></tr>
+<tr><td><b>My Station</b></td><td>你的呼号、SSID、图标、路径和执照确认，见上一节</td></tr>
+<tr><td><b>Radio</b></td><td>Connection 选<b>音频</b>（麦克风 + VOX）或 <b>KISS TNC over TCP</b>；音频方式下调 TX delay（默认 300 毫秒）和 TX level，KISS 方式下填地址和端口</td></tr>
+<tr><td><b>Receiver</b></td><td><b>Receive with SDR</b> 用 RTL-SDR 收，填频率（默认 144.640 MHz），选用哪个接收机</td></tr>
+<tr><td><b>Your position</b></td><td><b>Follow my location</b> 用 GPS 作为你的位置，下面显示当前坐标和网格</td></tr>
+<tr><td><b>Fixed QTH</b></td><td>不用 GPS 时填一个固定位置，可以是经纬度（纬度在前）或 Maidenhead 网格，比如 PM01SG</td></tr>
+<tr><td><b>Dial turns with the phone</b></td><td>列表、信息框和详情页里的小罗盘跟着手机朝向转</td></tr>
+<tr><td><b>Following on the map</b></td><td><b>Resume following</b>：拖动地图后多久恢复跟随；<b>Choosing a station</b>：点列表时把台站居中还是只保证在画面里；<b>Show a new position</b>：跟随时飞去看新位置停多久</td></tr>
+<tr><td><b>Keep the screen on</b></td><td>APRS 页面打开时屏幕不熄灭（默认打开）</td></tr>
+</table>
+
+<h2>常见情况</h2>
+<table>
+<tr><th>现象</th><th>原因和办法</th></tr>
+<tr><td>距离都是几千公里</td><td>你的位置不对。打开 Follow my location，或者在 Fixed QTH 里填你的位置</td></tr>
+<tr><td>地图上一片空白，写着 No offline map here</td><td>这个地方或这个缩放级别没有下载离线地图。缩小，或者联网时打开卫星图</td></tr>
+<tr><td>地图旋转按钮是灰的</td><td>这台设备没有指南针（比如 Mac）</td></tr>
+<tr><td>用麦克风收不到</td><td>检查是否允许了麦克风权限；电台音量开到中等，太大太小都会解不出来</td></tr>
+<tr><td>点 Send Now 没发出去</td><td>看 Beacon 页面的 Packet 部分写的原因，通常是没填呼号、没打开执照确认，或 GPS 位置太旧</td></tr>
+</table>
+
+<h2>本页截图的数据</h2>
+<p>本页截图用的是 WA8LMF 的 TNC 测试光盘（TNC Test CD）里的一段录音：洛杉矶地区 144.39 MHz 上约 25 分钟的真实 APRS 流量，是业余无线电圈测试 APRS 解调器的公开标准录音。截图里的呼号、位置和消息都来自这段公开录音，接收位置设在洛杉矶市中心。发射相关的截图用的是占位呼号 N0CALL。</p>
+
+<div class="pager">
+<a href="page-atc.html"><small>上一篇</small>ATC 航空管制</a>
+<a class="next" href="page-adsb.html"><small>下一篇</small>ADS-B 飞机雷达</a>
+</div>
+<footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>
