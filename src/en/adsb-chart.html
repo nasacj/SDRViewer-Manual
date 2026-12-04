@@ -1,0 +1,38 @@
+<!-- The chart over the scope | Departures, arrivals, approaches, airways and navaids over the scope and the map. -->
+<h1>The chart over the scope</h1>
+<p>Once an <a href="data-file.html">airspace data file</a> is imported, the <b>layers button</b> at the top right puts the chart over the scope a layer at a time. Everything at once is crowded, as the first picture on the <a href="page-adsb.html">ADS-B page</a> shows; <b>turn on what you want to look at</b>. Each picture below has one layer on.</p>
+
+<h3>Departures (SID)</h3>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-sid-one.png" alt="One departure, ORCKA5, drawn alone"><figcaption>One alone: the ORCKA5 departure.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-sid-all.png" alt="Every Los Angeles departure for the runways in use"><figcaption>Every departure for the runways in use.</figcaption></figure>
+</div>
+<p>The green lines are departures and the arrowheads show the direction flown. An aircraft does not go where it likes after take-off: it climbs, turns and joins the airways along these fixed routes. With this layer on you see one departure after another on the same line.</p>
+<ul>
+<li>Layers menu → <b>Procedures</b> → turn on <b>Departures (SID)</b>.</li>
+<li><b>Airport</b>: draw one airport's procedures only. There are twenty airports round Los Angeles, and all of them together is a tangle.</li>
+<li><b>Runways</b>: the direction in use. The default is <b>Auto</b>: the app judges it from the aircraft landing and taking off and draws only that direction.</li>
+<li><b>Procedure</b>: draw just the one chosen, to see exactly what a particular aircraft is flying.</li>
+</ul>
+
+<h3>Arrivals (STAR)</h3>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-star-one.png" alt="One arrival, IRNMN2, drawn alone"><figcaption>One alone: the IRNMN2 arrival from the north-west.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-star-all.png" alt="Every Los Angeles arrival"><figcaption>All of them, converging from every side.</figcaption></figure>
+</div>
+<p>The orange lines are arrivals: aircraft leaving the cruise descend and slow along them and form a single file near the airport. A range of 150 km shows it best, with distant aircraft joining the same line one by one.</p>
+
+<h3>Approaches and holds</h3>
+<p>The menu also has <b>Approaches and missed</b> and <b>Holds</b>: the approach is the last part, lined up with the runway; the missed approach is the way out when a landing is abandoned; a hold is the racetrack an aircraft flies while it waits. They are drawn only when your data file has them. The Los Angeles example has departures and arrivals only, so there is no picture here.</p>
+
+<h3>Airways</h3>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-airways.png" alt="Airways within 100 km"><figcaption>100 km: the airway network.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-airways-near.png" alt="Airways and waypoints within 40 km"><figcaption>Closer, with waypoints on: each triangle is one.</figcaption></figure>
+</div>
+<p>The thin grey lines are airways, the motorways of the sky, each with its designator beside it (V25, J5). The <b>Waypoints</b> layer names the five-letter points along them. Aircraft passing overhead without landing here are nearly all on one airway or another.</p>
+<ul><li>Layers menu → <b>Layers</b> → <b>Airways</b>, <b>Waypoints</b>.</li></ul>
+
+<h3>Radio navigation aids</h3>
+<figure class="phone"><img class="shot" src="img/adsb-navaids.png" alt="Navaids and their compass roses"><figcaption>Navaids: a graduated circle is a VOR, with its identifier and frequency.</figcaption></figure>
+<p>The <b>Navaids</b> layer draws the radio beacons on the ground. One with a ring of marks is a VOR, by which an aircraft finds its bearing from the station; beside it are a three-letter identifier and a frequency (LAX 113.600). Many airways and procedures run from one navaid to the next. The <b>Airports</b> layer marks the other airports in range.</p>

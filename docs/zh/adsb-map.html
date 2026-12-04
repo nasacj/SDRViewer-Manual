@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地图与机场地面 · SDRViewer 使用手册</title>
+<meta name="description" content="卫星图和街道地图，放大到机场后的跑道、滑行道和登机口。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="../adsb-map.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<a href="start.html">需要准备什么</a>
+<h4>安装 rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">树莓派</a>
+<a href="bridge-bl618.html">BL618 无线小板</a>
+<h4>连接</h4>
+<a href="connect.html">在 App 里连接</a>
+<a href="troubleshoot.html">连不上怎么办</a>
+<h4>航图数据</h4>
+<a href="aip-import.html">直接导入各国 AIP</a>
+<a href="data-file.html">航图数据文件（JSON）</a>
+<h4>各页面说明</h4>
+<a href="pages.html">页面一览</a>
+<a href="page-radio.html">Radio 收音机</a>
+<a href="page-receiver.html">Receiver 接收机</a>
+<a class="sub" href="page-dstar.html">D-STAR 数字语音</a>
+<a class="sub" href="page-ysf.html">YSF 数字语音</a>
+<a class="sub" href="page-dmr.html">DMR 数字语音</a>
+<a href="page-aviation.html">Aviation 航空数据链</a>
+<a href="page-atc.html">ATC 航空管制</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS 船舶</a>
+<a href="page-adsb.html">ADS-B 飞机</a>
+<a class="sub" href="adsb-scope.html">雷达图与飞机卡片</a>
+<a class="sub" href="adsb-chart.html">叠加航图</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path 飞行路径</a>
+<a class="sub on" href="adsb-map.html">地图与机场地面</a>
+<a class="sub" href="adsb-terrain.html">地形与障碍物</a>
+</nav>
+<main>
+<h1>地图与机场地面</h1>
+<h2>地图</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-map-satellite.png" alt="卫星图上的飞机"><figcaption>卫星图。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-map-street.png" alt="街道地图上的飞机"><figcaption>街道地图。</figcaption></figure>
+</div>
+<p>点右上角的地图按钮，同样的飞机画到地图上：小飞机图标的朝向就是航向，旁边是呼号。地图和雷达图的位置、缩放是同步的，来回切换看的是同一块地方。右下角的按钮在<b>卫星图</b>和<b>街道地图</b>之间切换；卫星图上还可以叠加道路。地图需要联网加载。</p>
+<figure class="phone"><img class="shot" src="../img/adsb-map-star.png" alt="卫星图上叠加一条进场程序"><figcaption>航图同样可以叠在地图上：一条进场程序沿着海岸线进入洛杉矶。</figcaption></figure>
+<p>雷达图上能开的图层，地图上都能开。在卫星图上看程序特别直观：这条进场路线从哪座山上过、在哪里出海、最后怎么对准跑道，一目了然。</p>
+
+<p><a href="adsb-chart.html">叠加航图</a>一页里的那两条程序，放到卫星图上：</p>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-map-sid.png" alt="ORCKA5"><figcaption>卫星图上的同一条离场：ORCKA5。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-map-star-one.png" alt="IRNMN2"><figcaption>卫星图上的同一条进场：IRNMN2。</figcaption></figure>
+</div>
+
+<h2>机场地面：跑道、滑行道和登机口</h2>
+<p>把地图放大到机场，会出现另一层内容：跑道、滑行道和登机口。</p>
+<figure class="phone"><img class="shot" src="../img/adsb-map-airport.png" alt="卫星图上的洛杉矶机场全貌"><figcaption>放大到机场：黄线是滑行道，白字是跑道号。</figcaption></figure>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-map-gates.png" alt="卫星图上的登机口编号和滑行道名"><figcaption>再放大：登机口编号和滑行道名。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-map-taxiways.png" alt="街道地图上的滑行道和登机口"><figcaption>街道地图上更清楚。</figcaption></figure>
+</div>
+<ul>
+<li><b>黄线</b>是滑行道，旁边的字母（C、B、D10）是滑行道的名字，和地面管制在频率里说的一样。</li>
+<li><b>灰色宽带</b>是跑道，两端标着跑道号（06R/24L、07L/25R）。</li>
+<li><b>蓝色的数字</b>是登机口和停机位（41、130、148…）。</li>
+<li>在地面上的飞机同样有位置：可以看到它停在哪个登机口，或者正沿哪条滑行道滑向跑道。</li>
+</ul>
+<p>雷达图上也有同样的内容，放大到几公里以内就会出现：</p>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-scope-ground.png" alt="雷达图上的机场地面，3 公里范围"><figcaption>雷达图，3 公里：整个机场。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-scope-gates.png" alt="雷达图上的登机口和滑行道名，1 公里范围"><figcaption>雷达图，1 公里：登机口和滑行道名。</figcaption></figure>
+</div>
+<ul>
+<li>图层菜单 → <b>Airport ground</b> 里有三个开关：<b>Runways and taxiways</b>、<b>Taxiway names</b>、<b>Gates</b>。</li>
+<li>这一层的数据来自 OpenStreetMap，<b>不需要航图数据文件</b>，全世界大多数机场都有，第一次查看某个机场时需要联网。</li>
+</ul>
+
+<div class="pager">
+<a href="adsb-flightpath.html"><small>上一篇</small>Flight Path 飞行路径</a>
+<a class="next" href="adsb-terrain.html"><small>下一篇</small>地形与障碍物</a>
+</div>
+<footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>

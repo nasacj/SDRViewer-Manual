@@ -28,14 +28,28 @@ NAV = [
     (("航图数据", "Airspace data"), [("aip-import", "直接导入各国 AIP", "Importing an AIP directly"),
                                     ("data-file", "航图数据文件（JSON）", "Airspace data file (JSON)")]),
     (("各页面说明", "The pages"), [("pages", "页面一览", "All pages"), ("page-radio", "Radio 收音机", "Radio"),
-                              ("page-receiver", "Receiver 接收机", "Receiver"),
-                              ("page-dstar", "D-STAR 数字语音", "D-STAR digital voice"),
-                              ("page-ysf", "YSF 数字语音", "YSF digital voice"),
-                              ("page-dmr", "DMR 数字语音", "DMR digital voice"),
+                              ("page-receiver", "Receiver 接收机", "Receiver", [
+                                  ("page-dstar", "D-STAR 数字语音", "D-STAR digital voice"),
+                                  ("page-ysf", "YSF 数字语音", "YSF digital voice"),
+                                  ("page-dmr", "DMR 数字语音", "DMR digital voice")]),
                               ("page-aviation", "Aviation 航空数据链", "Aviation"),
                               ("page-atc", "ATC 航空管制", "ATC"), ("page-aprs", "APRS", "APRS"),
-                              ("page-ais", "AIS 船舶", "AIS"), ("page-adsb", "ADS-B 飞机", "ADS-B")]),
+                              ("page-ais", "AIS 船舶", "AIS"),
+                              ("page-adsb", "ADS-B 飞机", "ADS-B", [
+                                  ("adsb-scope", "雷达图与飞机卡片", "Scope and aircraft card"),
+                                  ("adsb-chart", "叠加航图", "The chart"),
+                                  ("adsb-flightpath", "Flight Path 飞行路径", "Flight Path"),
+                                  ("adsb-map", "地图与机场地面", "Map and airport ground"),
+                                  ("adsb-terrain", "地形与障碍物", "Terrain and obstacles")])]),
 ]
+
+
+def flat(items):
+    """A page and the pages under it, in reading order; each as (page, zh, en, depth)."""
+    for item in items:
+        yield item[0], item[1], item[2], 0
+        for child in (item[3] if len(item) > 3 else []):
+            yield child[0], child[1], child[2], 1
 
 TEXT = {
     "zh": dict(lang="zh-Hans", site="使用手册", suffix="SDRViewer 使用手册", soon="编写中", prev="上一篇", next="下一篇",
@@ -103,7 +117,7 @@ def build(lang):
     t = TEXT[lang]
     other = "en" if lang == "zh" else "zh"
     column = 1 if lang == "zh" else 2
-    names = [item[0] for _, items in NAV for item in items]
+    names = [item[0] for _, items in NAV for item in flat(items)]
     pages = {name: read(lang, name) for name in names}
     others = {name: read(other, name) is not None for name in names}
     order = [name for name in names if pages[name]]
@@ -115,13 +129,15 @@ def build(lang):
         nav = []
         for heading, items in NAV:
             nav.append(f"<h4>{html.escape(heading[column - 1])}</h4>")
-            for item in items:
+            for item in flat(items):
                 label = html.escape(item[column])
+                classes = (["sub"] if item[3] else []) + (["soon"] if pages[item[0]] is None else [])
                 if pages[item[0]] is None:
-                    nav.append(f'<a class="soon">{label}</a>')
+                    nav.append(f'<a class="{" ".join(classes)}">{label}</a>')
                 else:
-                    on = ' class="on"' if item[0] == name else ""
-                    nav.append(f'<a{on} href="{item[0]}.html">{label}</a>')
+                    classes += ["on"] if item[0] == name else []
+                    cls = f' class="{" ".join(classes)}"' if classes else ""
+                    nav.append(f'<a{cls} href="{item[0]}.html">{label}</a>')
         i = order.index(name)
         pager = ['<div class="pager">']
         if i > 0:

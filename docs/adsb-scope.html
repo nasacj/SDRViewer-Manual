@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The scope and the aircraft card · SDRViewer Manual</title>
+<meta name="description" content="Reading the scope, labels and legend; tapping an aircraft for its card, its page and the small PFD.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MANUAL = {copy: "Copy", copied: "Copied"};</script>
+<script src="assets/site.js"></script>
+</head>
+<body data-soon="soon">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="Contents">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>Manual</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="zh/adsb-scope.html">中文</a>
+  <button class="iconbtn" id="theme" aria-label="Light or dark">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>Start</h4>
+<a href="index.html">Home</a>
+<a href="start.html">What you need</a>
+<h4>Install rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">Raspberry Pi</a>
+<a href="bridge-bl618.html">BL618 Wi-Fi board</a>
+<h4>Connect</h4>
+<a href="connect.html">Connect in the app</a>
+<a href="troubleshoot.html">If it will not connect</a>
+<h4>Airspace data</h4>
+<a href="aip-import.html">Importing an AIP directly</a>
+<a href="data-file.html">Airspace data file (JSON)</a>
+<h4>The pages</h4>
+<a href="pages.html">All pages</a>
+<a href="page-radio.html">Radio</a>
+<a href="page-receiver.html">Receiver</a>
+<a class="sub" href="page-dstar.html">D-STAR digital voice</a>
+<a class="sub" href="page-ysf.html">YSF digital voice</a>
+<a class="sub" href="page-dmr.html">DMR digital voice</a>
+<a href="page-aviation.html">Aviation</a>
+<a href="page-atc.html">ATC</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS</a>
+<a href="page-adsb.html">ADS-B</a>
+<a class="sub on" href="adsb-scope.html">Scope and aircraft card</a>
+<a class="sub" href="adsb-chart.html">The chart</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path</a>
+<a class="sub" href="adsb-map.html">Map and airport ground</a>
+<a class="sub" href="adsb-terrain.html">Terrain and obstacles</a>
+</nav>
+<main>
+<h1>The scope and the aircraft card</h1>
+<h2>The radar scope</h2>
+<figure class="phone"><img class="shot" src="img/adsb-scope.png" alt="The scope with no chart: range rings, bearing marks and aircraft"><figcaption>The scope with the chart off: ten aircraft within 50 km.</figcaption></figure>
+<p>The centre is where your receiver is; the rings are distance in kilometres and the outer marks are bearings. Each aircraft is a small circle, the dots behind it are where it has just been, and the line ahead is where it will be in a minute at its present speed.</p>
+<div class="parts">
+<div class="part"><img src="img/adsb-part-label.png" alt="An aircraft's label"><div><b class="name">Reading a label</b><p>The same layout as a real controller's display. From the top:<br><b>A4301</b>&nbsp; transponder code 4301<br><b>DEMO01</b>&nbsp; callsign (the flight)<br><b>023↓08 145</b>&nbsp; 2,300 ft, descending at about 800 ft/min; ground speed 145 kt<br><b>A321 M</b>&nbsp; an Airbus A321, wake category medium (H is heavy)</p></div></div>
+<div class="part"><img src="img/adsb-part-legend.png" alt="The legend at the bottom left"><div><b class="name">Colours and the legend</b><p>Colour follows the phase of flight: <b>En route</b> (above 6,000 m), <b>Approach</b> (arriving and departing), <b>Tower</b> (taking off and landing, below 900 m) and <b>Ground</b>. The number is how many of each. <b>Tap a row of the legend to hide that kind</b>, leaving, say, only the aircraft landing and taking off.</p></div></div>
+<div class="part"><img src="img/adsb-part-buttons.png" alt="The buttons at the bottom right"><div><b class="name">Moving and zooming</b><p>Drag and pinch as on a map, or use <b>+ / −</b>. The rings stay centred on your receiver. The <b>arrow</b> returns to your own position; <b>auto range</b> picks a range that holds every aircraft. The figure at the bottom right is the range, and how many aircraft are off the screen.</p></div></div>
+</div>
+
+<h2>Tapping an aircraft</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-card.png" alt="The card that appears when an aircraft is selected, with a small PFD on the right"><figcaption>Tap an aircraft: a card at the bottom, with the aircraft's own flight display on the right.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-page.png" alt="The aircraft's full detail: photo and every reading"><figcaption>Pull the card up: the photo and everything else.</figcaption></figure>
+</div>
+<p>The left of the card shows how far away the aircraft is and in which direction, with the type and the 24-bit address beneath. When an online lookup finds the origin and destination, the distance cell becomes the route and how much of it has been flown. The right of the card is a <b>small PFD</b>, described below.</p>
+<p>Pulled open, the page shows the aircraft's <b>photo</b>, then pressure and satellite altitude, selected altitude, vertical rate, ground speed, track, position, the 24-bit address and how many messages were received. With a network connection it also looks up the <b>registration, the airline, the origin and destination</b>. Photos come from planespotters.net, credited to the photographer at the bottom left; tap one to open its page there. To show photos, put a web address or email in <b>Photo contact</b> in the ADS-B settings: planespotters asks every app for one. The aircraft and photo in these pictures are for demonstration.</p>
+
+<h3>The PFD on the card</h3>
+<div class="part"><img src="img/adsb-pfd.png" alt="The small PFD on the right of the card"><div><b class="name">The instruments the aircraft reports</b><p>A PFD (primary flight display) is the screen in front of each pilot. Everything here sits where a real PFD puts it, and comes from what the aircraft broadcasts over ADS-B or is worked out directly from it. The demonstration aircraft in the picture is climbing and turning right.</p></div></div>
+<table>
+<tr><th>Where</th><th>What</th><th>In the picture</th></tr>
+<tr><td>Left tape</td><td><b>Ground speed</b>, marked <b>GS</b> at the top. The speed over the ground, not airspeed: the two differ by the wind, and ADS-B does not usually send airspeed</td><td>352 km/h</td></tr>
+<tr><td>Right tape</td><td><b>Pressure altitude</b>, the current reading in the box</td><td>846 m</td></tr>
+<tr><td>Cyan figure, top right</td><td><b>Selected altitude</b>: the target the crew dialled into the autopilot. The magenta mark on the tape is where it lies, parked at the end of the tape when out of view. It is not the controller's cleared level, though it usually matches</td><td>1524 m (5000 ft)</td></tr>
+<tr><td>Bottom right</td><td><b>Barometric setting</b>, in hPa. Shows <b>STD</b> when set to standard pressure above the transition altitude</td><td>QNH 1018</td></tr>
+<tr><td>Thin strip, far right</td><td><b>Vertical speed</b>: the needle points up when climbing, down when descending; the figure is m/s in CN units, hundreds of ft/min in ICAO. The scale is compressed, with the middle half covering the first 1000 ft/min</td><td>climbing 3 m/s</td></tr>
+<tr><td>Bottom</td><td><b>Track</b>, in green: the direction the aircraft is actually moving. Not the heading the nose points: with a crosswind they differ, and ADS-B does not usually send the heading</td><td>343°</td></tr>
+<tr><td>Top line</td><td><b>Autopilot</b>: <b>AP</b> when engaged; <b>LNAV</b> following the route laterally, <b>APP</b> approach; <b>VNAV</b> following the route vertically, <b>ALT</b> altitude hold</td><td>AP, LNAV, VNAV</td></tr>
+<tr><td>Green circle in the middle</td><td><b>Flight path vector</b> (the "bird"): how far above or below level the aircraft is actually travelling, <b>computed</b> from the vertical speed and ground speed, against a pitch scale (a line every 2.5°, figures at 10°). It is not the pitch of the nose, which sits a few degrees higher (the angle of attack)</td><td>about +1.7°</td></tr>
+<tr><td>Horizon and the arc above it</td><td><b>Bank</b>, an <b>estimate</b>: the bank a coordinated turn needs at the aircraft's turn rate and ground speed. The horizon tilts by it and the white pointer marks it on the arc (ticks at 10, 20, 30 and 45°). Level in straight flight; no pointer until a turn rate has been heard</td><td>about 12° right</td></tr>
+</table>
+<p>Units follow <b>CN / ICAO</b> at the top of the page: km/h and metres, or knots and feet.</p>
+<p><b>What is reported and what is worked out.</b> Altitude, ground speed, vertical speed, track, selected altitude, barometric setting and the autopilot modes are sent by the aircraft. The flight path vector is computed from two of them, so it is as good as they are. The bank is an estimate: the real bank angle is only in a reply to a ground radar's interrogation, which this app does not decode, and the estimate assumes no wind and no sideslip, so it is off in a strong wind or as a turn begins. <b>The pitch of the nose is not in any message</b>, so the horizon always passes through the centre and never moves up or down.</p>
+<p>Selected altitude, barometric setting and the autopilot modes come from a separate message (target state and status) that <b>not every aircraft sends</b>; older equipment does not. For those the top line and the cyan figures are empty. An aircraft on the ground shows <b>GND</b> on the altitude tape and no flight path vector.</p>
+
+<div class="pager">
+<a href="page-adsb.html"><small>Previous</small>ADS-B</a>
+<a class="next" href="adsb-chart.html"><small>Next</small>The chart over the scope</a>
+</div>
+<footer>SDRViewer Manual · updated with the app. If something is wrong or unclear, tell the author.</footer>
+</main>
+</div>
+</body>
+</html>

@@ -38,18 +38,25 @@
 <a href="pages.html">页面一览</a>
 <a href="page-radio.html">Radio 收音机</a>
 <a href="page-receiver.html">Receiver 接收机</a>
-<a href="page-dstar.html">D-STAR 数字语音</a>
-<a href="page-ysf.html">YSF 数字语音</a>
-<a href="page-dmr.html">DMR 数字语音</a>
+<a class="sub" href="page-dstar.html">D-STAR 数字语音</a>
+<a class="sub" href="page-ysf.html">YSF 数字语音</a>
+<a class="sub" href="page-dmr.html">DMR 数字语音</a>
 <a href="page-aviation.html">Aviation 航空数据链</a>
 <a href="page-atc.html">ATC 航空管制</a>
 <a href="page-aprs.html">APRS</a>
 <a href="page-ais.html">AIS 船舶</a>
 <a class="on" href="page-adsb.html">ADS-B 飞机</a>
+<a class="sub" href="adsb-scope.html">雷达图与飞机卡片</a>
+<a class="sub" href="adsb-chart.html">叠加航图</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path 飞行路径</a>
+<a class="sub" href="adsb-map.html">地图与机场地面</a>
+<a class="sub" href="adsb-terrain.html">地形与障碍物</a>
 </nav>
 <main>
 <h1>ADS-B 飞机雷达</h1>
 <p class="lede">飞机每秒都在 1090 MHz 上广播自己的位置、高度、速度和呼号。这一页把它们收下来画成一张雷达图，再叠上航图：你看到的不只是“天上有架飞机”，而是它正沿着哪条程序进场、要落哪条跑道、落地后滑向哪个登机口。</p>
+
+<div class="note"><p><b>航图从哪里来。</b>雷达和地图上的离场、进场、进近程序，航路，导航台，扇区和障碍物，都来自你导入的 <b>AIP</b>（各国民航部门发布的航行资料汇编）。下载中国、美国（FAA NASR 和 CIFP）、韩国、中国香港、马来西亚、新加坡或中国台湾的 AIP，在本页右上角的齿轮 → <b>AIP data</b> → <b>Import a file</b> 交给 App 即可，不用解压，也不用在电脑上转换。支持哪些文件、去哪里下载、怎么导入，见<a href="aip-import.html">直接导入各国 AIP</a>。<b>看航图不需要接收机</b>：没有连 RTL-SDR 时，地图、雷达图和 <a href="adsb-flightpath.html">Flight Path</a> 照样可以用，只是没有飞机。</p></div>
 
 <figure class="phone"><img class="shot" src="../img/adsb-all.png" alt="洛杉矶上空的 ADS-B 雷达图，所有航图图层全部打开"><figcaption>洛杉矶：所有图层全部打开的样子。信息很多，下面一项一项拆开来看。</figcaption></figure>
 
@@ -65,150 +72,14 @@
 <div class="part"><img src="../img/adsb-part-top.png" alt="页面顶部的按钮"><div><b class="name">顶部的按钮</b><p><b>CN / ICAO</b> 切换单位：CN 是米和公里/小时（中国管制的习惯），ICAO 是英尺和节（世界上多数地方的习惯）。<b>放大镜</b>按呼号、注册号、机型搜索和筛选飞机。<b>齿轮</b>是设置。第二排是图层菜单和雷达 / 地图切换。</p></div></div>
 </div>
 
-<h2>雷达图</h2>
-<figure class="phone"><img class="shot" src="../img/adsb-scope.png" alt="不带航图的雷达图：距离圈、方位刻度和飞机"><figcaption>关掉航图后的纯雷达图：50 公里范围内的十架飞机。</figcaption></figure>
-<p>中心是你的接收位置，一圈圈是距离（公里），外圈是方位角。每架飞机是一个小圆圈，后面拖着一串点是它刚飞过的轨迹，前面伸出的一条线是按当前速度一分钟后会到的位置。</p>
-<div class="parts">
-<div class="part"><img src="../img/adsb-part-label.png" alt="一架飞机的标牌"><div><b class="name">标牌怎么读</b><p>和真实管制雷达的标牌是同一套格式。从上到下：<br><b>A4301</b>　应答机编码 4301<br><b>DEMO01</b>　呼号（航班号）<br><b>023↓08 145</b>　高度 2300 英尺，正在下降，每分钟约 800 英尺；地速 145 节<br><b>A321 M</b>　机型空客 A321，尾流等级中型（H 是重型）</p></div></div>
-<div class="part"><img src="../img/adsb-part-legend.png" alt="左下角的图例"><div><b class="name">颜色和图例</b><p>颜色按飞行阶段分：<b>En route</b> 巡航（6000 米以上）、<b>Approach</b> 进近和离场、<b>Tower</b> 起降阶段（900 米以下）、<b>Ground</b> 地面。后面的数字是各有几架。<b>点一下图例里的某一行，可以隐藏这一类</b>，比如只留下正在起降的飞机。</p></div></div>
-<div class="part"><img src="../img/adsb-part-buttons.png" alt="右下角的按钮"><div><b class="name">移动和缩放</b><p>像地图一样用手指拖动、双指缩放，或者用 <b>+ / −</b>。距离圈始终以你的接收位置为中心。<b>箭头</b>回到自己的位置；<b>auto range</b> 自动选一个能装下所有飞机的范围。右下角的数字是当前范围，以及有几架飞机在屏幕之外。</p></div></div>
-</div>
-
-<h2>点一架飞机</h2>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-card.png" alt="选中飞机后底部出现的卡片，右边是一块小 PFD"><figcaption>点一下飞机：底部出现卡片，右边是这架飞机的飞行仪表。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-page.png" alt="展开后的飞机详情：照片和全部数据"><figcaption>向上拉开卡片：照片和全部数据。</figcaption></figure>
-</div>
-<p>卡片左边是离你多远、在哪个方向，下面是机型和 24 位地址；联网查到起飞和目的机场时，距离那一格换成航线和已飞的比例。右边是一块<b>小 PFD</b>，见下一节。</p>
-<p>向上拉开是详情页：飞机的<b>照片</b>，下面是气压高度和卫星高度、选定高度、升降率、地速、航迹、坐标、24 位地址，以及收到了多少条报文。联网时还会查出<b>注册号、航空公司、起飞和目的机场</b>。照片来自 planespotters.net，左下角是摄影师的署名，点照片打开它在 planespotters 上的页面；要显示照片，需要在 ADS-B 设置的 <b>Photo contact</b> 里填一个网址或邮箱，这是 planespotters 对每个应用的要求。图里的飞机和照片都是演示用的。</p>
-
-<h3>卡片上的 PFD</h3>
-<div class="part"><img src="../img/adsb-pfd.png" alt="卡片右边的小 PFD"><div><b class="name">飞机自己报告的仪表</b><p>PFD（主飞行显示器）是机长正前方那块屏。这里的每一项都按真 PFD 的位置摆放，数据都来自飞机在 ADS-B 里发出来的报文，或者由这些报文直接算出。图里这架演示飞机正在爬升、向右转弯。</p></div></div>
-<table>
-<tr><th>位置</th><th>是什么</th><th>图里</th></tr>
-<tr><td>左边的带子</td><td><b>地速</b>，顶上写着 <b>GS</b>。是飞机相对地面的速度，不是空速：两者差一个风速，空速 ADS-B 一般不发</td><td>352 km/h</td></tr>
-<tr><td>右边的带子</td><td><b>气压高度</b>，中间的框是当前读数</td><td>846 m</td></tr>
-<tr><td>右上角青色数字</td><td><b>选定高度</b>：机组在自动驾驶面板上拨的目标高度。高度带上的品红色小方块是它的位置，超出带子时停在顶端或底端。它不是管制员指令的高度，只是通常相同</td><td>1524 m（5000 英尺）</td></tr>
-<tr><td>右下角</td><td><b>气压基准</b>：高度表拨的气压，百帕。过渡高度以上拨标准气压时显示 <b>STD</b></td><td>QNH 1018</td></tr>
-<tr><td>最右边的细条</td><td><b>升降率</b>：针向上是爬升，向下是下降，旁边的数字 CN 单位下是米/秒，ICAO 单位下是每分钟百英尺。刻度是压缩的，中间一半对应每分钟 1000 英尺以内</td><td>爬升 3 m/s</td></tr>
-<tr><td>底部</td><td><b>航迹</b>：飞机实际在往哪个方向飞，绿色。不是机头指向（航向）：有侧风时两者不同，航向 ADS-B 一般不发</td><td>343°</td></tr>
-<tr><td>顶部一行</td><td><b>自动驾驶</b>：<b>AP</b> 表示自动驾驶接通；<b>LNAV</b> 按航线水平导航，<b>APP</b> 进近；<b>VNAV</b> 按航线垂直导航，<b>ALT</b> 高度保持</td><td>AP、LNAV、VNAV</td></tr>
-<tr><td>中间的绿色小圆圈</td><td><b>飞行航迹矢量</b>（FPV，俗称"小鸟"）：飞机实际飞行的方向比水平高或低多少度，由升降率和地速<b>算出</b>，背后是俯仰刻度（每 2.5°一道，10°标数字）。它不是机头的俯仰角：机头一般比它再高几度（迎角）</td><td>约 +1.7°</td></tr>
-<tr><td>地平线和顶上的弧</td><td><b>坡度</b>：这是<b>估算值</b>。按飞机转弯的快慢和地速，算出协调转弯需要的坡度，地平线跟着倾斜，弧上的白色指针指出角度（弧上刻度是 10°、20°、30°、45°）。直飞时地平线是平的，没收到转弯数据时不画指针</td><td>右转约 12°</td></tr>
-</table>
-<p>单位跟着页面顶部的 <b>CN / ICAO</b> 走：CN 是公里/小时和米，ICAO 是节和英尺。</p>
-<p><b>哪些是飞机报的，哪些是算的。</b>高度、地速、升降率、航迹、选定高度、气压基准和自动驾驶状态都是飞机自己发的。航迹矢量是用其中两项直接算出来的，只要数据准，它就准。坡度是估算：真实的坡度只在飞机回答地面雷达询问时才有，这个应用不解；估算假设没有风、没有侧滑，在大风里或刚开始转弯时会有偏差。<b>机头的俯仰角任何报文都不发</b>，所以地平线始终穿过中心，不会上下移动。</p>
-<p>选定高度、气压基准和自动驾驶这几项来自另一种报文（目标状态报文），<b>不是每架飞机都发</b>，较老的机载设备没有。不发的飞机顶部一行和青色数字就是空的。在地面的飞机高度带显示 <b>GND</b>，没有航迹矢量。</p>
-
-<h2>叠加航图</h2>
-<p>导入<a href="data-file.html">航图数据文件</a>以后，点右上角的<b>图层按钮</b>，可以把航图的内容一层层叠到雷达上。全部打开会很满（就像本页第一张图），建议<b>想看什么开什么</b>。下面每张图都只开了一层。</p>
-
-<h3>离场程序（SID）</h3>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-sid-one.png" alt="只画一条离场程序 ORCKA5"><figcaption>只看一条：ORCKA5 离场。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-sid-all.png" alt="洛杉矶当前跑道方向的全部离场程序"><figcaption>当前跑道方向的全部离场。</figcaption></figure>
-</div>
-<p>绿色的线是离场程序，箭头是飞行方向。飞机起飞后并不是随便飞的，而是沿着这些固定的路线爬升、转弯、加入航路。打开这一层，你会看到刚起飞的飞机一架接一架踩在同一条线上。</p>
+<h2>本节各页</h2>
 <ul>
-<li>图层菜单 → <b>Procedures</b> → 打开 <b>Departures (SID)</b>。</li>
-<li><b>Airport</b>：只画某一个机场的程序。洛杉矶周围有二十个机场，全画会乱。</li>
-<li><b>Runways</b>：选跑道方向。默认 <b>Auto</b>，App 根据正在起降的飞机判断现在用的是哪个方向，只画这个方向的程序。</li>
-<li><b>Procedure</b>：只画选中的那一条，适合对着一架飞机看它到底在飞哪条程序。</li>
+<li><a href="adsb-scope.html">雷达图与飞机卡片</a>：标牌、图例、飞机卡片和小 PFD。</li>
+<li><a href="adsb-chart.html">叠加航图</a>：离场、进场、进近程序，航路和导航台。</li>
+<li><a href="adsb-flightpath.html">Flight Path 飞行路径</a>：从一条跑道到另一条跑道，按公布的航路规划一条完整的航线。</li>
+<li><a href="adsb-map.html">地图与机场地面</a>：卫星图、街道地图，跑道、滑行道和登机口。</li>
+<li><a href="adsb-terrain.html">地形与障碍物</a>：等高线和机场障碍物。</li>
 </ul>
-
-<h3>进场程序（STAR）</h3>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-star-one.png" alt="只画一条进场程序 IRNMN2"><figcaption>只看一条：从西北方向来的 IRNMN2 进场。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-star-all.png" alt="洛杉矶的全部进场程序"><figcaption>全部进场：四面八方汇向机场。</figcaption></figure>
-</div>
-<p>橙色的线是进场程序：从巡航航路下来的飞机，沿着它们下降、减速，在机场附近汇成一列。把范围拉到 150 公里看最清楚，远处的飞机会一架架汇到同一条线上。</p>
-
-<h3>进近程序和等待航线</h3>
-<p>图层菜单里还有 <b>Approaches and missed</b>（进近和复飞）和 <b>Holds</b>（等待航线）：进近是最后对准跑道的那一段，复飞是落不下去时的路线，等待是飞机排队时绕的跑马场形圈。它们只在你的数据文件里有这些内容时才会画出来；洛杉矶示例文件里只有离场和进场，所以这里没有图。</p>
-
-<h3>航路</h3>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-airways.png" alt="100 公里范围的航路"><figcaption>100 公里范围：航路网。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-airways-near.png" alt="40 公里范围的航路和航路点"><figcaption>放大并打开航路点：每个三角是一个航路点。</figcaption></figure>
-</div>
-<p>灰色的细线是航路，相当于天上的高速公路，线旁标着编号（如 V25、J5）。<b>Waypoints</b> 图层把航路点的五字母名字标出来。高空飞过、不在这里起降的飞机，基本都压在某条航路上。</p>
-<ul><li>图层菜单 → <b>Layers</b> → <b>Airways</b>、<b>Waypoints</b>。</li></ul>
-
-<h3>无线电导航台</h3>
-<figure class="phone"><img class="shot" src="../img/adsb-navaids.png" alt="导航台和它们的罗盘圈"><figcaption>导航台：带刻度的圆圈是 VOR，旁边是呼号和频率。</figcaption></figure>
-<p><b>Navaids</b> 图层画出地面的无线电导航台。带一圈刻度的是 VOR，飞机用它来确定自己在导航台的哪个方位；旁边标着三个字母的呼号和频率（如 LAX 113.600）。很多航路和程序就是从一个导航台连到另一个导航台。<b>Airports</b> 图层则标出范围内的其它机场。</p>
-
-<h2>地图</h2>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-map-satellite.png" alt="卫星图上的飞机"><figcaption>卫星图。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-map-street.png" alt="街道地图上的飞机"><figcaption>街道地图。</figcaption></figure>
-</div>
-<p>点右上角的地图按钮，同样的飞机画到地图上：小飞机图标的朝向就是航向，旁边是呼号。地图和雷达图的位置、缩放是同步的，来回切换看的是同一块地方。右下角的按钮在<b>卫星图</b>和<b>街道地图</b>之间切换；卫星图上还可以叠加道路。地图需要联网加载。</p>
-<figure class="phone"><img class="shot" src="../img/adsb-map-star.png" alt="卫星图上叠加一条进场程序"><figcaption>航图同样可以叠在地图上：一条进场程序沿着海岸线进入洛杉矶。</figcaption></figure>
-<p>雷达图上能开的图层，地图上都能开。在卫星图上看程序特别直观：这条进场路线从哪座山上过、在哪里出海、最后怎么对准跑道，一目了然。</p>
-
-<p>上面那两条程序放到卫星图上，位置相同：</p>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-map-sid.png" alt="ORCKA5"><figcaption>卫星图上的同一条离场：ORCKA5。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-map-star-one.png" alt="IRNMN2"><figcaption>卫星图上的同一条进场：IRNMN2。</figcaption></figure>
-</div>
-
-<h2>机场地面：跑道、滑行道和登机口</h2>
-<p>把地图放大到机场，会出现另一层内容：跑道、滑行道和登机口。</p>
-<figure class="phone"><img class="shot" src="../img/adsb-map-airport.png" alt="卫星图上的洛杉矶机场全貌"><figcaption>放大到机场：黄线是滑行道，白字是跑道号。</figcaption></figure>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-map-gates.png" alt="卫星图上的登机口编号和滑行道名"><figcaption>再放大：登机口编号和滑行道名。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-map-taxiways.png" alt="街道地图上的滑行道和登机口"><figcaption>街道地图上更清楚。</figcaption></figure>
-</div>
-<ul>
-<li><b>黄线</b>是滑行道，旁边的字母（C、B、D10）是滑行道的名字，和地面管制在频率里说的一样。</li>
-<li><b>灰色宽带</b>是跑道，两端标着跑道号（06R/24L、07L/25R）。</li>
-<li><b>蓝色的数字</b>是登机口和停机位（41、130、148…）。</li>
-<li>在地面上的飞机同样有位置：可以看到它停在哪个登机口，或者正沿哪条滑行道滑向跑道。</li>
-</ul>
-<p>雷达图上也有同样的内容，放大到几公里以内就会出现：</p>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-scope-ground.png" alt="雷达图上的机场地面，3 公里范围"><figcaption>雷达图，3 公里：整个机场。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-scope-gates.png" alt="雷达图上的登机口和滑行道名，1 公里范围"><figcaption>雷达图，1 公里：登机口和滑行道名。</figcaption></figure>
-</div>
-<ul>
-<li>图层菜单 → <b>Airport ground</b> 里有三个开关：<b>Runways and taxiways</b>、<b>Taxiway names</b>、<b>Gates</b>。</li>
-<li>这一层的数据来自 OpenStreetMap，<b>不需要航图数据文件</b>，全世界大多数机场都有，第一次查看某个机场时需要联网。</li>
-</ul>
-
-<h2>地形等高线</h2>
-<figure class="phone"><img class="shot" src="../img/adsb-terrain.png" alt="黑底地图上的香港地形：橙色等高线和分层设色"><figcaption>香港：橙色等高线，越高颜色越深。</figcaption></figure>
-<p>点地图右下角的<b>山形按钮</b>，地图上会画出地形：橙色的等高线加分层设色，越高颜色越深，和纸质航图上画山的方式一样。飞机在山区进近时为什么要绕、为什么高度压得那么高，一看就明白。</p>
-<ul>
-<li>等高线随缩放变密：远看每 500 英尺一条，放大后 250 英尺、100 英尺一条。单位跟顶部的 <b>CN / ICAO</b> 走，CN 用米（200、100、50 米一条）。</li>
-<li>分层设色从<b>附近机场的标高</b>起算，按高出多少分档（ICAO：500、1000、2000、3000、5000 英尺…；CN：150、300、600、1000、1500 米…），和进近图画地形的方式一样。高原上的平原（呼和浩特、拉萨河谷）是透明的，只有高出机场的山才上色。等高线仍按海拔标注。</li>
-<li><b>雷达图上也有</b>，同一个按钮控制。雷达图不加载地图，只画地形，适合单独看山和程序的关系。</li>
-<li><b>放行路线图</b>（<a href="page-aviation.html">航空数据链</a>页）和 APRS 地图（含 Track 页）上也有同样的开关。</li>
-<li>高程数据来自 AWS 公开的 Terrain Tiles（SRTM、GMTED2010、ETOPO1），全世界都有，第一次看某个地方时需要联网，之后会缓存。精度约 30 米，是地形数据的精度，<b>不是航图，不能用于飞行</b>。</li>
-</ul>
-
-<h2>障碍物</h2>
-<div class="pair">
-<figure class="phone"><img class="shot" src="../img/adsb-obstacles.png" alt="卫星图上香港的有灯山头，带标高"><figcaption>卫星图：屯门、大榄涌一带装有障碍灯的山头，数字是标高（英尺）。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/adsb-obstacles-airport.png" alt="香港机场内的障碍物：塔台、风速计、下滑台天线"><figcaption>放大到机场：塔台（283）、NAT 塔（336）、风速计和下滑台天线。</figcaption></figure>
-</div>
-<p>导入的 AIP 里有<b>机场障碍物</b>（AD 2.10）：机场周围的高楼、天线、烟囱、山头，以及它们的标高。图层菜单 → <b>Layers</b> → <b>Obstacles</b> 打开后，它们用航图上的符号画出来：</p>
-<ul>
-<li><b>倒 V 加一个点</b>是单个障碍物（楼、塔、天线、烟囱、风机）；<b>两个倒 V</b> 是成组的（输电线、成片建筑）；顶上有<b>光芒</b>的是装了障碍灯的；<b>一个点</b>是山头的标高点。</li>
-<li>符号下面的数字是<b>海拔标高</b>，单位跟 CN / ICAO 走，按航图的习惯向上取整。重叠时只留较高的那个数字。</li>
-<li>黑底地图上是橙色，卫星图上是浅黄色加深色描边。</li>
-<li>放大到 zoom 10 左右才出现；海拔不到 100 米的（机场里的风速计、天线等）要再放大才出现。雷达图上范围在 30 公里以内才画，低矮的在 10 公里以内。</li>
-</ul>
-<p>目前有障碍物数据的出版物：</p>
-<ul>
-<li><b>中国香港 AIP</b>：香港机场的 60 个场内障碍物和 9 座装有障碍灯的山头，坐标是公布的原值。</li>
-<li><b>中国 AIP</b>：82 个机场，约 6900 个障碍物。中国 AIP 不给坐标，只给离机场基准点或跑道中点的磁方位和距离，App 用该机场自己公布的磁差换算出位置。按地形数据抽查，八成的山头和实际地形高度相差不到 50 米。</li>
-<li><b>韩国 AIP</b>：18 个机场，约 400 个，坐标是公布的原值。</li>
-<li><b>中国台湾 AIP</b>：15 个机场的起降航道障碍物，约 220 个。</li>
-<li><b>马来西亚 AIP</b>：约 800 个。表里位置或标高写作 NIL 的（比如“成片的高树”）没有画。</li>
-</ul>
-<p>同一个障碍物被几个机场重复列出时（比如上海虹桥和浦东都列了陆家嘴的高楼，深圳也列了香港的山），只画一次，用离它最近的那个机场推算的位置。</p>
-<div class="note"><p><b>要重新导入一次。</b>2026-11-24 以前导入的 AIP 里没有障碍物，请在 AIP data 页把同一份文件（或同一个网址）再导入一次，见<a href="aip-import.html">导入 AIP</a>。</p></div>
 
 <h2>可以看些什么</h2>
 <ul>
@@ -236,6 +107,7 @@
 
 <div class="pager">
 <a href="page-ais.html"><small>上一篇</small>AIS 船舶</a>
+<a class="next" href="adsb-scope.html"><small>下一篇</small>雷达图与飞机卡片</a>
 </div>
 <footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
 </main>

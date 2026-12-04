@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Path 飞行路径 · SDRViewer 使用手册</title>
+<meta name="description" content="选一个起飞机场和跑道、一个目的机场和跑道，App 按公布的离场、航路、进场和进近程序连出一条完整的航线，画在地图和雷达上。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="../adsb-flightpath.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<a href="start.html">需要准备什么</a>
+<h4>安装 rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">树莓派</a>
+<a href="bridge-bl618.html">BL618 无线小板</a>
+<h4>连接</h4>
+<a href="connect.html">在 App 里连接</a>
+<a href="troubleshoot.html">连不上怎么办</a>
+<h4>航图数据</h4>
+<a href="aip-import.html">直接导入各国 AIP</a>
+<a href="data-file.html">航图数据文件（JSON）</a>
+<h4>各页面说明</h4>
+<a href="pages.html">页面一览</a>
+<a href="page-radio.html">Radio 收音机</a>
+<a href="page-receiver.html">Receiver 接收机</a>
+<a class="sub" href="page-dstar.html">D-STAR 数字语音</a>
+<a class="sub" href="page-ysf.html">YSF 数字语音</a>
+<a class="sub" href="page-dmr.html">DMR 数字语音</a>
+<a href="page-aviation.html">Aviation 航空数据链</a>
+<a href="page-atc.html">ATC 航空管制</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS 船舶</a>
+<a href="page-adsb.html">ADS-B 飞机</a>
+<a class="sub" href="adsb-scope.html">雷达图与飞机卡片</a>
+<a class="sub" href="adsb-chart.html">叠加航图</a>
+<a class="sub on" href="adsb-flightpath.html">Flight Path 飞行路径</a>
+<a class="sub" href="adsb-map.html">地图与机场地面</a>
+<a class="sub" href="adsb-terrain.html">地形与障碍物</a>
+</nav>
+<main>
+<h1>Flight Path 飞行路径</h1>
+<p class="lede">从一条跑道到另一条跑道：选好起飞和落地的机场、跑道，App 在导入的 AIP 里挑出离场程序、航路、进场程序和进近程序，连成一条完整的航线，再把它单独画在地图和雷达上。界面仿照驾驶舱里的飞行管理计算机（MCDU），读起来和机组看到的一样。</p>
+
+<figure class="phone"><img class="shot" src="../img/adsb-fp-map.png" alt="地图上从洛杉矶到旧金山的整条航线"><figcaption>洛杉矶 25R 到旧金山 28L：绿色离场、白色航路、橙色进场、蓝色进近。</figcaption></figure>
+
+<div class="note"><p><b>关于截图。</b>本页用美国 FAA 的公开数据（NASR 和 CIFP）规划洛杉矶（KLAX）到旧金山（KSFO），导入方法见<a href="aip-import.html">直接导入各国 AIP</a>。没有导入 AIP 时这个功能没有东西可用。</p></div>
+
+<h2>打开</h2>
+<ol class="steps">
+<li><strong>点右上角第二排的图层按钮</strong>菜单里有 <b>Flight Path…</b>，点它打开飞行路径页。</li>
+<li><strong>选起飞和目的机场</strong>点 <b>DEPARTURE FROM</b> 和 <b>ARRIVAL TO</b> 那一行，在列表里搜机场的四字码或名字。</li>
+<li><strong>选跑道，其余可以交给 AUTO</strong>离场程序、进近、进场程序和航路都会自动选好，标着 <b>AUTO</b>；想换哪一项再点哪一项。</li>
+<li><strong>点 Done</strong>航线画到地图和雷达上。设好以后，图层菜单里这一项变成 <b>KLAX → KSFO</b>，里面有 <b>Edit Flight Path…</b>（修改）和 <b>Clear Flight Path</b>（清除）。</li>
+</ol>
+
+<h2>起飞和落地</h2>
+<figure class="phone"><img class="shot" src="../img/adsb-fp-sheet.png" alt="飞行路径页上半部分：起飞机场、跑道和离场程序，目的机场、跑道、进近和进场程序"><figcaption>上半部分：起飞一组、落地一组。</figcaption></figure>
+<ul>
+<li><b>RWY</b>：跑道。<b>AVAILABLE RUNWAYS</b> 按方向成对列出，左边是 <b>&lt;</b> 的可以点。AIP 写明“主要用于起飞 / 落地”的跑道排在前面，其余收在 <b>OTHER</b> 里。用哪个方向起降取决于当天的风，AIP 里没有，所以由你来选；App 会记住你在每个机场上次选的跑道。</li>
+<li><b>SID</b>：离场程序，只列从这条跑道出发的。</li>
+<li><b>APPR</b> 和 <b>STAR</b>：进近程序和进场程序。顺序和空客的 MCDU 一样，<b>先选进近，再选进场</b>：进场程序只列终点正好是这个进近起点的那些，接得上的才给选。</li>
+<li>标着 <b>(ATC)</b> 的程序是“按管制指令使用”的，可以手动选，AUTO 不会选它们。</li>
+</ul>
+
+<h2>航路</h2>
+<figure class="phone"><img class="shot" src="../img/adsb-fp-enroute.png" alt="EN ROUTE：三条候选航路、手动输入和 LEGS 入口"><figcaption>EN ROUTE：三条候选，每条写着离场、进场程序和全程距离。</figcaption></figure>
+<p>App 在公布的航路网里找从离场程序终点到进场程序起点的路线，给出最短的<b>三条候选</b>。每条上面一行是用到的离场和进场程序和全程海里数，下面是航路串，比如 <b>MOOOS DCT RZS J501 PEGRS DCT SERFR</b>：航路点、航路名、航路点交替，<b>DCT</b> 是两点之间直飞。点 <b>&lt;</b> 换成那一条。</p>
+<ul>
+<li>航路按公布的<b>方向</b>走：单向航路不会反着飞。中国 AIP 里约四成航段是单向的。</li>
+<li><b>&lt;TYPE ROUTE</b> 可以自己输入航路串，比如从飞行计划里抄来的。输入的内容只检查、不改：航段反着飞了，或者某个点不在那条航路上，会显示黄色的 <b>DISCONTINUITY</b>（航路断开）并说明原因。</li>
+<li>底下的小地图是预览，和点 Done 以后地图上画的一样。</li>
+</ul>
+<div class="note"><p><b>这是建议，不是实际航线。</b>App 算的是公布航路里最短的合法走法。某一对城市之间实际怎么飞，是另外一套规定（比如中国的航线走向规定），不在任何 AIP 里；同一对机场可能有几条距离相差无几的走法，只有看真实的航迹才知道航空公司用哪条。</p></div>
+
+<h2>LEGS 航段表</h2>
+<figure class="phone"><img class="shot" src="../img/adsb-fp-legs.png" alt="F-PLN 页：每个航路点的航迹、距离和高度速度限制"><figcaption>LEGS：和 MCDU 的 F-PLN 页一样，一行一个点。</figcaption></figure>
+<p>点 <b>LEGS&gt;</b> 打开整条航线的航段表。每一行上面小字是这一段属于哪个程序或哪条航路，大字是航路点；右边依次是航迹（<b>TRK</b>）、距离（<b>DIST</b>，海里）和这个点的高度、速度限制（<b>ALT/SPD</b>）。</p>
+<ul>
+<li><b>≥945</b> 表示不低于 945，<b>≤2438/≥1494</b> 表示在两者之间，<b>FL200</b> 是飞行高度层；高度单位跟 AIP 数据一样是米，飞行高度层照原样写。<b>AT280</b>、<b>MAX250</b> 是速度（节）。</li>
+<li><b>---F-PLN DISCONTINUITY---</b>：前后两段没有接上，下面写着断在哪两个点之间。美国的进场程序常常停在雷达引导的起点，和进近程序之间就会有这样一个断开，实际是管制员引导飞机接上的。</li>
+<li>最后一行是跑道入口。</li>
+</ul>
+
+<h2>地图和雷达上</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-fp-dep.png" alt="洛杉矶起飞一端的离场程序"><figcaption>起飞一端：离场程序（绿）。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-fp-arr.png" alt="旧金山落地一端的进场和进近程序"><figcaption>落地一端：进场（橙）接进近（蓝）。</figcaption></figure>
+</div>
+<p>设好飞行路径后，<b>地图和雷达只画这条航线用到的程序和航路</b>，其它程序和航路都不画，在任何缩放级别都是如此，方便对着一架正在飞这条航线的飞机看。颜色和<a href="adsb-chart.html">叠加航图</a>一样：</p>
+<ul>
+<li><b>绿色</b>：离场程序，从跑道末端开始，到它接上航路的那个点为止。离场一端只有绿色：橙色是<b>进场</b>程序的颜色，只出现在目的机场一端。</li>
+<li><b>白色</b>：航路。</li>
+<li><b>橙色</b>：进场程序。</li>
+<li><b>蓝色</b>：进近程序；最后一段接到跑道的是蓝色虚线。</li>
+<li><b>红色细虚线</b>：复飞程序，落不下去时飞的路线。</li>
+</ul>
+<p>图层菜单 → <b>Procedures</b> 里的开关仍然管用，可以单独关掉离场、进场或进近。<b>Clear Flight Path</b> 之后，地图恢复成原来的样子。</p>
+
+<h2>和真实航迹对照</h2>
+<p>拿 Flightradar24 之类网站上的真实航迹来对照，通常大体一致，但有两种差别是正常的：</p>
+<ul>
+<li><b>管制提前叫转弯。</b>离场程序常写着“沿跑道方向飞到某个距离再转弯”，实际上管制员经常在飞机爬到安全高度后就让它“左转直飞某点”，真实航迹会比程序早转弯、近一些。航图上的 <b>or by ATC</b> 就是指这种情况。</li>
+<li><b>雷达引导。</b>进场和进近之间、繁忙时段的进场途中，管制员会给航向，把飞机引导到五边上，真实航迹会切掉程序里的一些角。</li>
+</ul>
+
+<h2>常见情况</h2>
+<table>
+<tr><th>现象</th><th>原因和办法</th></tr>
+<tr><td>列表里没有想要的机场</td><td>没有导入这个国家或地区的 AIP，或者 AIP 里这个机场没有仪表程序。</td></tr>
+<tr><td>显示 NO ROUTE IN THE IMPORTED DATA</td><td>两个机场之间在导入的航路网里连不通，比如两个国家的 AIP 只导入了一个。也可以用 &lt;TYPE ROUTE 自己输入。</td></tr>
+<tr><td>出现 DISCONTINUITY</td><td>某两段在数据里接不上：常见于进场程序停在雷达引导起点的机场，或者手动输入的航路串有误。下面一行说明断在哪里。</td></tr>
+<tr><td>某个机场只有部分程序</td><td>App 读的是 AIP 里的数据库编码表（RNAV 程序）。没有编码表的传统程序目前还在逐步加入。</td></tr>
+<tr><td>规划时一直显示 PLANNING...</td><td>导入的数据很多时（比如整个美国的 CIFP），第一次规划要多等几秒。</td></tr>
+</table>
+
+<div class="pager">
+<a href="adsb-chart.html"><small>上一篇</small>叠加航图</a>
+<a class="next" href="adsb-map.html"><small>下一篇</small>地图与机场地面</a>
+</div>
+<footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>

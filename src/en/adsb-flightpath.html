@@ -1,0 +1,75 @@
+<!-- Flight Path | Choose a departure airport and runway and an arrival airport and runway; the app joins the published departure, airways, arrival and approach into one route and draws it on the map and the scope. -->
+<h1>Flight Path</h1>
+<p class="lede">From one runway to another: choose where the flight leaves and lands, and the app picks a departure, airways, an arrival and an approach out of the imported AIP, joins them into one route, and draws that route alone on the map and the scope. The page is laid out like a cockpit's flight management computer (MCDU), so it reads the way a crew sees it.</p>
+
+<figure class="phone"><img class="shot" src="img/adsb-fp-map.png" alt="The whole route from Los Angeles to San Francisco on the map"><figcaption>Los Angeles 25R to San Francisco 28L: green departure, white airways, orange arrival, blue approach.</figcaption></figure>
+
+<div class="note"><p><b>About the pictures.</b> This page plans Los Angeles (KLAX) to San Francisco (KSFO) from the FAA's public data (NASR and CIFP); importing it is described in <a href="aip-import.html">Importing an AIP directly</a>. With no AIP imported there is nothing for this feature to use.</p></div>
+
+<h2>Opening it</h2>
+<ol class="steps">
+<li><strong>Tap the layers button</strong>in the second row at the top right. Its menu has <b>Flight Path…</b>.</li>
+<li><strong>Choose the two airports</strong>Tap the <b>DEPARTURE FROM</b> and <b>ARRIVAL TO</b> rows and search the list by ICAO code or name.</li>
+<li><strong>Choose the runways and leave the rest on AUTO</strong>The departure, approach, arrival and airways are chosen for you and marked <b>AUTO</b>; tap any of them to change it.</li>
+<li><strong>Tap Done</strong>The route is drawn on the map and the scope. Once set, the menu item becomes <b>KLAX → KSFO</b>, with <b>Edit Flight Path…</b> and <b>Clear Flight Path</b> inside.</li>
+</ol>
+
+<h2>Departure and arrival</h2>
+<figure class="phone"><img class="shot" src="img/adsb-fp-sheet.png" alt="The upper half of the page: departure airport, runway and SID; arrival airport, runway, approach and STAR"><figcaption>The upper half: one group for leaving, one for landing.</figcaption></figure>
+<ul>
+<li><b>RWY</b>: the runway. <b>AVAILABLE RUNWAYS</b> lists them in pairs by direction, and those with <b>&lt;</b> can be tapped. Runways the AIP says are "mainly used" for departure or arrival come first, the rest are behind <b>OTHER</b>. Which way an airport operates depends on the day's wind, which no AIP knows, so that choice is yours; the app remembers the last runway you chose at each airport.</li>
+<li><b>SID</b>: the departure, listing only those from that runway.</li>
+<li><b>APPR</b> and <b>STAR</b>: the approach and the arrival. As on an Airbus MCDU, <b>the approach is chosen first</b>: only arrivals that end where that approach begins are offered.</li>
+<li>Procedures marked <b>(ATC)</b> are used only on a controller's instruction. You can pick one yourself; AUTO never does.</li>
+</ul>
+
+<h2>En route</h2>
+<figure class="phone"><img class="shot" src="img/adsb-fp-enroute.png" alt="EN ROUTE: three candidate routes, typing a route, and LEGS"><figcaption>EN ROUTE: three candidates, each with its departure, arrival and total distance.</figcaption></figure>
+<p>The app searches the published airways from the end of the departure to the start of the arrival and offers the <b>three shortest</b>. Each shows the departure and arrival it uses and its length in nautical miles, then the route string, for example <b>MOOOS DCT RZS J501 PEGRS DCT SERFR</b>: fix, airway, fix in turn, with <b>DCT</b> for direct. Tap <b>&lt;</b> to take that one.</p>
+<ul>
+<li>Airways are flown in their <b>published direction</b>: a one-way airway is never flown backwards. About four in ten segments in AIP China are one-way.</li>
+<li><b>&lt;TYPE ROUTE</b> lets you type a route string, copied from a flight plan, say. What you type is checked, never corrected: a segment flown against its direction, or a fix that is not on that airway, shows an amber <b>DISCONTINUITY</b> with the reason.</li>
+<li>The small map underneath is a preview of what Done draws.</li>
+</ul>
+<div class="note"><p><b>A suggestion, not the route flown.</b> The app finds the shortest legal way over the published airways. Which way a given city pair is actually flown is set by separate rules (China's route-direction rules, for instance) that are in no AIP, and one pair of airports may have several ways within a few miles of each other. Only a real track shows which one the airline uses.</p></div>
+
+<h2>The LEGS page</h2>
+<figure class="phone"><img class="shot" src="img/adsb-fp-legs.png" alt="The F-PLN page: track, distance and altitude and speed limits at each fix"><figcaption>LEGS: like the MCDU's F-PLN page, a row per fix.</figcaption></figure>
+<p><b>LEGS&gt;</b> opens the whole route as a list of legs. In each row the small text names the procedure or airway the leg belongs to and the large text is the fix; on the right are the track (<b>TRK</b>), the distance (<b>DIST</b>, nautical miles) and the altitude and speed limits at that fix (<b>ALT/SPD</b>).</p>
+<ul>
+<li><b>≥945</b> is at or above 945, <b>≤2438/≥1494</b> is between the two, <b>FL200</b> a flight level. Altitudes are in metres as the AIP data holds them; flight levels are written as they are. <b>AT280</b> and <b>MAX250</b> are speeds in knots.</li>
+<li><b>---F-PLN DISCONTINUITY---</b>: two parts that do not join, with the two fixes it falls between underneath. American arrivals often end where radar vectors begin, so there is one between the arrival and the approach; in practice a controller joins them.</li>
+<li>The last row is the runway threshold.</li>
+</ul>
+
+<h2>On the map and the scope</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-fp-dep.png" alt="The departure end at Los Angeles"><figcaption>The departure end: the SID (green).</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-fp-arr.png" alt="The arrival end at San Francisco"><figcaption>The arrival end: the STAR (orange) into the approach (blue).</figcaption></figure>
+</div>
+<p>While a flight path is set, <b>the map and the scope draw only the procedures and airways it uses</b>, at every zoom, so an aircraft flying that route can be watched against it. The colours are those of <a href="adsb-chart.html">the chart over the scope</a>:</p>
+<ul>
+<li><b>Green</b>: the departure, from the end of the runway to the fix where it joins the airways. The departure end is green only: orange is the colour of an <b>arrival</b> and appears only at the destination.</li>
+<li><b>White</b>: airways.</li>
+<li><b>Orange</b>: the arrival.</li>
+<li><b>Blue</b>: the approach; its last part, to the runway, is a blue dashed line.</li>
+<li><b>Thin red dashes</b>: the missed approach, flown if the landing is abandoned.</li>
+</ul>
+<p>The switches under <b>Procedures</b> in the layers menu still work, to turn the departure, arrival or approach off on their own. After <b>Clear Flight Path</b> the map is as it was.</p>
+
+<h2>Against a real track</h2>
+<p>Laid beside a real track from Flightradar24 or similar, the route usually agrees in shape. Two differences are normal:</p>
+<ul>
+<li><b>An early turn from the controller.</b> A departure often says to fly the runway heading to some distance before turning; controllers often clear an aircraft to "turn left direct" a fix as soon as it is high enough, so the real track turns sooner and tighter. <b>or by ATC</b> on a chart means exactly this.</li>
+<li><b>Radar vectors.</b> Between the arrival and the approach, and on busy arrivals, controllers give headings onto the final approach, and the real track cuts corners off the procedure.</li>
+</ul>
+
+<h2>Common situations</h2>
+<table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>The airport is not in the list</td><td>That country's AIP is not imported, or the airport has no instrument procedures in it.</td></tr>
+<tr><td>NO ROUTE IN THE IMPORTED DATA</td><td>The two airports do not connect over the imported airways, for instance when only one of two countries' AIPs is imported. You can type a route with &lt;TYPE ROUTE.</td></tr>
+<tr><td>A DISCONTINUITY appears</td><td>Two parts do not join in the data: usually an arrival that ends where vectors begin, or a typed route with a mistake. The line under it says where.</td></tr>
+<tr><td>An airport has only some of its procedures</td><td>The app reads the AIP's database coding tables (RNAV procedures). Conventional procedures with no coding table are being added.</td></tr>
+<tr><td>PLANNING... stays on screen</td><td>With a lot of data imported (all of the United States' CIFP, say), the first plan takes a few seconds longer.</td></tr>
+</table>

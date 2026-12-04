@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>地形与障碍物 · SDRViewer 使用手册</title>
+<meta name="description" content="橙色等高线和分层设色，AIP 里的机场障碍物。">
+<link rel="stylesheet" href="../assets/style.css">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="../adsb-terrain.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<a href="start.html">需要准备什么</a>
+<h4>安装 rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">树莓派</a>
+<a href="bridge-bl618.html">BL618 无线小板</a>
+<h4>连接</h4>
+<a href="connect.html">在 App 里连接</a>
+<a href="troubleshoot.html">连不上怎么办</a>
+<h4>航图数据</h4>
+<a href="aip-import.html">直接导入各国 AIP</a>
+<a href="data-file.html">航图数据文件（JSON）</a>
+<h4>各页面说明</h4>
+<a href="pages.html">页面一览</a>
+<a href="page-radio.html">Radio 收音机</a>
+<a href="page-receiver.html">Receiver 接收机</a>
+<a class="sub" href="page-dstar.html">D-STAR 数字语音</a>
+<a class="sub" href="page-ysf.html">YSF 数字语音</a>
+<a class="sub" href="page-dmr.html">DMR 数字语音</a>
+<a href="page-aviation.html">Aviation 航空数据链</a>
+<a href="page-atc.html">ATC 航空管制</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS 船舶</a>
+<a href="page-adsb.html">ADS-B 飞机</a>
+<a class="sub" href="adsb-scope.html">雷达图与飞机卡片</a>
+<a class="sub" href="adsb-chart.html">叠加航图</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path 飞行路径</a>
+<a class="sub" href="adsb-map.html">地图与机场地面</a>
+<a class="sub on" href="adsb-terrain.html">地形与障碍物</a>
+</nav>
+<main>
+<h1>地形与障碍物</h1>
+<h2>地形等高线</h2>
+<figure class="phone"><img class="shot" src="../img/adsb-terrain.png" alt="黑底地图上的香港地形：橙色等高线和分层设色"><figcaption>香港：橙色等高线，越高颜色越深。</figcaption></figure>
+<p>点地图右下角的<b>山形按钮</b>，地图上会画出地形：橙色的等高线加分层设色，越高颜色越深，和纸质航图上画山的方式一样。飞机在山区进近时为什么要绕、为什么高度压得那么高，一看就明白。</p>
+<ul>
+<li>等高线随缩放变密：远看每 500 英尺一条，放大后 250 英尺、100 英尺一条。单位跟顶部的 <b>CN / ICAO</b> 走，CN 用米（200、100、50 米一条）。</li>
+<li>分层设色从<b>附近机场的标高</b>起算，按高出多少分档（ICAO：500、1000、2000、3000、5000 英尺…；CN：150、300、600、1000、1500 米…），和进近图画地形的方式一样。高原上的平原（呼和浩特、拉萨河谷）是透明的，只有高出机场的山才上色。等高线仍按海拔标注。</li>
+<li><b>雷达图上也有</b>，同一个按钮控制。雷达图不加载地图，只画地形，适合单独看山和程序的关系。</li>
+<li><b>放行路线图</b>（<a href="page-aviation.html">航空数据链</a>页）和 APRS 地图（含 Track 页）上也有同样的开关。</li>
+<li>高程数据来自 AWS 公开的 Terrain Tiles（SRTM、GMTED2010、ETOPO1），全世界都有，第一次看某个地方时需要联网，之后会缓存。精度约 30 米，是地形数据的精度，<b>不是航图，不能用于飞行</b>。</li>
+</ul>
+
+<h2>障碍物</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-obstacles.png" alt="卫星图上香港的有灯山头，带标高"><figcaption>卫星图：屯门、大榄涌一带装有障碍灯的山头，数字是标高（英尺）。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-obstacles-airport.png" alt="香港机场内的障碍物：塔台、风速计、下滑台天线"><figcaption>放大到机场：塔台（283）、NAT 塔（336）、风速计和下滑台天线。</figcaption></figure>
+</div>
+<p>导入的 AIP 里有<b>机场障碍物</b>（AD 2.10）：机场周围的高楼、天线、烟囱、山头，以及它们的标高。图层菜单 → <b>Layers</b> → <b>Obstacles</b> 打开后，它们用航图上的符号画出来：</p>
+<ul>
+<li><b>倒 V 加一个点</b>是单个障碍物（楼、塔、天线、烟囱、风机）；<b>两个倒 V</b> 是成组的（输电线、成片建筑）；顶上有<b>光芒</b>的是装了障碍灯的；<b>一个点</b>是山头的标高点。</li>
+<li>符号下面的数字是<b>海拔标高</b>，单位跟 CN / ICAO 走，按航图的习惯向上取整。重叠时只留较高的那个数字。</li>
+<li>黑底地图上是橙色，卫星图上是浅黄色加深色描边。</li>
+<li>放大到 zoom 10 左右才出现；海拔不到 100 米的（机场里的风速计、天线等）要再放大才出现。雷达图上范围在 30 公里以内才画，低矮的在 10 公里以内。</li>
+</ul>
+<p>目前有障碍物数据的出版物：</p>
+<ul>
+<li><b>中国香港 AIP</b>：香港机场的 60 个场内障碍物和 9 座装有障碍灯的山头，坐标是公布的原值。</li>
+<li><b>中国 AIP</b>：82 个机场，约 6900 个障碍物。中国 AIP 不给坐标，只给离机场基准点或跑道中点的磁方位和距离，App 用该机场自己公布的磁差换算出位置。按地形数据抽查，八成的山头和实际地形高度相差不到 50 米。</li>
+<li><b>韩国 AIP</b>：18 个机场，约 400 个，坐标是公布的原值。</li>
+<li><b>中国台湾 AIP</b>：15 个机场的起降航道障碍物，约 220 个。</li>
+<li><b>马来西亚 AIP</b>：约 800 个。表里位置或标高写作 NIL 的（比如“成片的高树”）没有画。</li>
+</ul>
+<p>同一个障碍物被几个机场重复列出时（比如上海虹桥和浦东都列了陆家嘴的高楼，深圳也列了香港的山），只画一次，用离它最近的那个机场推算的位置。</p>
+<div class="note"><p><b>要重新导入一次。</b>2026-11-24 以前导入的 AIP 里没有障碍物，请在 AIP data 页把同一份文件（或同一个网址）再导入一次，见<a href="aip-import.html">导入 AIP</a>。</p></div>
+
+<div class="pager">
+<a href="adsb-map.html"><small>上一篇</small>地图与机场地面</a>
+</div>
+<footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>

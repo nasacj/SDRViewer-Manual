@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terrain and obstacles · SDRViewer Manual</title>
+<meta name="description" content="Orange contours and layer tints; the aerodrome obstacles in an AIP.">
+<link rel="stylesheet" href="assets/style.css">
+<script>window.MANUAL = {copy: "Copy", copied: "Copied"};</script>
+<script src="assets/site.js"></script>
+</head>
+<body data-soon="soon">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="Contents">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>Manual</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="zh/adsb-terrain.html">中文</a>
+  <button class="iconbtn" id="theme" aria-label="Light or dark">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>Start</h4>
+<a href="index.html">Home</a>
+<a href="start.html">What you need</a>
+<h4>Install rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">Raspberry Pi</a>
+<a href="bridge-bl618.html">BL618 Wi-Fi board</a>
+<h4>Connect</h4>
+<a href="connect.html">Connect in the app</a>
+<a href="troubleshoot.html">If it will not connect</a>
+<h4>Airspace data</h4>
+<a href="aip-import.html">Importing an AIP directly</a>
+<a href="data-file.html">Airspace data file (JSON)</a>
+<h4>The pages</h4>
+<a href="pages.html">All pages</a>
+<a href="page-radio.html">Radio</a>
+<a href="page-receiver.html">Receiver</a>
+<a class="sub" href="page-dstar.html">D-STAR digital voice</a>
+<a class="sub" href="page-ysf.html">YSF digital voice</a>
+<a class="sub" href="page-dmr.html">DMR digital voice</a>
+<a href="page-aviation.html">Aviation</a>
+<a href="page-atc.html">ATC</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS</a>
+<a href="page-adsb.html">ADS-B</a>
+<a class="sub" href="adsb-scope.html">Scope and aircraft card</a>
+<a class="sub" href="adsb-chart.html">The chart</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path</a>
+<a class="sub" href="adsb-map.html">Map and airport ground</a>
+<a class="sub on" href="adsb-terrain.html">Terrain and obstacles</a>
+</nav>
+<main>
+<h1>Terrain and obstacles</h1>
+<h2>Terrain contours</h2>
+<figure class="phone"><img class="shot" src="img/adsb-terrain.png" alt="Hong Kong's terrain on the dark map: orange contours and layered tint"><figcaption>Hong Kong: orange contours, darker the higher it goes.</figcaption></figure>
+<p>The <b>mountain button</b> at the map's lower right draws the terrain: orange contour lines over a layered tint, darker with height, the way a paper chart draws high ground. Why an approach into hilly country turns where it does, and why it holds so high, becomes plain.</p>
+<ul>
+<li>Contours get closer as you zoom in: every 500 ft from afar, then 250 ft and 100 ft. The unit follows <b>CN / ICAO</b> at the top; CN uses metres (200, 100, 50 m).</li>
+<li>The tint is measured from <b>the nearby airports' elevation</b>, in steps of height above it (ICAO: 500, 1000, 2000, 3000, 5000 ft…; CN: 150, 300, 600, 1000, 1500 m…), the way an approach chart draws terrain. A plateau's plain (Hohhot, the Lhasa valley) stays clear and only what rises above the airports is tinted. Contours are still labelled above sea level.</li>
+<li><b>The radar scope has it too</b>, on the same button. The scope loads no map, only the terrain, which is the clearest way to see the hills against the procedures.</li>
+<li>The departure map on the <a href="page-aviation.html">aviation data link</a> page and the APRS map (with its Track tab) have the same switch.</li>
+<li>Heights are AWS's public Terrain Tiles (SRTM, GMTED2010, ETOPO1), worldwide. The first look at a place needs a network connection; after that it is cached. Accuracy is about 30 m, the data's own — <b>this is not a chart and not for navigation</b>.</li>
+</ul>
+
+<h2>Obstacles</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-obstacles.png" alt="Hong Kong's lit peaks on satellite imagery with their elevations"><figcaption>Satellite imagery: the peaks around Tuen Mun and Tai Lam Chung that carry obstruction lights, with their elevations in feet.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-obstacles-airport.png" alt="Obstacles inside Hong Kong airport: towers, anemometers, glide-path aerials"><figcaption>Zoomed into the airport: the control tower (283), the NAT tower (336), anemometers and glide-path aerials.</figcaption></figure>
+</div>
+<p>An imported AIP lists each airport's <b>obstacles</b> (AD 2.10): the buildings, masts, stacks and hills around it, with their elevations. Chart layers → <b>Layers</b> → <b>Obstacles</b> draws them with the chart's own symbols:</p>
+<ul>
+<li>An <b>inverted V with a dot</b> is one obstacle (a building, tower, mast, stack or wind turbine); <b>two</b> are a group (power lines, a block of buildings); <b>rays</b> over it mean it is lit; a <b>dot</b> alone is a peak's spot height.</li>
+<li>The figure under it is the <b>elevation above sea level</b>, in the CN / ICAO unit, rounded up as a chart rounds it. Where two would overlap, the higher keeps its figure.</li>
+<li>Orange on the dark map, pale yellow on a dark outline over satellite imagery.</li>
+<li>They appear from about zoom 10; those under 100 m above sea level (an airport's anemometers and aerials) only closer in. On the scope they are drawn within 30 km, the low ones within 10 km.</li>
+</ul>
+<p>Publications that carry obstacles so far:</p>
+<ul>
+<li><b>AIP Hong Kong, China</b>: the 60 obstacles on Hong Kong airport and the 9 peaks carrying obstruction lights, at their published co-ordinates.</li>
+<li><b>AIP China</b>: about 6,900 at 82 airports. AIP China gives no co-ordinates, only a magnetic bearing and a distance from the aerodrome reference point or a runway's middle; the app places them with the variation the airport itself publishes. Checked against terrain data, eight in ten peaks land within 50 m of the ground's real height.</li>
+<li><b>AIP Korea</b>: about 400 at 18 airports, at their published co-ordinates.</li>
+<li><b>AIP Taiwan, China</b>: about 220 in the approach and take-off areas of 15 airports.</li>
+<li><b>AIP Malaysia</b>: about 800. Rows whose position or elevation is given as NIL ("a high concentration of tall trees") are not drawn.</li>
+</ul>
+<p>Where several airports list the same obstacle — Shanghai's Hongqiao and Pudong both list Lujiazui's towers, Shenzhen lists Hong Kong's hills — it is drawn once, at the position worked out from the nearer airport.</p>
+<div class="note"><p><b>Import once more.</b> An AIP imported before 2026-11-24 carries no obstacles: import the same file (or address) again on the AIP data page; see <a href="aip-import.html">Importing an AIP</a>.</p></div>
+
+<div class="pager">
+<a href="adsb-map.html"><small>Previous</small>The map and the airport ground</a>
+</div>
+<footer>SDRViewer Manual · updated with the app. If something is wrong or unclear, tell the author.</footer>
+</main>
+</div>
+</body>
+</html>
