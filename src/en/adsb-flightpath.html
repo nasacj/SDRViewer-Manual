@@ -9,10 +9,12 @@
 <h2>Opening it</h2>
 <ol class="steps">
 <li><strong>Tap the layers button</strong>in the second row at the top right. Its menu has <b>Flight Path…</b>.</li>
-<li><strong>Choose the two airports</strong>Tap the <b>DEPARTURE FROM</b> and <b>ARRIVAL TO</b> rows and search the list by ICAO code or name.</li>
+<li><strong>Choose the two airports</strong>Tap the <b>DEPARTURE FROM</b> and <b>ARRIVAL TO</b> rows. The list starts with every imported airport, <b>nearest to you first</b>, with its distance in nautical miles; once you type a code or a name it is ordered by match, codes that begin with what you typed first.</li>
 <li><strong>Choose the runways and leave the rest on AUTO</strong>The departure, approach, arrival and airways are chosen for you and marked <b>AUTO</b>; tap any of them to change it.</li>
 <li><strong>Tap Done</strong>The route is drawn on the map and the scope. Once set, the menu item becomes <b>KLAX → KSFO</b>, with <b>Edit Flight Path…</b> and <b>Clear Flight Path</b> inside.</li>
 </ol>
+
+<figure class="phone"><img class="shot" src="img/adsb-fp-airports.png" alt="The airport list, nearest first, with distances"><figcaption>Choosing an airport: before anything is typed, nearest to you first, with nautical miles on the right.</figcaption></figure>
 
 <h2>Departure and arrival</h2>
 <figure class="phone"><img class="shot" src="img/adsb-fp-sheet.png" alt="The upper half of the page: departure airport, runway and SID; arrival airport, runway, approach and STAR"><figcaption>The upper half: one group for leaving, one for landing.</figcaption></figure>
@@ -20,18 +22,52 @@
 <li><b>RWY</b>: the runway. <b>AVAILABLE RUNWAYS</b> lists them in pairs by direction, and those with <b>&lt;</b> can be tapped. Runways the AIP says are "mainly used" for departure or arrival come first, the rest are behind <b>OTHER</b>. Which way an airport operates depends on the day's wind, which no AIP knows, so that choice is yours; the app remembers the last runway you chose at each airport.</li>
 <li><b>SID</b>: the departure, listing only those from that runway.</li>
 <li><b>APPR</b> and <b>STAR</b>: the approach and the arrival. As on an Airbus MCDU, <b>the approach is chosen first</b>: only arrivals that end where that approach begins are offered.</li>
-<li>Procedures marked <b>(ATC)</b> are used only on a controller's instruction. You can pick one yourself; AUTO never does.</li>
+<li>Procedures marked <b>(ATC)</b> are those the AIP says are flown on a controller's instruction. They are often the ones actually flown, so AUTO picks them too, and the route candidate carries an amber <b>BY ATC</b>.</li>
 </ul>
 
 <h2>En route</h2>
 <figure class="phone"><img class="shot" src="img/adsb-fp-enroute.png" alt="EN ROUTE: three candidate routes, typing a route, and LEGS"><figcaption>EN ROUTE: three candidates, each with its departure, arrival and total distance.</figcaption></figure>
 <p>The app searches the published airways from the end of the departure to the start of the arrival and offers the <b>three shortest</b>. Each shows the departure and arrival it uses and its length in nautical miles, then the route string, for example <b>MOOOS DCT RZS J501 PEGRS DCT SERFR</b>: fix, airway, fix in turn, with <b>DCT</b> for direct. Tap <b>&lt;</b> to take that one.</p>
+<p>Some candidates carry an amber <b>DCT</b> mark and some do not: see <a href="#dct">Direct legs</a> below.</p>
 <ul>
 <li>Airways are flown in their <b>published direction</b>: a one-way airway is never flown backwards. About four in ten segments in AIP China are one-way.</li>
-<li><b>&lt;TYPE ROUTE</b> lets you type a route string, copied from a flight plan, say. What you type is checked, never corrected: a segment flown against its direction, or a fix that is not on that airway, shows an amber <b>DISCONTINUITY</b> with the reason.</li>
+<li><b>&lt;TYPE ROUTE</b> lets you type a route string yourself: see the next section.</li>
 <li>The small map underneath is a preview of what Done draws.</li>
 </ul>
-<div class="note"><p><b>A suggestion, not the route flown.</b> The app finds the shortest legal way over the published airways. Which way a given city pair is actually flown is set by separate rules (China's route-direction rules, for instance) that are in no AIP, and one pair of airports may have several ways within a few miles of each other. Only a real track shows which one the airline uses.</p></div>
+<div class="note"><p><b>A suggestion, not the route flown.</b> The app finds the shortest legal way over the published airways, with a guessed direct leg where they do not meet. Which way a given city pair is actually flown is set by separate rules (China's route-direction rules, for instance) that are in no AIP, and one pair of airports may have several ways within a few miles of each other. Only a real track shows which one the airline uses.</p></div>
+
+<h2 id="dct">Direct legs (DCT)</h2>
+<p><b>DCT</b> (direct) is the standard way a route string says that the aircraft flies straight between two fixes, along no airway. It appears here for two reasons, one unmarked and one marked:</p>
+<ul>
+<li><b>Joining the ends, unmarked.</b> A departure does not always end on an airway, nor an arrival begin on one. The app picks an airway fix nearby (within 60 NM) and writes the short leg between as DCT. Nearly every candidate has one — <b>NORMY DCT MARNR</b> at the end of the first candidate in the picture — and it is ordinary.</li>
+<li><b>A gap between two airways, marked with an amber DCT.</b> In some places the published airways stop short of each other: one ends at a fix and the next begins tens of miles on, with nothing published between. In practice a controller sends the aircraft direct; over published airways alone the route goes round, sometimes a long way. The app offers this way too, but it is the app's <b>guess</b>, so it is marked.</li>
+</ul>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-fp-dct.png" alt="Three candidates, the third marked with an amber DCT"><figcaption>The third candidate carries the amber DCT: T268 ends at MLP, then 100 NM direct to ROZTY to join T328.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-fp-dct-legs.png" alt="The LEGS page with the DCT rows in amber"><figcaption>With it chosen, the direct rows of the LEGS page say DCT in amber.</figcaption></figure>
+</div>
+<p><b>When the app offers a marked DCT:</b></p>
+<ul>
+<li>Only between <b>the ends of airways</b>: each fix is the first or last of some airway, they are no more than 120 NM apart, and no one airway has both.</li>
+<li>A direct leg has <b>an airway on each side</b>: never two in a row, and never straight onto a departure or an arrival.</li>
+<li>Each direct leg must make the whole route at least 40 NM shorter, or it is not used.</li>
+<li>A way with a direct leg is listed only when it is <b>shorter than the shortest published way</b>. A tenth shorter or more and it is first and chosen by default; otherwise it follows the published ways.</li>
+</ul>
+<p>So most routes have no marked DCT among their candidates: the published airways meet, and going direct is no shorter. It shows where the airways are sparse or have a gap.</p>
+<p><b>Using it:</b> tap the <b>&lt;</b> before that candidate to take it, or the published one to go back; you can change at any time, and Done draws the one chosen. It is one guess, joining two airways' ends; to follow a real track through other points, type the route as the next section describes.</p>
+<figure class="phone"><img class="shot" src="img/adsb-fp-dct-map.png" alt="Missoula to Seattle on the map, with a straight direct leg in the middle"><figcaption>Missoula to Seattle with the DCT candidate chosen: the straight stretch near Spokane is the direct leg.</figcaption></figure>
+
+<h2>Typing a route</h2>
+<p>When you have the real route string — from a flight plan, or worked out from a real track — tap <b>&lt;TYPE ROUTE</b> and type it. The form is <b>fix, airway, fix</b> in turn, with <b>DCT</b> for a direct leg between two fixes; a whole string can be pasted.</p>
+<ul>
+<li><b>What a fix may be</b>: a point on an airway; a navaid (<b>HFE</b>, say); a fix of any procedure at the airports along the way; or a position written out — <b>3412N10845E</b> is 34°12′N 108°45′E, and <b>34N108E</b> is whole degrees. A point the AIP does not have is written as a position.</li>
+<li><b>The row of chips over the box</b> is what may come next; a tap adds it. After a fix: the airways through it, and <b>DCT</b>. After an airway: the fixes along it from here, in order, with the distance along the airway. After <b>DCT</b>: the points and navaids nearby, those towards the destination first. While a word is half typed the chips are what it could become.</li>
+<li><b>A wrong word turns amber</b> and underlined, with the reason under the box: a fix nothing knows, a fix that is not on that airway, or a one-way segment flown backwards. What you type is checked, never corrected.</li>
+</ul>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-fp-typed.png" alt="Typing a route: chips over the box list the next fixes along the airway"><figcaption>Typed as far as T328: the chips are the next fixes along it, with distances; a tap adds one.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-fp-typed-wrong.png" alt="Typing a route: two wrong words in amber with the reasons underneath"><figcaption>ROZTY is not on J70 and ZZZZZ is unknown: both amber, with the reasons under the box.</figcaption></figure>
+</div>
 
 <h2>The LEGS page</h2>
 <figure class="phone"><img class="shot" src="img/adsb-fp-legs.png" alt="The F-PLN page: track, distance and altitude and speed limits at each fix"><figcaption>LEGS: like the MCDU's F-PLN page, a row per fix.</figcaption></figure>
@@ -68,6 +104,7 @@
 <table>
 <tr><th>What you see</th><th>Why, and what to do</th></tr>
 <tr><td>The airport is not in the list</td><td>That country's AIP is not imported, or the airport has no instrument procedures in it.</td></tr>
+<tr><td>A typed fix shows NOT FOUND</td><td>It is not in the imported AIP. Real flights use some points no AIP publishes; write it as a position, 3210N11530E for instance.</td></tr>
 <tr><td>NO ROUTE IN THE IMPORTED DATA</td><td>The two airports do not connect over the imported airways, for instance when only one of two countries' AIPs is imported. You can type a route with &lt;TYPE ROUTE.</td></tr>
 <tr><td>A DISCONTINUITY appears</td><td>Two parts do not join in the data: usually an arrival that ends where vectors begin, or a typed route with a mistake. The line under it says where.</td></tr>
 <tr><td>An airport has only some of its procedures</td><td>The app reads the AIP's database coding tables (RNAV procedures). Conventional procedures with no coding table are being added.</td></tr>

@@ -71,9 +71,9 @@ TEMPLATE = """<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · {suffix}</title>
 <meta name="description" content="{summary}">
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css?v={version}">
 <script>window.MANUAL = {{copy: "{copy}", copied: "{copied}"}};</script>
-<script src="{base}assets/site.js"></script>
+<script src="{base}assets/site.js?v={version}"></script>
 </head>
 <body data-soon="{soon}">
 <header class="top">
@@ -113,6 +113,17 @@ def read(lang, name):
 ROOT = "en"
 
 
+def version():
+    """A short digest of the stylesheet and script, put on their addresses so that a
+    browser holding yesterday's copy fetches the new one: without it a changed page
+    arrived with the old stylesheet and the sidebar tree showed flat."""
+    import hashlib
+    h = hashlib.sha1()
+    for name in ("style.css", "site.js"):
+        h.update(open(os.path.join(OUT, "assets", name), "rb").read())
+    return h.hexdigest()[:8]
+
+
 def build(lang):
     t = TEXT[lang]
     other = "en" if lang == "zh" else "zh"
@@ -150,7 +161,7 @@ def build(lang):
         # Fragments name images and assets as on the root-language page.
         body = body.replace('src="img/', f'src="{base}img/')
         body = body.replace('href="data/', f'href="{base}data/')
-        page = TEMPLATE.format(title=html.escape(title), summary=html.escape(summary), logo=LOGO, base=base,
+        page = TEMPLATE.format(version=version(), title=html.escape(title), summary=html.escape(summary), logo=LOGO, base=base,
                                nav="\n".join(nav), body=body, pager="\n".join(pager), other_href=other_href,
                                **{k: t[k] for k in ("lang", "site", "suffix", "soon", "other", "menu", "theme",
                                                     "copy", "copied", "footer")})

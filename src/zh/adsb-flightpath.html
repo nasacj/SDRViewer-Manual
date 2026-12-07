@@ -9,10 +9,12 @@
 <h2>打开</h2>
 <ol class="steps">
 <li><strong>点右上角第二排的图层按钮</strong>菜单里有 <b>Flight Path…</b>，点它打开飞行路径页。</li>
-<li><strong>选起飞和目的机场</strong>点 <b>DEPARTURE FROM</b> 和 <b>ARRIVAL TO</b> 那一行，在列表里搜机场的四字码或名字。</li>
+<li><strong>选起飞和目的机场</strong>点 <b>DEPARTURE FROM</b> 和 <b>ARRIVAL TO</b> 那一行。列表先按<b>离你的远近</b>列出所有导入的机场，右边是距离（海里）；输入四字码或名字后，改为按匹配排列，四字码开头对得上的排在前面。</li>
 <li><strong>选跑道，其余可以交给 AUTO</strong>离场程序、进近、进场程序和航路都会自动选好，标着 <b>AUTO</b>；想换哪一项再点哪一项。</li>
 <li><strong>点 Done</strong>航线画到地图和雷达上。设好以后，图层菜单里这一项变成 <b>KLAX → KSFO</b>，里面有 <b>Edit Flight Path…</b>（修改）和 <b>Clear Flight Path</b>（清除）。</li>
 </ol>
+
+<figure class="phone"><img class="shot" src="img/adsb-fp-airports.png" alt="选机场的列表：按离自己的远近排列，右边是距离"><figcaption>选机场：还没输入时，按离你的远近排，右边是海里数。</figcaption></figure>
 
 <h2>起飞和落地</h2>
 <figure class="phone"><img class="shot" src="img/adsb-fp-sheet.png" alt="飞行路径页上半部分：起飞机场、跑道和离场程序，目的机场、跑道、进近和进场程序"><figcaption>上半部分：起飞一组、落地一组。</figcaption></figure>
@@ -20,18 +22,52 @@
 <li><b>RWY</b>：跑道。<b>AVAILABLE RUNWAYS</b> 按方向成对列出，左边是 <b>&lt;</b> 的可以点。AIP 写明“主要用于起飞 / 落地”的跑道排在前面，其余收在 <b>OTHER</b> 里。用哪个方向起降取决于当天的风，AIP 里没有，所以由你来选；App 会记住你在每个机场上次选的跑道。</li>
 <li><b>SID</b>：离场程序，只列从这条跑道出发的。</li>
 <li><b>APPR</b> 和 <b>STAR</b>：进近程序和进场程序。顺序和空客的 MCDU 一样，<b>先选进近，再选进场</b>：进场程序只列终点正好是这个进近起点的那些，接得上的才给选。</li>
-<li>标着 <b>(ATC)</b> 的程序是“按管制指令使用”的，可以手动选，AUTO 不会选它们。</li>
+<li>标着 <b>(ATC)</b> 的程序是 AIP 里注明“按管制指令使用”的。它们往往正是实际飞的那条，所以 AUTO 也会选；航路候选那一行会标上黄色的 <b>BY ATC</b>。</li>
 </ul>
 
 <h2>航路</h2>
 <figure class="phone"><img class="shot" src="img/adsb-fp-enroute.png" alt="EN ROUTE：三条候选航路、手动输入和 LEGS 入口"><figcaption>EN ROUTE：三条候选，每条写着离场、进场程序和全程距离。</figcaption></figure>
 <p>App 在公布的航路网里找从离场程序终点到进场程序起点的路线，给出最短的<b>三条候选</b>。每条上面一行是用到的离场和进场程序和全程海里数，下面是航路串，比如 <b>MOOOS DCT RZS J501 PEGRS DCT SERFR</b>：航路点、航路名、航路点交替，<b>DCT</b> 是两点之间直飞。点 <b>&lt;</b> 换成那一条。</p>
+<p>候选里有的带黄色的 <b>DCT</b> 标记，有的不带，见下面<a href="#dct">DCT 直飞段</a>一节。</p>
 <ul>
 <li>航路按公布的<b>方向</b>走：单向航路不会反着飞。中国 AIP 里约四成航段是单向的。</li>
-<li><b>&lt;TYPE ROUTE</b> 可以自己输入航路串，比如从飞行计划里抄来的。输入的内容只检查、不改：航段反着飞了，或者某个点不在那条航路上，会显示黄色的 <b>DISCONTINUITY</b>（航路断开）并说明原因。</li>
+<li><b>&lt;TYPE ROUTE</b> 可以自己输入航路串，见下一节。</li>
 <li>底下的小地图是预览，和点 Done 以后地图上画的一样。</li>
 </ul>
-<div class="note"><p><b>这是建议，不是实际航线。</b>App 算的是公布航路里最短的合法走法。某一对城市之间实际怎么飞，是另外一套规定（比如中国的航线走向规定），不在任何 AIP 里；同一对机场可能有几条距离相差无几的走法，只有看真实的航迹才知道航空公司用哪条。</p></div>
+<div class="note"><p><b>这是建议，不是实际航线。</b>App 算的是公布航路里最短的合法走法，必要时加上推测的直飞段。某一对城市之间实际怎么飞，是另外一套规定（比如中国的航线走向规定），不在任何 AIP 里；同一对机场可能有几条距离相差无几的走法，只有看真实的航迹才知道航空公司用哪条。</p></div>
+
+<h2 id="dct">DCT 直飞段</h2>
+<p><b>DCT</b>（direct）是航路串里的标准写法，意思是这两个点之间不沿任何航路，直接飞过去。它在这里有两种用处，一种不标记，一种标记：</p>
+<ul>
+<li><b>首尾的连接，不标记。</b>离场程序的终点、进场程序的起点不一定正好在航路上。App 会从附近（60 海里内）的航路点里找一个接上，中间那一小段写成 DCT。几乎每条候选都有，比如上图第一条末尾的 <b>NORMY DCT MARNR</b>，这属于正常的衔接。</li>
+<li><b>两条航路之间的缺口，标黄色 DCT。</b>有些地方公布的航路中间是断的：一条航路到某个点就结束了，下一条从几十海里外的另一个点才开始，两点之间没有任何公布的航路。实际飞行时管制让飞机在两点之间直飞；只走公布航路的话就得绕路，有时绕得很远。这种走法 App 也给出来，但它是 App 的<b>推测</b>，所以单独标出来。</li>
+</ul>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-fp-dct.png" alt="三条候选航路，第三条标着黄色的 DCT"><figcaption>第三条候选标着黄色 DCT：T268 到 MLP 结束，直飞 100 海里到 ROZTY 接上 T328。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-fp-dct-legs.png" alt="航段表里 DCT 的两行是黄色的"><figcaption>选它以后，航段表里直飞的那几行是黄色的 DCT。</figcaption></figure>
+</div>
+<p><b>App 什么时候会给出带标记的 DCT：</b></p>
+<ul>
+<li>只连<b>航路的端点</b>：两个点各是某条航路的头或尾，相距不超过 120 海里，并且不在同一条航路上。</li>
+<li>直飞段<b>两头都必须接着航路</b>，不会连着两段 DCT，也不会用它直接接离场或进场程序。</li>
+<li>每用一段直飞，全程至少要因此短 40 海里才算数。省不了多少的不给。</li>
+<li>带直飞的走法<b>比最短的公布航路短</b>才列出来。短一成以上时排第一条并默认选中，否则排在公布航路后面。</li>
+</ul>
+<p>所以多数航线的候选里没有带标记的 DCT：公布的航路本身就连得上，直飞不比它短。航路网稀或者有缺口的地方才会出现。</p>
+<p><b>怎么用：</b>在 EN ROUTE 里点那一条前面的 <b>&lt;</b> 选它，或者点回公布航路的那一条，两种走法随时可以换。点 Done 后地图上画的就是选中的那条。它只是把两条航路的端点连起来的一种猜测；想照着真实航迹走别的点，用下一节的手动输入。</p>
+<figure class="phone"><img class="shot" src="img/adsb-fp-dct-map.png" alt="地图上从米苏拉到西雅图的航线，中间一段是直飞"><figcaption>米苏拉到西雅图，选了带 DCT 的那条：斯波坎附近那一段直线就是直飞段。</figcaption></figure>
+
+<h2>手动输入航路</h2>
+<p>手里有实际的航路串（飞行计划、签派单，或者照着真实航迹）时，点 <b>&lt;TYPE ROUTE</b> 自己输入。格式是<b>点、航路、点</b>交替，两点之间直飞写 <b>DCT</b>，可以整串粘贴进去。</p>
+<ul>
+<li><b>能写哪些点</b>：航路上的点；导航台（如 <b>HFE</b>）；沿途机场各个程序里的点；以及直接写经纬度，<b>3412N10845E</b> 是北纬 34°12′、东经 108°45′，也可以只写整度 <b>34N108E</b>。AIP 里没有的点用经纬度表示。</li>
+<li><b>输入框上面的一排小块</b>是接下来可以写什么，点一下就加到后面：前一个是点，列出经过它的航路和 <b>DCT</b>；前一个是航路，按顺序列出这条航路上能到的点和沿航路的距离；前一个是 <b>DCT</b>，列出附近的点和导航台，朝目的地方向的排在前面。一个词打到一半时，小块变成能补全它的选项。</li>
+<li><b>写错的词变成黄色</b>加下划线，框下面一行写原因：点找不到、点不在那条航路上，或者那一段是单向的、方向反了。输入的内容只检查、不替你改。</li>
+</ul>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-fp-typed.png" alt="手动输入：输入框上方一排小块，列出这条航路上接下来的点"><figcaption>写到 T328：上面一排是这条航路上接下来的点和距离，点一下就加上。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-fp-typed-wrong.png" alt="手动输入：写错的两个词是黄色的，下面写着原因"><figcaption>ROZTY 不在 J70 上、ZZZZZ 找不到：两个词变黄，下面写着原因。</figcaption></figure>
+</div>
 
 <h2>LEGS 航段表</h2>
 <figure class="phone"><img class="shot" src="img/adsb-fp-legs.png" alt="F-PLN 页：每个航路点的航迹、距离和高度速度限制"><figcaption>LEGS：和 MCDU 的 F-PLN 页一样，一行一个点。</figcaption></figure>
@@ -71,5 +107,6 @@
 <tr><td>显示 NO ROUTE IN THE IMPORTED DATA</td><td>两个机场之间在导入的航路网里连不通，比如两个国家的 AIP 只导入了一个。也可以用 &lt;TYPE ROUTE 自己输入。</td></tr>
 <tr><td>出现 DISCONTINUITY</td><td>某两段在数据里接不上：常见于进场程序停在雷达引导起点的机场，或者手动输入的航路串有误。下面一行说明断在哪里。</td></tr>
 <tr><td>某个机场只有部分程序</td><td>App 读的是 AIP 里的数据库编码表（RNAV 程序）。没有编码表的传统程序目前还在逐步加入。</td></tr>
+<tr><td>手动输入的点显示 NOT FOUND</td><td>这个点不在导入的 AIP 里。实际飞行会用到一些没有公布在 AIP 里的点，改用经纬度写，比如 3210N11530E。</td></tr>
 <tr><td>规划时一直显示 PLANNING...</td><td>导入的数据很多时（比如整个美国的 CIFP），第一次规划要多等几秒。</td></tr>
 </table>

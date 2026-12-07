@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ADS-B · SDRViewer Manual</title>
 <meta name="description" content="Draws the aircraft you receive on a radar scope and a map, with departures, arrivals, airways, navaids, terrain and obstacles over them, down to taxiways and gates.">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=0829cc99">
 <script>window.MANUAL = {copy: "Copy", copied: "Copied"};</script>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=0829cc99"></script>
 </head>
 <body data-soon="soon">
 <header class="top">
@@ -80,6 +80,21 @@
 <li><a href="adsb-map.html">The map and the airport ground</a>: satellite and street maps, runways, taxiways and gates.</li>
 <li><a href="adsb-terrain.html">Terrain and obstacles</a>: contours and aerodrome obstacles.</li>
 </ul>
+
+<h2>Flight history</h2>
+<p>Every aircraft heard is stored with its track, with nothing to switch on. It is written as the aircraft is heard, so closing the app, or the system ending it, loses nothing. It stays on this device and is not uploaded.</p>
+<ul>
+<li><b>Where</b>: tap the <b>magnifier</b> at the top. Above are the aircraft being received now; under <b>Stored</b> are the kept flights, each with its callsign (or 24-bit address), type, the times it was first and last heard and how many fixes its track has. The section's heading says how many flights are stored and how much space they take. The search box filters both.</li>
+<li><b>Looking at one</b>: tap it and the map draws its whole track; the aircraft card carries an orange <b>Stored flight · heard …</b> line with when it was heard. The altitude and speed on the card are the last ones received then, not now.</li>
+<li><b>Deleting</b>: swipe a row left to delete that one; the bin at the top left of that page clears the aircraft on the map and all of the history.</li>
+<li><b>What counts as one flight</b>: the same aircraft heard again after 30 minutes of silence is a new flight, so an aircraft that flies several sectors a day is not joined into one line.</li>
+<li><b>Space</b>: one aircraft received for half an hour is about 13 kB. In settings (the gear), <b>Keep history</b> under <b>Flight history</b> is 500 MB, 1 GB, 2 GB (the default), 5 GB or no limit; past it the oldest flights are deleted.</li>
+</ul>
+
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-history-list.png" alt="The Stored list on the search page"><figcaption>Stored, on the magnifier's page: one row a kept flight.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-history-flight.png" alt="A stored track on the map, the card headed Stored flight in orange"><figcaption>One opened: its track on the map, and the orange line on the card saying when it was heard.</figcaption></figure>
+</div>
 
 <h2>Things to watch</h2>
 <ul>

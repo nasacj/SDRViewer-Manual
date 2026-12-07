@@ -27,6 +27,21 @@
 <li><a href="adsb-terrain.html">地形与障碍物</a>：等高线和机场障碍物。</li>
 </ul>
 
+<h2>历史航班</h2>
+<p>收到过的每一架飞机都会连同它的航迹自动存下来，不用做任何操作。记录是边收边写的，App 被关掉或被系统结束也不会丢。数据只存在这台设备上，不会上传。</p>
+<ul>
+<li><b>在哪里看</b>：点顶部的<b>放大镜</b>。列表上面是当前正在收的飞机，下面 <b>Stored</b> 一栏是存下来的航班，每行有呼号（或 24 位地址）、机型、收到的起止时间和航迹点数；这一栏的标题写着总共存了多少个航班、占了多少空间。搜索框对两部分都起作用。</li>
+<li><b>看一条存下来的航班</b>：点它，地图上画出当时的整条航迹，飞机卡片顶上有一条橙色的 <b>Stored flight · heard …</b>，写着收到它的时间。卡片上的高度、速度都是当时最后收到的值，不是现在的。</li>
+<li><b>删除</b>：在一行上向左滑删掉这一个；页面左上角的垃圾桶清空地图上的飞机和全部历史。</li>
+<li><b>同一架飞机算几个航班</b>：同一架飞机隔了 30 分钟以上再收到，记成新的一个航班，这样一天飞几段的飞机不会被连成一条线。</li>
+<li><b>占多少空间</b>：收半小时的一架飞机大约 13 kB。设置（齿轮）里 <b>Flight history</b> 一栏的 <b>Keep history</b> 可以选 500 MB、1 GB、2 GB（默认）、5 GB 或不限；超过上限时从最旧的开始删。</li>
+</ul>
+
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-history-list.png" alt="搜索页里的 Stored 列表"><figcaption>放大镜页的 Stored 一栏：每行一个存下来的航班。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-history-flight.png" alt="地图上一条存下来的航迹，卡片顶上有橙色的 Stored flight"><figcaption>点开一条：地图上是当时的航迹，卡片顶上橙色一行写着收到的时间。</figcaption></figure>
+</div>
+
 <h2>可以看些什么</h2>
 <ul>
 <li><b>看一次进场。</b>打开进场程序，把范围拉到 150 公里，挑一架正在下降的飞机，看它沿着程序一个点一个点飞过来，最后对准跑道。</li>
