@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSTV and radiofax · SDRViewer Manual</title>
+<meta name="description" content="Receiving slow-scan TV and weather fax on the Receiver page: recognised by themselves, drawn line by line on a card, muting, pictures in RX History, full screen and sharing.">
+<link rel="stylesheet" href="assets/style.css?v=0829cc99">
+<script>window.MANUAL = {copy: "Copy", copied: "Copied"};</script>
+<script src="assets/site.js?v=0829cc99"></script>
+</head>
+<body data-soon="soon">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="Contents">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>Manual</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="zh/page-sstv.html">中文</a>
+  <button class="iconbtn" id="theme" aria-label="Light or dark">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>Start</h4>
+<a href="index.html">Home</a>
+<a href="start.html">What you need</a>
+<h4>Install rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">Raspberry Pi</a>
+<a href="bridge-bl618.html">BL618 Wi-Fi board</a>
+<h4>Connect</h4>
+<a href="connect.html">Connect in the app</a>
+<a href="troubleshoot.html">If it will not connect</a>
+<h4>Airspace data</h4>
+<a href="aip-import.html">Importing an AIP directly</a>
+<a href="data-file.html">Airspace data file (JSON)</a>
+<h4>The pages</h4>
+<a href="pages.html">All pages</a>
+<a href="page-radio.html">Radio</a>
+<a href="page-receiver.html">Receiver</a>
+<a class="sub" href="page-dstar.html">D-STAR digital voice</a>
+<a class="sub" href="page-ysf.html">YSF digital voice</a>
+<a class="sub" href="page-dmr.html">DMR digital voice</a>
+<a class="sub on" href="page-sstv.html">SSTV and radiofax</a>
+<a href="page-aviation.html">Aviation</a>
+<a href="page-atc.html">ATC</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS</a>
+<a href="page-adsb.html">ADS-B</a>
+<a class="sub" href="adsb-scope.html">Scope and aircraft card</a>
+<a class="sub" href="adsb-chart.html">The chart</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path</a>
+<a class="sub" href="adsb-map.html">Map and airport ground</a>
+<a class="sub" href="adsb-terrain.html">Terrain and obstacles</a>
+</nav>
+<main>
+<h1>SSTV and radiofax</h1>
+<p class="lede">SSTV (slow-scan television) is how radio amateurs send pictures as sound, and the International Space Station uses it for commemorative images; radiofax is how weather services and coast stations broadcast weather charts on shortwave. SDRViewer receives both on the Receiver page: nothing to switch on, a picture is recognised when it starts, drawn line by line, and kept in RX History when it ends.</p>
+
+<h2>Getting started</h2>
+<ol class="steps">
+<li><strong>Tune to a frequency that carries pictures</strong>SSTV: 145.800 MHz for the ISS, and on shortwave 14.230 MHz and others. Radiofax: each weather service's and coast station's fixed frequencies; see the table below.</li>
+<li><strong>Choose the demodulation</strong><b>NFM/DIG</b> for SSTV on VHF/UHF; <b>USB</b> (occasionally LSB) for SSTV on shortwave and for radiofax. There is no separate picture mode.</li>
+<li><strong>Press play and wait for a picture to start</strong>The app plays the sound as usual and listens in the background. SSTV is recognised by the mode code (VIS) at the start of each picture, radiofax by its five-second start signal and thirty seconds of phasing; a card then appears at the bottom of the screen.</li>
+</ol>
+<div class="warn"><p><b>Shortwave needs a receiver that covers it.</b> An ordinary RTL-SDR tunes no lower than about 24 MHz and cannot receive radiofax or HF SSTV. Use a model with HF coverage such as the RTL-SDR Blog V4, or one that supports direct sampling.</p></div>
+<div class="note"><p><b>Turn NR off while waiting for a picture, and SQL off when the signal is weak.</b> Noise reduction treats the SSTV tones as noise and weakens them; the squelch closes when the signal dips, and the lines that arrive while it is closed are lost.</p></div>
+
+<h2>The card while a picture arrives</h2>
+<figure class="pair"><img class="shot" src="img/sstv-card-1.png" alt="An SSTV card at the bottom of the Receiver page, the picture half drawn"><img class="shot" src="img/sstv-card-2.png" alt="The same picture finished"><figcaption>One Robot 36 picture, half received and finished.</figcaption></figure>
+<ul>
+<li><b>Title</b>: the picture's format. For SSTV the mode (Robot 36, Martin 1, PD 120 and so on); for radiofax FAX and its standard (IOC 576).</li>
+<li><b>Dot on the left</b>: green while receiving, grey when finished.</li>
+<li><b>Number on the right</b>: lines received and lines in the picture, such as 120 / 240. A fax's length is only known when it ends, so it shows the lines received.</li>
+<li><b>Speaker</b>: this picture's sound; see the next section.</li>
+<li><b>Picture</b>: drawn line by line from the top; what has not arrived yet is black.</li>
+<li><b>Offset underneath</b> (shown when it matters): how many hertz the receiver is off. SSTV takes the error out by itself, so a picture still comes through a little off tune; above 100 Hz the figure turns orange, and it is worth retuning.</li>
+</ul>
+<p>When a picture ends the card stays a few seconds and goes; the picture is already in RX History. Tapping the picture on the card opens RX History.</p>
+
+<h2>Sound while a picture arrives</h2>
+<p>SSTV and radiofax sound like a continuous screech, which most people would rather not hear. With the setting on, every picture starts muted:</p>
+<figure class="phone"><img class="shot" src="img/sstv-settings.png" alt="The Pictures section of the Receiver settings: the Mute during SSTV and fax switch"></figure>
+<ul>
+<li><b>Mute during SSTV and fax</b> (in the <b>Pictures</b> section of the Receiver settings): when on, the receiver is silent as each picture starts, and the card's speaker shows muted.</li>
+<li><b>The speaker on the card</b> applies to <b>this picture only</b>. Tap it to hear this one; the next picture starts muted again, as the setting says.</li>
+<li>Muting silences this receiver only. It does not change the phone's volume, and the picture is still received.</li>
+</ul>
+
+<h2>Pictures in RX History</h2>
+<p>Tap the <b>clock icon</b> at the top right of the Receiver page to open RX History. Each finished picture is a record labelled <b>SSTV</b> or <b>FAX</b>, with a thumbnail on the left.</p>
+<figure class="phone"><img class="shot" src="img/sstv-history.png" alt="The RX History list: a fax record, and an SSTV record marked ×3"></figure>
+<p><b>A picture received several times is one row.</b> SSTV often repeats a picture (an ISS event can send the same images for days), and the app recognises copies: the same frequency, within a day, and nearly the same picture. The list shows the most complete copy, and <b>×3</b> means it arrived three times. Every copy is still kept. Radiofax is not folded this way: one station's charts at different times share an almost identical base map, which the picture alone cannot tell apart.</p>
+
+<h3>Detail, full screen and sharing</h3>
+<figure class="phone"><img class="shot" src="img/sstv-detail.png" alt="An SSTV record: the picture, the three times it was received, the details, and the share button at the top right"></figure>
+<ul>
+<li><b>Received N times</b>: when, and how many lines, each time; the copy being shown is in cyan.</li>
+<li><b>Details</b>: frequency, duration, mode and time; the <b>message</b> row gives the SSTV mode or the fax standard.</li>
+<li><b>Share button, top right</b>: the system share sheet — AirDrop, another app, or Save Image to put it in Photos. The first save asks for permission to add to your photo library.</li>
+<li><b>Tap the picture</b> to see it full screen.</li>
+</ul>
+<figure class="phone"><img class="shot" src="img/sstv-fullscreen.png" alt="An SSTV picture full screen, close at the top left and share at the top right"></figure>
+<p>Full screen, pinch to zoom, double-tap to zoom in or back out, and drag to look round. Tap ✕ at the top left or swipe down to close; share is at the top right here too. A fax is large: its isobar values only read zoomed in.</p>
+
+<h2>Radiofax</h2>
+<figure class="pair"><img class="shot" src="img/fax-card.png" alt="The card while a weather fax arrives"><img class="shot" src="img/fax-detail.png" alt="A received weather fax in RX History"><figcaption>Left: a fax arriving. Right: the finished chart in RX History.</figcaption></figure>
+<p>Radiofax runs at 120 lines a minute, so a chart takes 10 to 20 minutes. The app finds where each line starts from the thirty seconds of phasing, and from the same signal measures and removes the clock difference between the station and your equipment, so the chart comes out straight rather than slanted. When the chart ends the station sends five seconds of stop signal and the card finishes; if a fade loses the stop signal, the start signal of the next chart finishes it instead.</p>
+<p>A fax announces its width at the start but not its length, which is known only when the stop tone arrives. So the card draws only what has arrived and grows with it, the way paper comes out of a fax machine; once it is 4:3 it stops growing and shows only the newest part. The whole chart is in RX History, to zoom into full screen.</p>
+<p><b>To listen:</b> use <b>USB</b>, and enter a frequency <b>1.9 kHz below</b> the one the station publishes (the usual dial-frequency rule). Start at the <b>beginning</b> of a chart: the app recognises a fax by its start signal, so a chart joined halfway is not recognised; the next one will be. Stations' schedules are in NOAA's Worldwide Marine Radiofacsimile Broadcast Schedules.</p>
+<table>
+<tr><th>Station</th><th>Published frequency</th><th>Enter in the app (USB)</th></tr>
+<tr><td>Guangzhou Coast Radio XSQ</td><td>4199.75 / 8412.5 / 12629.25 / 16826.25 kHz</td><td>4197.85 / 8410.6 / 12627.35 / 16824.35 kHz</td></tr>
+<tr><td>Japan Meteorological Agency JMH (Tokyo)</td><td>3622.5 / 7795 / 13988.5 kHz</td><td>3620.6 / 7793.1 / 13986.6 kHz</td></tr>
+</table>
+
+<h2>What is supported</h2>
+<table>
+<tr><th>Type</th><th>Formats</th></tr>
+<tr><td>SSTV</td><td>Robot 36, Robot 72; Martin 1, Martin 2; Scottie 1, Scottie 2, Scottie DX; PD 50, PD 90, PD 120, PD 160, PD 180, PD 240, PD 290 (the ISS mostly uses PD 120 and PD 180); Wraase SC2-180</td></tr>
+<tr><td>Radiofax</td><td>120 lines a minute, IOC 576 (the usual one) and IOC 288</td></tr>
+</table>
+
+<h2>Common situations</h2>
+<table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>SSTV can be heard but no card appears</td><td>Listening started partway through a picture and missed its mode code; wait for the next one. Or NR is on and has weakened the tones; turn it off.</td></tr>
+<tr><td>A few lines in the middle are black or noisy</td><td>The signal faded for those seconds. Turn SQL off so the squelch does not close as it dips.</td></tr>
+<tr><td>Wrong colours, or a grey picture</td><td>The receiver is too far off tune: check the offset under the card and retune.</td></tr>
+<tr><td>No card for a fax</td><td>The demodulation is not USB, or the frequency was not lowered by 1.9 kHz; or the chart was joined partway.</td></tr>
+<tr><td>A picture received several times is one row</td><td>As intended: copies of one picture are folded, ×N says how many, and the detail lists each one.</td></tr>
+</table>
+
+<h2>The data in these pictures</h2>
+<p>The SSTV picture in these screenshots is a demonstration image made for this manual. The radiofax chart is a North Atlantic surface forecast from NOAA's Ocean Prediction Center, a work of the United States government and in the public domain in the United States. Both were encoded as signals, replayed by a simulated receiver and received by the app before being photographed. If anything on this page raises a copyright concern, please contact the author.</p>
+
+<div class="pager">
+<a href="page-dmr.html"><small>Previous</small>DMR digital voice</a>
+<a class="next" href="page-aviation.html"><small>Next</small>Aviation</a>
+</div>
+<footer>SDRViewer Manual · updated with the app. If something is wrong or unclear, tell the author.</footer>
+</main>
+</div>
+</body>
+</html>
