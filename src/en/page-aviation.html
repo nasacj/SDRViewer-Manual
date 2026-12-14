@@ -8,7 +8,7 @@
 
 <h2>Starting</h2>
 <ol class="steps">
-<li><strong>Choose the right region</strong>Tap <b>…</b> at the top right → <b>Settings</b>, and pick where you are under <b>Region</b>. The frequencies differ: 131.450 MHz in China, 131.550 MHz in North America, another set in Europe. The wrong one is empty air.</li>
+<li><strong>Choose the right region</strong>Tap <b>…</b> at the top right, and pick where you are under <b>Region</b>. The frequencies differ: 131.450 MHz in China, 131.550 MHz in North America, another set in Europe. The wrong one is empty air.</li>
 <li><strong>Tap play</strong>The receiver listens to several of the region's frequencies at once. <b>Listen around</b> moves to another group, or to <b>VDL2</b> (round 136.975 MHz, a newer link).</li>
 <li><strong>Wait</strong>A data link is short bursts, not a continuous signal like a broadcast. Near an airport there is one every few tens of seconds; far from one it can be minutes. <b>msgs</b> at the top is how many have arrived.</li>
 </ol>
@@ -29,6 +29,30 @@
 </div>
 <p>The <b>中文</b> button at the top right changes the reading to Chinese: the field names, and airport names after their codes.</p>
 <figure class="phone"><img class="shot" src="img/aviation-clearance-zh.png" alt="A clearance read in Chinese"><figcaption>The same clearance in Chinese.</figcaption></figure>
+
+<h2>MCDU style</h2>
+<p>The same messages can be drawn the way a cockpit's MCDU screen draws them, in the style of the <a href="adsb-flightpath.html">Flight Path</a> page: a small grey label over a large value, two to a line, in the B612 typeface made for cockpit displays. Nothing in the messages changes, only how they are drawn, and you can switch back at any time.</p>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/aviation-mcdu.png" alt="An aircraft's messages in MCDU style"><figcaption>An aircraft's messages in MCDU style.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aviation-mcdu-clearance.png" alt="A departure clearance in MCDU style"><figcaption>The departure clearance in MCDU style.</figcaption></figure>
+</div>
+<p>It is one setting, switched from three places, and it stays as you leave it:</p>
+<ul>
+<li><b>The aircraft list</b>: <b>…</b> at the top right → <b>MCDU style</b>.</li>
+<li><b>An aircraft's page</b>: the <b>MCDU</b> button at the top right. Green means on.</li>
+<li><b>A message</b>: the <b>MCDU</b> button at the top right; <b>Done</b> is at the top left.</li>
+</ul>
+<p>The colours each mean one thing:</p>
+<table>
+<tr><th>Colour</th><th>Means</th></tr>
+<tr><td>Cyan</td><td>Which thing it is: the registration, the flight, an airport. Also <b>RX</b>, sent by the ground.</td></tr>
+<tr><td>Green</td><td>What was read out of the message: runway, SID, squawk, pressure. Also <b>TX</b>, sent by the aircraft.</td></tr>
+<tr><td>White</td><td>What the message says, and the text as it arrived.</td></tr>
+<tr><td>Amber</td><td>A warning: <b>INFERRED</b>, or a note that a reading follows an airline's custom rather than a standard.</td></tr>
+</table>
+<figure class="phone"><img class="shot" src="img/aviation-mcdu-list.png" alt="The aircraft list in MCDU style"><figcaption>The aircraft list: each one's latest message on a &lt; line.</figcaption></figure>
+<p>In the list, each aircraft shows its latest message on a line that starts with <b>&lt;</b>, the way a cockpit lists the messages it has received, so you can see what each one is doing without opening it.</p>
+<div class="note"><p>The text as received keeps the sender's own line breaks. A real MCDU is 24 characters wide, but the ground systems write these messages about 40 wide, so squeezing them into 24 would break most of them a second time; only the look is borrowed, not the width.</p></div>
 
 <h2>Following one departure</h2>
 <p>Read together, an aircraft's messages before take-off are the whole preparation for a departure. In the demonstration, XD0101 is going from Los Angeles to San Francisco:</p>
@@ -91,7 +115,7 @@
 <tr><td>Frequency changes</td><td>The ground moving an aircraft to another data-link frequency. The page tells you which of those you are not listening to.</td></tr>
 <tr><td>Not decoded</td><td>Airlines define many formats of their own. A message that is not recognised is marked so and shown as received.</td></tr>
 </table>
-<p><b>Content only</b> in the settings is on by default: the aircraft list goes by messages with content, and an aircraft that only ever sent link tests and acknowledgements takes no room.</p>
+<p><b>Content only</b> in the <b>…</b> menu is on by default: the aircraft list goes by messages with content, and an aircraft that only ever sent link tests and acknowledgements takes no room.</p>
 
 <h2>Common situations</h2>
 <table>

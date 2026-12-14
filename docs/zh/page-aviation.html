@@ -63,7 +63,7 @@
 
 <h2>开始接收</h2>
 <ol class="steps">
-<li><strong>选对地区</strong>点右上角的 <b>…</b> → <b>Settings</b>，在 <b>Region</b> 里选你所在的地区。各地用的频率不同：中国是 131.450 MHz，北美是 131.550 MHz，欧洲又是另一组。选错了就是在听一段空的频率。</li>
+<li><strong>选对地区</strong>点右上角的 <b>…</b>，在 <b>Region</b> 里选你所在的地区。各地用的频率不同：中国是 131.450 MHz，北美是 131.550 MHz，欧洲又是另一组。选错了就是在听一段空的频率。</li>
 <li><strong>点播放键</strong>接收机会同时监听这个地区的几个频率。<b>Listen around</b> 可以换一组频率，或者改收 <b>VDL2</b>（136.975 MHz 一带，更新的一种数据链）。</li>
 <li><strong>等一会儿</strong>数据链是一阵一阵的短促发射，不像广播一直有信号。在机场附近几十秒就有一条，离机场远的地方可能要等几分钟。顶上的 <b>msgs</b> 是已经收到的报文数。</li>
 </ol>
@@ -84,6 +84,30 @@
 </div>
 <p>右上角的<b>中文</b>按钮把解读切换成中文：字段名变成中文，机场代码后面会带上机场名。</p>
 <figure class="phone"><img class="shot" src="../img/aviation-clearance-zh.png" alt="放行许可的中文解读"><figcaption>同一条放行许可，中文显示。</figcaption></figure>
+
+<h2>MCDU 样式</h2>
+<p>同样的报文还可以按驾驶舱里 MCDU 屏幕的样子来显示，和 <a href="adsb-flightpath.html">Flight Path</a> 页面一个风格：灰色小字的项目名在上，大字的内容在下，一行两项，字体是专为驾驶舱显示屏设计的 B612。报文内容一点不变，只是换一种画法，随时可以切回来。</p>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/aviation-mcdu-zh.png" alt="MCDU 样式的一架飞机的报文"><figcaption>一架飞机的报文，MCDU 样式。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aviation-mcdu-clearance-zh.png" alt="MCDU 样式的放行许可"><figcaption>放行许可，MCDU 样式。</figcaption></figure>
+</div>
+<p>这是一个设置，三个地方都能切换，切换后会一直保持：</p>
+<ul>
+<li><b>飞机列表</b>：右上角 <b>…</b> → <b>MCDU style</b>。</li>
+<li><b>一架飞机的页面</b>：右上角的 <b>MCDU</b> 按钮，绿色表示已打开。</li>
+<li><b>一条报文</b>：右上角的 <b>MCDU</b> 按钮；<b>Done</b> 在左上角。</li>
+</ul>
+<p>每种颜色只表示一件事：</p>
+<table>
+<tr><th>颜色</th><th>表示</th></tr>
+<tr><td>青色</td><td>“是哪一个”：注册号、航班号、机场。也用于 <b>RX</b>（地面发出）。</td></tr>
+<tr><td>绿色</td><td>从报文里解读出来的内容：跑道、离场程序、应答机编码、气压。也用于 <b>TX</b>（飞机发出）。</td></tr>
+<tr><td>白色</td><td>报文说了什么，以及收到的原文。</td></tr>
+<tr><td>琥珀色</td><td>提醒：<b>推定归属</b>，或者某项解读依据的是航空公司的习惯而不是标准。</td></tr>
+</table>
+<figure class="phone"><img class="shot" src="../img/aviation-mcdu-list-zh.png" alt="MCDU 样式的飞机列表"><figcaption>飞机列表：每架飞机最近一条报文写在 &lt; 开头的一行里。</figcaption></figure>
+<p>在列表里，每架飞机下面用 <b>&lt;</b> 开头的一行写出它最近的一条报文，就像驾驶舱列出收到的报文那样，不用点进去就能看出每架飞机在做什么。</p>
+<div class="note"><p>收到的原文保留发送方自己的换行。真正的 MCDU 一行只有 24 个字符，而地面系统写这些报文时大约按 40 个字符一行，硬塞进 24 列会把大部分报文再折一次，反而更难读。所以这里只借用了 MCDU 的外观，没有用它的宽度。</p></div>
 
 <h2>跟着一架飞机看一次离场</h2>
 <p>把一架飞机起飞前的报文连起来看，就是一次完整的离场准备。演示里的 XD0101 从洛杉矶飞往旧金山：</p>
@@ -146,7 +170,7 @@
 <tr><td>频率切换</td><td>地面通知飞机改用另一个数据链频率。页面会提示有哪些频率是你现在没在听的。</td></tr>
 <tr><td>未解读</td><td>各家航空公司自定义的格式很多。认不出的报文标为未解码，只显示原文。</td></tr>
 </table>
-<p>设置里的 <b>Content only</b> 默认打开：飞机列表只按有内容的报文来排，只发过链路测试和确认的飞机不占位置。</p>
+<p>右上角 <b>…</b> 菜单里的 <b>Content only</b> 默认打开：飞机列表只按有内容的报文来排，只发过链路测试和确认的飞机不占位置。</p>
 
 <h2>常见情况</h2>
 <table>
