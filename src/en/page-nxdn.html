@@ -1,0 +1,36 @@
+<!-- NXDN digital voice | Receiving NXDN on the Receiver page: NXDN48 and NXDN96 recognised automatically, unit ID, group, RAN, talker alias, voice and RX History. -->
+<h1>NXDN digital voice</h1>
+<p class="lede">NXDN is the digital mode of Kenwood and Icom (who call it IDAS), common in business and public-service radio. It comes at two rates: <b>NXDN48</b> (6.25 kHz channels) and <b>NXDN96</b> (12.5 kHz). SDRViewer listens for both at once and tells them apart itself, and receives NXDN exactly as it receives <a href="page-dmr.html">DMR</a>: the same <b>NFM/DIG</b> mode, the same card, the same RX History.</p>
+
+<h2>Getting started</h2>
+<ol class="steps">
+<li><strong>Tune to an NXDN frequency</strong>Type it on the <a href="page-receiver.html">Receiver</a> page.</li>
+<li><strong>Choose NFM/DIG</strong>When NXDN arrives the button's corner shows an <b>NXDN</b> badge and the digital voice plays; when it ends the badge goes and analogue FM plays as usual. You need not know whether it is NXDN48 or NXDN96.</li>
+<li><strong>Press play and wait</strong>When somebody transmits, a card appears at the bottom of the page.</li>
+</ol>
+<div class="warn"><p><b>The frequency must be right.</b> An NXDN48 channel is only 6.25 kHz wide, so a receiver slightly off frequency decodes nothing. <a href="connect.html">Calibrate</a> first.</p></div>
+
+<h2>The card</h2>
+<figure class="phone"><img class="shot" src="img/nxdn-card.png" alt="The NXDN card at the bottom of the Receiver page: talker alias, group, rate, ID and RAN"></figure>
+<table>
+<tr><th>Where</th><th>Meaning</th></tr>
+<tr><td>First line</td><td>Who is talking. A Kenwood radio sends a name for itself (the talker alias), shown when it arrives; otherwise <b>ID</b> and the unit number. NXDN carries numbers, not callsigns. The alias comes in several pieces and is complete two or three seconds into a call; until then the ID shows.</td></tr>
+<tr><td>→ TG 0</td><td>Who is being called: <b>TG</b> a group, <b>ID</b> a single unit.</td></tr>
+<tr><td>NXDN48 · ID 901 · RAN 1</td><td>The rate; the unit number, once an alias has taken the title; and the <b>RAN</b>, NXDN's colour code, which tells systems on one frequency apart.</td></tr>
+<tr><td>ENC</td><td>The call is encrypted. The card shows and the record is kept, but <b>no voice is played</b>.</td></tr>
+</table>
+
+<h2>NXDN in RX History</h2>
+<figure class="phone"><img class="shot" src="img/nxdn-record.png" alt="An NXDN record: mode NXDN48, RAN, alias, source ID, destination and rate"></figure>
+<p>NXDN receives sit in the same list as the other digital modes. Under the other station: the alias (as sent), source ID, destination, group or individual call, rate and RAN. A station that keyed up and said nothing — a repeater identifying itself often does — gets a note under the play button saying the voice is silent.</p>
+
+<h2>Common situations</h2>
+<table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>A signal in the waterfall, but no card and no sound</td><td>The frequency is off: <a href="connect.html">calibrate</a>. Or it is not NXDN.</td></tr>
+<tr><td>An ID and no name</td><td>The station's radio sends no alias; the name can only come from the radio.</td></tr>
+<tr><td>A card marked ENC and no sound</td><td>The call is encrypted and cannot be decoded.</td></tr>
+<tr><td>A trunked system's control channel</td><td>Only calls on a voice channel are decoded; NXDN trunking control channels are not.</td></tr>
+</table>
+<h2>Where the pictures come from</h2>
+<p>The pictures on this page come from the public NXDN sample recordings on sigidwiki.com (the Signal Identification Wiki); the unit numbers, groups and alias are that recording's.</p>

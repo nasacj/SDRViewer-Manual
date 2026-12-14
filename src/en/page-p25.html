@@ -1,0 +1,49 @@
+<!-- P25 digital voice | Receiving APCO P25 Phase 1 on the Receiver page: unit ID, talkgroup, NAC, encryption, a trunked control channel's system information, voice and RX History. -->
+<h1>P25 digital voice</h1>
+<p class="lede">P25 (APCO Project 25) is North America's public-safety digital standard, used by police, fire and utilities. SDRViewer receives <b>Phase 1</b>: 12.5 kHz channels, C4FM, and the CQPSK used by simulcast systems as well. It is received exactly as <a href="page-dmr.html">DMR</a> and <a href="page-nxdn.html">NXDN</a> are: the same <b>NFM/DIG</b> mode, the same card, the same RX History.</p>
+
+<h2>Getting started</h2>
+<ol class="steps">
+<li><strong>Tune to a P25 frequency</strong>A voice channel or a control channel, typed on the <a href="page-receiver.html">Receiver</a> page.</li>
+<li><strong>Choose NFM/DIG</strong>When P25 arrives the button's corner shows a <b>P25</b> badge; speech plays, and when the signal ends the badge goes and analogue FM plays as usual.</li>
+<li><strong>Press play and wait</strong>When somebody transmits, a card appears at the bottom of the page.</li>
+</ol>
+<div class="warn"><p><b>The frequency must be right.</b> A receiver off frequency decodes nothing: <a href="connect.html">calibrate</a> first.</p></div>
+
+<h2>The call card</h2>
+<figure class="phone"><img class="shot" src="img/p25-card.png" alt="The P25 card at the bottom of the Receiver page: source ID, talkgroup and NAC"></figure>
+<table>
+<tr><th>Where</th><th>Meaning</th></tr>
+<tr><td>ID 1</td><td>The talking radio's unit number. P25 carries numbers, not callsigns. A call's header gives the talkgroup first, so the first line may show the group for a moment before the ID.</td></tr>
+<tr><td>→ TG 1</td><td>Who is being called: <b>TG</b> a talkgroup, <b>ID</b> a single unit.</td></tr>
+<tr><td>P25 · NAC 293</td><td>The <b>NAC</b> (network access code, in hexadecimal), P25's colour code, which tells systems on one frequency apart.</td></tr>
+<tr><td>ENC</td><td>The call is encrypted. P25 says so at the very start of a call, so <b>not a single frame of an encrypted call is played</b>; the card shows and the record is kept.</td></tr>
+<tr><td>EMERGENCY</td><td>The station pressed its emergency button.</td></tr>
+</table>
+
+<h2>Trunked control channels</h2>
+<figure class="phone"><img class="shot" src="img/p25-control.png" alt="The P25 control channel card: WACN, system, NAC, RFSS, site and adjacent sites"></figure>
+<p>A trunked system has a control channel that never stops, telling radios which system and site this is and where to go for a call. Tuned to one, the card reads <b>P25 控制信道</b> (control channel):</p>
+<table>
+<tr><th>What</th><th>Meaning</th></tr>
+<tr><td>WACN · 系统 · NAC</td><td>The wide-area network, system ID and NAC that together name a trunked system.</td></tr>
+<tr><td>RFSS · 站点</td><td>Which subsystem and which site of it you are hearing.</td></tr>
+<tr><td>邻站</td><td>The adjacent sites this one announces.</td></tr>
+</table>
+<p>A control channel is not a call and is not kept in RX History. Through FM it is a loud buzz, so the speaker stays quiet while one is heard. Channel grants (which group goes to which frequency) are not read yet, and the receiver does not follow a call to its voice channel.</p>
+
+<h2>P25 in RX History</h2>
+<figure class="phone"><img class="shot" src="img/p25-record.png" alt="A P25 record: mode P25, NAC, source ID, destination and group call"></figure>
+<p>P25 receives sit in the same list as the other digital modes, labelled <b>P25</b>. Under the other station: source ID, destination, group or individual call, NAC; an encrypted call also shows its algorithm and key number.</p>
+
+<h2>Common situations</h2>
+<table>
+<tr><th>What you see</th><th>Why, and what to do</th></tr>
+<tr><td>A signal in the waterfall, but no card and no sound</td><td>The frequency is off: <a href="connect.html">calibrate</a>. Or it is not P25 Phase 1.</td></tr>
+<tr><td>The badge shows but nothing is heard, and the card reads P25 控制信道</td><td>That is a control channel, not a voice channel; the calls are on other frequencies.</td></tr>
+<tr><td>A card marked ENC and no sound</td><td>The call is encrypted and cannot be decoded.</td></tr>
+<tr><td>P25 Phase 2 (TDMA)</td><td>Not supported yet.</td></tr>
+</table>
+
+<h2>Where the pictures come from</h2>
+<p>The pictures on this page come from the public P25 sample recordings on sigidwiki.com (the Signal Identification Wiki); the unit numbers, talkgroups, NAC and system IDs are those recordings'.</p>

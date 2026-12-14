@@ -1,0 +1,49 @@
+<!-- P25 数字语音 | 在 Receiver 页面接收 APCO P25 第一阶段：单元 ID、组号、NAC，加密标记，集群控制信道的系统信息，语音和 RX History。 -->
+<h1>P25 数字语音</h1>
+<p class="lede">P25（APCO Project 25）是北美公共安全通信的数字标准，警察、消防、公用事业用得最多。SDRViewer 接收的是 <b>第一阶段（Phase 1）</b>：12.5 kHz 信道，C4FM 调制，也能收联播系统用的 CQPSK。接收方式和 <a href="page-dmr.html">DMR</a>、<a href="page-nxdn.html">NXDN</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个 RX History。</p>
+
+<h2>怎么开始收</h2>
+<ol class="steps">
+<li><strong>调到 P25 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入语音信道或控制信道的频率。</li>
+<li><strong>方式选 NFM/DIG</strong>来了 P25 信号，按钮右上角出现 <b>P25</b> 标签；有人说话就播放数字语音，信号结束标签消失，模拟调频照常播放。</li>
+<li><strong>点播放，等人发射</strong>有人发射时，页面下方弹出卡片。</li>
+</ol>
+<div class="warn"><p><b>频率要准。</b>接收机频率偏了就解不出来，使用前先完成<a href="connect.html">频率校准</a>。</p></div>
+
+<h2>通话卡片</h2>
+<figure class="phone"><img class="shot" src="img/p25-card.png" alt="Receiver 页面下方的 P25 卡片：源 ID、组号和 NAC"></figure>
+<table>
+<tr><th>位置</th><th>含义</th></tr>
+<tr><td>ID 1</td><td>说话的电台的单元号。P25 在空中不发呼号，只发号码。通话一开头的头帧会先给出组号，这时第一行可能先显示组号，接着换成 ID。</td></tr>
+<tr><td>→ TG 1</td><td>呼叫的对象。<b>TG</b> 是通话组，<b>ID</b> 开头是单呼。</td></tr>
+<tr><td>P25 · NAC 293</td><td><b>NAC</b> 是网络接入码（十六进制），相当于 DMR 的色码，用来区分同频的不同系统。</td></tr>
+<tr><td>ENC</td><td>对方加密了。P25 在通话开头就会说明是否加密，所以加密通话<b>一帧语音都不会播放</b>；卡片照常显示，记录照常保存。</td></tr>
+<tr><td>EMERGENCY</td><td>对方按了紧急按钮。</td></tr>
+</table>
+
+<h2>集群控制信道</h2>
+<figure class="phone"><img class="shot" src="img/p25-control.png" alt="P25 控制信道卡片：WACN、系统号、NAC、RFSS、站点和邻站"></figure>
+<p>集群系统有一个一直在发的控制信道，用来告诉电台“这是哪个系统、哪个站点、去哪个频率通话”。调到控制信道上，卡片显示 <b>P25 控制信道</b>：</p>
+<table>
+<tr><th>内容</th><th>含义</th></tr>
+<tr><td>WACN · 系统 · NAC</td><td>广域网号、系统号和 NAC，合起来标识一个集群系统。</td></tr>
+<tr><td>RFSS · 站点</td><td>你收到的是这个系统里的哪个子系统、哪个基站。</td></tr>
+<tr><td>邻站</td><td>这个站点广播的相邻站点编号。</td></tr>
+</table>
+<p>控制信道不是通话，不存进 RX History。它在调频下听起来是一片嗡嗡声，所以收到控制信道时扬声器保持安静。目前还不解控制信道上的通话授权（哪个组被分到哪个频率），也不会自动跟着去语音信道。</p>
+
+<h2>RX History 里的 P25 记录</h2>
+<figure class="phone"><img class="shot" src="img/p25-record.png" alt="一条 P25 记录：模式 P25、NAC、源 ID、目标和组呼"></figure>
+<p>和其它数字制式的记录在同一个列表里，左边的标签写着 <b>P25</b>。详情页的“对方”一栏有：源 ID、目标、组呼还是单呼、NAC；加密的通话还会写出算法和密钥编号。</p>
+
+<h2>常见情况</h2>
+<table>
+<tr><th>现象</th><th>原因和办法</th></tr>
+<tr><td>瀑布图上有信号，但没有卡片也没有声音</td><td>频率偏了，先做<a href="connect.html">频率校准</a>；或者那不是 P25 第一阶段。</td></tr>
+<tr><td>标签出现了，但听不到声音，卡片写着“P25 控制信道”</td><td>这是控制信道，不是语音信道。通话在别的频率上。</td></tr>
+<tr><td>有卡片、写着 ENC，没有声音</td><td>对方加密了，无法解码。</td></tr>
+<tr><td>P25 第二阶段（TDMA）</td><td>目前不支持。</td></tr>
+</table>
+
+<h2>本页截图的数据</h2>
+<p>本页截图用的是 sigidwiki.com（信号识别百科）公开的 P25 样本录音，单元号、组号、NAC 和系统号都来自那些录音。</p>

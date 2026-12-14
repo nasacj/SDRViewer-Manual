@@ -1,0 +1,36 @@
+<!-- NXDN 数字语音 | 在 Receiver 页面接收 NXDN：NXDN48 和 NXDN96 自动识别，单元 ID、组号、RAN、台站别名，语音和 RX History。 -->
+<h1>NXDN 数字语音</h1>
+<p class="lede">NXDN 是建伍（Kenwood）和艾可慕（Icom，叫 IDAS）的数字制式，多见于商用和公共服务对讲。它有两种速率：<b>NXDN48</b>（6.25 kHz 信道）和 <b>NXDN96</b>（12.5 kHz 信道）。SDRViewer 两种同时监听、自动识别，接收方式和 <a href="page-dmr.html">DMR</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个 RX History。</p>
+
+<h2>怎么开始收</h2>
+<ol class="steps">
+<li><strong>调到 NXDN 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入频率。</li>
+<li><strong>方式选 NFM/DIG</strong>来了 NXDN 信号，按钮右上角出现 <b>NXDN</b> 标签并播放数字语音；信号结束标签消失，模拟调频照常播放。不用事先知道是 NXDN48 还是 NXDN96。</li>
+<li><strong>点播放，等人发射</strong>有人发射时，页面下方弹出卡片。</li>
+</ol>
+<div class="warn"><p><b>频率要准。</b>NXDN48 的信道只有 6.25 kHz，接收机频率偏一点就解不出来。使用前先完成<a href="connect.html">频率校准</a>。</p></div>
+
+<h2>卡片上的内容</h2>
+<figure class="phone"><img class="shot" src="img/nxdn-card.png" alt="Receiver 页面下方的 NXDN 卡片：台站别名、组号、速率、ID 和 RAN"></figure>
+<table>
+<tr><th>位置</th><th>含义</th></tr>
+<tr><td>第一行</td><td>对方是谁。建伍电台会在空中发一个名字（台站别名），收到就显示它；没有的话显示 <b>ID</b> 加对方的单元号。NXDN 在空中不发呼号，只发号码。别名分几段发，通话开始后两三秒才收齐，在那之前先显示 ID。</td></tr>
+<tr><td>→ TG 0</td><td>呼叫的对象。<b>TG</b> 是组呼，<b>ID</b> 开头是单呼。</td></tr>
+<tr><td>NXDN48 · ID 901 · RAN 1</td><td>速率；有别名时对方的单元号挪到这一行；<b>RAN</b> 相当于 DMR 的色码，用来区分同频的不同系统。</td></tr>
+<tr><td>ENC</td><td>对方加密了。卡片照常显示，记录照常保存，但<b>不播放语音</b>。</td></tr>
+</table>
+
+<h2>RX History 里的 NXDN 记录</h2>
+<figure class="phone"><img class="shot" src="img/nxdn-record.png" alt="一条 NXDN 记录：模式 NXDN48、RAN、别名、源 ID、目标和速率"></figure>
+<p>和其它数字制式的记录在同一个列表里。详情页的“对方”一栏有：别名（空中）、源 ID、目标、组呼还是单呼、速率和 RAN。如果对方按着发射却没说话（中继报台号时常这样），播放按钮下会写明这段语音是静音的。</p>
+
+<h2>常见情况</h2>
+<table>
+<tr><th>现象</th><th>原因和办法</th></tr>
+<tr><td>瀑布图上有信号，但没有卡片也没有声音</td><td>频率偏了，先做<a href="connect.html">频率校准</a>；或者那不是 NXDN 信号。</td></tr>
+<tr><td>卡片上只有 ID，没有名字</td><td>对方的电台不发别名。名字只能来自电台自己。</td></tr>
+<tr><td>有卡片、写着 ENC，没有声音</td><td>对方加密了，无法解码。</td></tr>
+<tr><td>集群系统的控制信道</td><td>目前只解语音信道上的通话，不解 NXDN 集群的控制信道。</td></tr>
+</table>
+<h2>本页截图的数据</h2>
+<p>本页截图用的是 sigidwiki.com（信号识别百科）公开的 NXDN 样本录音，单元号、组号和别名都来自那段录音。</p>
