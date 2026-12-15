@@ -1,6 +1,6 @@
-<!-- P25 digital voice | Receiving APCO P25 Phase 1 on the Receiver page: unit ID, talkgroup, NAC, encryption, a trunked control channel's system information, voice and RX History. -->
+<!-- P25 digital voice | Receiving APCO P25 Phase 1 on the Receiver page: unit ID, talkgroup, NAC, encryption, a trunked control channel's system information (Phase 2 included), voice and RX History. -->
 <h1>P25 digital voice</h1>
-<p class="lede">P25 (APCO Project 25) is North America's public-safety digital standard, used by police, fire and utilities. SDRViewer receives <b>Phase 1</b>: 12.5 kHz channels, C4FM, and the CQPSK used by simulcast systems as well. It is received exactly as <a href="page-dmr.html">DMR</a> and <a href="page-nxdn.html">NXDN</a> are: the same <b>NFM/DIG</b> mode, the same card, the same RX History.</p>
+<p class="lede">P25 (APCO Project 25) is North America's public-safety digital standard, used by police, fire and utilities. SDRViewer receives <b>Phase 1</b>: 12.5 kHz channels, C4FM, and the CQPSK used by simulcast systems as well. Of <b>Phase 2 (TDMA)</b> only the control channel is read, not the voice. It is received exactly as <a href="page-dmr.html">DMR</a> and <a href="page-nxdn.html">NXDN</a> are: the same <b>NFM/DIG</b> mode, the same card, the same RX History.</p>
 
 <h2>Getting started</h2>
 <ol class="steps">
@@ -23,12 +23,12 @@
 
 <h2>Trunked control channels</h2>
 <figure class="phone"><img class="shot" src="img/p25-control.png" alt="The P25 control channel card: WACN, system, NAC, RFSS, site and adjacent sites"></figure>
-<p>A trunked system has a control channel that never stops, telling radios which system and site this is and where to go for a call. Tuned to one, the card reads <b>P25 控制信道</b> (control channel):</p>
+<p>A trunked system has a control channel that never stops, telling radios which system and site this is and where to go for a call. Tuned to one, the card reads <b>P25 Control Channel</b> (<b>P25 Phase 2 Control Channel</b> on a Phase 2 system):</p>
 <table>
 <tr><th>What</th><th>Meaning</th></tr>
-<tr><td>WACN · 系统 · NAC</td><td>The wide-area network, system ID and NAC that together name a trunked system.</td></tr>
-<tr><td>RFSS · 站点</td><td>Which subsystem and which site of it you are hearing.</td></tr>
-<tr><td>邻站</td><td>The adjacent sites this one announces.</td></tr>
+<tr><td>WACN · System · NAC</td><td>The wide-area network, system ID and NAC that together name a trunked system.</td></tr>
+<tr><td>RFSS · Site</td><td>Which subsystem and which site of it you are hearing.</td></tr>
+<tr><td>Adjacent</td><td>The adjacent sites this one announces.</td></tr>
 </table>
 <p>A control channel is not a call and is not kept in RX History. Through FM it is a loud buzz, so the speaker stays quiet while one is heard. Channel grants (which group goes to which frequency) are not read yet, and the receiver does not follow a call to its voice channel.</p>
 
@@ -40,9 +40,9 @@
 <table>
 <tr><th>What you see</th><th>Why, and what to do</th></tr>
 <tr><td>A signal in the waterfall, but no card and no sound</td><td>The frequency is off: <a href="connect.html">calibrate</a>. Or it is not P25 Phase 1.</td></tr>
-<tr><td>The badge shows but nothing is heard, and the card reads P25 控制信道</td><td>That is a control channel, not a voice channel; the calls are on other frequencies.</td></tr>
+<tr><td>The badge shows but nothing is heard, and the card reads P25 Control Channel</td><td>That is a control channel, not a voice channel; the calls are on other frequencies.</td></tr>
 <tr><td>A card marked ENC and no sound</td><td>The call is encrypted and cannot be decoded.</td></tr>
-<tr><td>P25 Phase 2 (TDMA)</td><td>Not supported yet.</td></tr>
+<tr><td>P25 Phase 2 (TDMA) voice</td><td>Not supported yet. A Phase 2 control channel is read, and the card is titled P25 Phase 2 Control Channel.</td></tr>
 </table>
 
 <h2>Where the pictures come from</h2>
