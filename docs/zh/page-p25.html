@@ -79,15 +79,16 @@
 </table>
 
 <h2>集群控制信道</h2>
-<figure class="phone"><img class="shot" src="../img/p25-control.png" alt="P25 控制信道卡片：WACN、System、NAC、RFSS、Site 和 Adjacent"></figure>
+<figure class="phone"><img class="shot" src="../img/p25-control.png" alt="P25 控制信道卡片：正在进行的通话、WACN、System、NAC、RFSS、Site 和 Adjacent"></figure>
 <p>集群系统有一个一直在发的控制信道，用来告诉电台“这是哪个系统、哪个站点、去哪个频率通话”。调到控制信道上，卡片显示 <b>P25 Control Channel</b>（第二阶段系统显示 <b>P25 Phase 2 Control Channel</b>）：</p>
 <table>
 <tr><th>内容</th><th>含义</th></tr>
 <tr><td>WACN · System · NAC</td><td>广域网号、系统号和 NAC，合起来标识一个集群系统。</td></tr>
 <tr><td>RFSS · Site</td><td>你收到的是这个系统里的哪个子系统、哪个基站。</td></tr>
 <tr><td>Adjacent</td><td>这个站点广播的相邻站点编号。</td></tr>
+<tr><td>→ TG 1401 500.725 ENC</td><td>正在进行的通话：控制信道把哪个组分到了哪个频率（通话授权）。<b>ENC</b> 是加密通话，<b>DATA</b> 是数据呼叫。一个组十秒钟没再出现在授权里，就认为这次通话结束了。</td></tr>
 </table>
-<p>控制信道不是通话，不存进 RX History。它在调频下听起来是一片嗡嗡声，所以收到控制信道时扬声器保持安静。目前还不解控制信道上的通话授权（哪个组被分到哪个频率），也不会自动跟着去语音信道。</p>
+<p>控制信道不是通话，不存进 RX History。它在调频下听起来是一片嗡嗡声，所以收到控制信道时扬声器保持安静。卡片会列出通话授权，但接收机不会自动跟着去语音信道：想听哪个组，就手动调到 → 后面的频率。</p>
 
 <h2>RX History 里的 P25 记录</h2>
 <figure class="phone"><img class="shot" src="../img/p25-record.png" alt="一条 P25 记录：模式 P25、NAC、源 ID、目标和组呼"></figure>
