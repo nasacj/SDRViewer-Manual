@@ -1,0 +1,83 @@
+<!-- Your position and My Flights | The red arrow, the GPS accuracy circle, following, your own speed and track, and every flight of yours recorded automatically. -->
+<h1>Your position and My Flights</h1>
+<p>Using SDRViewer on board, you are an aircraft too, but your own aircraft's ADS-B cannot be received: it is too close to the antenna and far too strong. So everything on this page comes from <b>the phone's own GPS</b>: where you are, which way and how fast and high you are going, and a record of each flight.</p>
+<div class="note"><p>All of it needs <b>GPS following</b> on: the Receiver page's settings → <b>我的位置</b> (my position) → <b>跟随我的位置</b> (follow my position); that section is in Chinese. Turning flight recording on turns it on too. A position typed in by hand has no track or speed and no accuracy circle.</p></div>
+
+<h2>The red arrow</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-own-accuracy.png" alt="The red arrow on satellite imagery inside a light blue GPS accuracy circle"><figcaption>The red arrow points along the GPS track; the light blue circle is the GPS accuracy (800 m here, set on purpose).</figcaption></figure>
+</div>
+<ul>
+<li>On the map and the scope your position is a <b>red arrow</b>, the same as on the APRS page. It points along the <b>track the GPS works out</b> (where you are actually going), not the phone's compass: in an aircraft the compass only says which way the phone is held.</li>
+<li>Below 1 m/s (standing or walking slowly) the GPS track means nothing and the arrow becomes a <b>red dot</b>; on the scope, a cross.</li>
+<li><b>The GPS accuracy circle</b>: when the GPS reports an error worse than 20 m, a light blue circle of that radius is drawn round the arrow — you could be anywhere inside it. With a good fix there is none.</li>
+<li><b>Following</b>: the <b>locate button</b> (the slanted arrow) in the column on the right takes the map back to you and keeps it there; the button fills in. From then on the arrow stays in the middle of the screen and the map moves under it. Dragging the map stops it (the button empties again); pinching does not. While an aircraft is selected the map follows that aircraft, and goes back to you when its card is closed.</li>
+</ul>
+
+<h2>Your own speed, track and altitude</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-own-instrument.png" alt="The instrument panel over the arrow: heading strip, ground speed, GPS altitude"><figcaption>Instrument: heading strip; ground speed; GPS altitude with climb rate and path angle; and the destination below.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-own-label.png" alt="A radar label over the arrow: GPS, level, climb, speed, track, destination"><figcaption>Radar label: written the way every other aircraft's label is.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-own-sign.png" alt="Coloured plates stacked over the arrow"><figcaption>Road sign: blue speed, green track, brown altitude, dark destination.</figcaption></figure>
+</div>
+<p>The <b>gauge button</b> at the foot of the column on the right shows or hides a panel over the arrow (the button is red while it is shown). Choose its look in <b>ADS-B settings → Label → Own speed and track</b>:</p>
+<ul>
+<li><b>Instrument</b> (the default): a heading strip with the track in its window; ground speed on the left, GPS altitude on the right, and under it the climb or descent rate and the flight path angle, e.g. <code>↓6 −2.9°</code>.</li>
+<li><b>Radar label</b>: <code>GPS</code> / <code>0152↓07 046</code> / <code>TRK 215</code>, the format of every other aircraft's label (in CN units: altitude in tens of metres, climb in m/s, speed in tens of km/h).</li>
+<li><b>Road sign</b>: coloured plates stacked one above another, a reading each, with its unit.</li>
+</ul>
+<p>Worth knowing:</p>
+<ul>
+<li>Every figure is the <b>phone's GPS</b>: speed over the ground, true track.</li>
+<li><b>The altitude is a GPS height, not a pressure altitude</b>, which is why it says <code>GPS</code>. Other aircraft report standard pressure altitude; at cruise the two can differ by hundreds of metres, so do not compare them directly.</li>
+<li>The <b>climb rate</b> is worked out from successive fixes, smoothed over about 4 seconds. The <b>path angle</b> is climb rate over ground speed — about −3° on an approach — and is not shown below 10 m/s.</li>
+<li>Units follow <b>CN / ICAO</b> at the top: km/h, m, m/s, or kt, ft, ft/min.</li>
+</ul>
+<h3>Distance and time to the destination</h3>
+<p>The panel's last line, e.g. <code>ZYCC/24  412 km  0:31</code>: where to, how far still to fly, and how long at the present ground speed. <b>The destination is only one you chose; it is never guessed</b>:</p>
+<ul>
+<li>With a <a href="adsb-flightpath.html">Flight Path</a> set: its arrival runway, the distance measured <b>along the planned route</b> from its nearest point to you all the way to the runway.</li>
+<li>Without one: an airport you picked by name under <a href="adsb-chart.html">Procedures → Airport</a>, straight-line. All and Nearest do not count as picking one.</li>
+<li>With neither, the line is not shown.</li>
+<li>Below 10 m/s there is no time.</li>
+</ul>
+
+<h2>Recording your flights (My Flights)</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="img/adsb-myflights-list.png" alt="My Flights: the switch, its state, and the list of flights"><figcaption>The record button's page: the switch and its state above, the flights recorded below.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-myflights-map.png" alt="A flight drawn on the main map, with its altitude profile card below"><figcaption>A flight opened: its track on the main map, coloured by height, over the chart.</figcaption></figure>
+</div>
+<p>The <b>record button</b> (a dot) left of the chart button opens My Flights, with <b>Record my flights</b> at the top. With it on, every take-off starts a recording and every landing ends it, one flight each time. The button shows the state:</p>
+<ul>
+<li><b>Grey</b>: off.</li>
+<li><b>Red</b>: on, waiting for a take-off.</li>
+<li><b>Filled red</b>: recording this flight.</li>
+<li>While it is on, <b>the red arrow's white edge breathes</b>, on the map and the scope.</li>
+</ul>
+<p>How take-off and landing are told:</p>
+<ul>
+<li><b>Flights only, not the taxi</b>: it starts once the ground speed has stayed above 30 m/s (about 110 km/h) for 20 seconds, counted from the moment it first passed that speed — so the take-off run is in and the taxi before it is not. It ends 20 seconds after slowing below that speed on landing, and the taxi after is left out too.</li>
+<li>So that a car on a motorway is not taken for an aircraft, below 250 km/h it must also have climbed 150 m.</li>
+<li>Losing the GPS for a while (phone in a bag, a middle seat) does <b>not</b> cut a flight into pieces; only <b>30 minutes</b> with no fix ends it.</li>
+<li>If the system closes the app in flight, the recording <b>carries on in the same flight</b> when it is opened again.</li>
+<li>Each fix is written to the file as it arrives, so an app that is killed loses a second or two at most.</li>
+</ul>
+<p>Worth knowing:</p>
+<ul>
+<li><b>It keeps recording with the screen locked</b>, by using location in the background; iOS shows the location indicator while it does. Only while recording is on.</li>
+<li>GPS needs no network: <b>it works in flight mode</b>.</li>
+<li>Keeping the GPS on uses <b>battery</b> (roughly 5–10% an hour); turn it off when you are not flying.</li>
+<li>Turning recording on also turns GPS following on.</li>
+</ul>
+<h3>Looking at a flight</h3>
+<p>Tap a flight in the list; the page closes and you are back on the main map:</p>
+<ul>
+<li>The track, coloured by height as every other aircraft is (yellow-green low, purple at cruise), is drawn <b>on the main map, over the chart</b>, so it can be read straight against the airways, the departures and arrivals and a planned Flight Path — what was flown against what was published.</li>
+<li>The map zooms to the whole flight.</li>
+<li>The card at the foot shows the route, date, duration, distance and the <b>altitude profile</b>. Drag a finger along the profile and a red dot moves along the track, with the time, height, speed and track of that moment on the card.</li>
+<li>The card's share button exports <b>GPX</b>, which Google Earth and every map program opens.</li>
+<li>✕ closes the card and takes the track off the map.</li>
+<li>Where an imported airport lies within 5 km of the start or the end, the route reads <code>ZSPD → ZYCC</code>; otherwise <code>—</code>.</li>
+<li>Swipe left in the list to delete.</li>
+</ul>
+<p>The same switch is also in <b>ADS-B settings → My Flights</b>.</p>

@@ -43,7 +43,8 @@ NAV = [
                                   ("adsb-chart", "叠加航图", "The chart"),
                                   ("adsb-flightpath", "Flight Path 飞行路径", "Flight Path"),
                                   ("adsb-map", "地图与机场地面", "Map and airport ground"),
-                                  ("adsb-terrain", "地形与障碍物", "Terrain and obstacles")])]),
+                                  ("adsb-terrain", "地形与障碍物", "Terrain and obstacles"),
+                                  ("adsb-own", "自己的位置与飞行记录", "Your position and My Flights")])]),
 ]
 
 

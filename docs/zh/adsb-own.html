@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自己的位置与飞行记录 · SDRViewer 使用手册</title>
+<meta name="description" content="红箭头、GPS 精度圈、跟随、自己的速度航迹面板，以及自动记录自己的每一次飞行。">
+<link rel="stylesheet" href="../assets/style.css?v=0829cc99">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js?v=0829cc99"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="../adsb-own.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<a href="start.html">需要准备什么</a>
+<h4>安装 rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">树莓派</a>
+<a href="bridge-bl618.html">BL618 无线小板</a>
+<h4>连接</h4>
+<a href="connect.html">在 App 里连接</a>
+<a href="troubleshoot.html">连不上怎么办</a>
+<h4>航图数据</h4>
+<a href="aip-import.html">直接导入各国 AIP</a>
+<a href="data-file.html">航图数据文件（JSON）</a>
+<h4>各页面说明</h4>
+<a href="pages.html">页面一览</a>
+<a href="page-radio.html">Radio 收音机</a>
+<a href="page-receiver.html">Receiver 接收机</a>
+<a class="sub" href="page-dstar.html">D-STAR 数字语音</a>
+<a class="sub" href="page-ysf.html">YSF 数字语音</a>
+<a class="sub" href="page-dmr.html">DMR 数字语音</a>
+<a class="sub" href="page-nxdn.html">NXDN 数字语音</a>
+<a class="sub" href="page-p25.html">P25 数字语音</a>
+<a class="sub" href="page-sstv.html">SSTV 与无线电传真</a>
+<a href="page-aviation.html">Aviation 航空数据链</a>
+<a href="page-atc.html">ATC 航空管制</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS 船舶</a>
+<a href="page-adsb.html">ADS-B 飞机</a>
+<a class="sub" href="adsb-scope.html">雷达图与飞机卡片</a>
+<a class="sub" href="adsb-chart.html">叠加航图</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path 飞行路径</a>
+<a class="sub" href="adsb-map.html">地图与机场地面</a>
+<a class="sub" href="adsb-terrain.html">地形与障碍物</a>
+<a class="sub on" href="adsb-own.html">自己的位置与飞行记录</a>
+</nav>
+<main>
+<h1>自己的位置与飞行记录</h1>
+<p>坐在飞机上用 SDRViewer 时，你自己也是一架飞机，但你收不到自己这架飞机的 ADS-B（它离天线太近，信号太强）。所以这一页讲的全部来自<b>手机自己的 GPS</b>：你在哪里、往哪飞、飞多快多高，以及把每一次飞行记下来。</p>
+<div class="note"><p>这些功能都要打开 <b>GPS 跟随</b>：Receiver 页面的设置 → <b>我的位置</b> → <b>跟随我的位置</b>。打开飞行记录时也会自动打开它。手动输入的固定位置没有航向、速度，也没有精度圈。</p></div>
+
+<h2>红箭头</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-own-accuracy.png" alt="卫星图上的红箭头和浅蓝色 GPS 精度圈"><figcaption>红箭头指向 GPS 航迹；浅蓝色的圈是 GPS 精度（这里是故意放大的 800 米）。</figcaption></figure>
+</div>
+<ul>
+<li>地图和雷达图上，你的位置是一个<b>红箭头</b>，和 APRS 页面的一样。箭头方向是 <b>GPS 算出来的航迹</b>（实际往哪飞），不是手机罗盘：在飞机上，罗盘只说明手机朝哪个方向拿着。</li>
+<li>地速低于 1 m/s（站着或慢走）时 GPS 航迹没有意义，箭头变成<b>红点</b>；雷达图上是十字。</li>
+<li><b>GPS 精度圈</b>：GPS 报告的误差大于 20 米时，箭头周围画一个浅蓝色的圈，圈的半径就是误差：你可能在圈里的任何地方。精度好时不画。</li>
+<li><b>跟随</b>：点右侧按钮列里的<b>定位按钮</b>（斜箭头），地图回到你的位置并开始跟随，按钮变成实心。之后箭头一直在屏幕中央，地图在下面移动。用手指拖动地图就停止跟随（按钮变回空心）；双指缩放不会停止。选中一架飞机时地图跟着那架飞机，关掉它的卡片后回到跟随你自己。</li>
+</ul>
+
+<h2>自己的速度、航迹和高度</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-own-instrument.png" alt="箭头上方的仪表式面板：航向带、地速、GPS 高度"><figcaption>仪表样式：航向带，地速，GPS 高度和升降率、下滑角，最下面是到目的地。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-own-label.png" alt="箭头上方的雷达标牌：GPS、高度升降速度、航迹、目的地"><figcaption>雷达标牌样式：和其他飞机的标牌同一种写法。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-own-sign.png" alt="箭头上方竖着叠放的彩色牌子"><figcaption>路牌样式：蓝色地速、绿色航迹、棕色高度、深色目的地。</figcaption></figure>
+</div>
+<p>右侧按钮列最下面的<b>仪表按钮</b>打开或关闭箭头上方的面板（打开时按钮是红色）。三种样式在 <b>ADS-B 设置 → Label → Own speed and track</b> 里选：</p>
+<ul>
+<li><b>Instrument（仪表，默认）</b>：上面是航向带，窗口里是航迹；左边是地速，右边是 GPS 高度，下面一行是升降率和下滑角，比如 <code>↓6 −2.9°</code>。</li>
+<li><b>Radar label（雷达标牌）</b>：<code>GPS</code> / <code>0152↓07 046</code> / <code>TRK 215</code>，和其他飞机的标牌是同一种写法（CN 单位下是高度十米、升降米每秒、地速十公里每小时）。</li>
+<li><b>Road sign（路牌）</b>：几块彩色牌子竖着叠放，每块一个读数，带单位。</li>
+</ul>
+<p>几点说明：</p>
+<ul>
+<li>数值都是<b>手机 GPS</b> 测的：地速是对地速度，航迹是真航迹。</li>
+<li><b>高度是 GPS 高度，不是气压高度</b>，所以标着 <code>GPS</code>。其他飞机报的是标准气压高度，巡航时两者可能差几百米，不能直接比。</li>
+<li><b>升降率</b>由相邻几次定位的高度变化算出，平滑约 4 秒。<b>下滑角</b> = 升降率 ÷ 地速，进近时大约 −3°。地速低于 10 m/s 时不显示下滑角。</li>
+<li>单位跟着顶部的 <b>CN / ICAO</b> 走：km/h、m、m/s，或 kt、ft、ft/min。</li>
+</ul>
+<h3>到目的地的距离和时间</h3>
+<p>面板最下面一行，比如 <code>ZYCC/24  412 km  0:31</code>：目的地、还要飞多远、按当前地速还要多久。<b>目的地只用你自己选的，不靠猜</b>：</p>
+<ul>
+<li>设了 <a href="adsb-flightpath.html">Flight Path</a>：取它的到达跑道，距离<b>沿计划航路</b>量（从航路上离你最近的点开始，一直到跑道）。</li>
+<li>没设 Flight Path：用你在 <a href="adsb-chart.html">Procedures → Airport</a> 里点名选的机场，算直线距离。选 All 或 Nearest 不算点名。</li>
+<li>两个都没有：不显示这一行。</li>
+<li>地速低于 10 m/s 时不显示时间。</li>
+</ul>
+
+<h2>自动记录我的飞行（My Flights）</h2>
+<div class="pair">
+<figure class="phone"><img class="shot" src="../img/adsb-myflights-list.png" alt="My Flights 页面：开关、状态和飞行列表"><figcaption>记录按钮打开的页面：上面是开关和状态，下面是记下来的飞行。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/adsb-myflights-map.png" alt="一次飞行画在主地图上，下面是高度剖面卡片"><figcaption>点一次飞行：轨迹按高度着色画在主地图上，和航图叠在一起。</figcaption></figure>
+</div>
+<p>航图按钮左边的<b>记录按钮</b>（圆点）打开 My Flights 页面，最上面是开关 <b>Record my flights</b>。打开后，每次起飞自动开始记录，落地自动结束，一次飞行存成一条。按钮的样子说明状态：</p>
+<ul>
+<li><b>灰色</b>：关闭。</li>
+<li><b>红色</b>：开着，等待起飞。</li>
+<li><b>红色实心</b>：正在记录这次飞行。</li>
+<li>开着的时候，<b>红箭头的白边会一明一暗地呼吸</b>，地图和雷达图都是。</li>
+</ul>
+<p>怎么判断起飞和落地：</p>
+<ul>
+<li><b>只记飞行，不记滑行</b>：地速连续 20 秒超过 30 m/s（约 110 km/h）才算开始，从地速第一次超过这个值的那一刻记起，所以起飞滑跑在里面，之前的滑行不在。落地减速到这个速度以下 20 秒就结束，之后的滑行也不记。</li>
+<li>为了不把高速公路上的车当成飞机：速度低于 250 km/h 时，还要爬升 150 米以上才算飞行。</li>
+<li>中途 GPS 没信号（手机放进包里、坐在中间座位）<b>不会</b>把一次飞行截成几段；超过 <b>30 分钟</b>没信号才结束。</li>
+<li>飞行中 app 被系统关掉，重新打开后会<b>接着记在同一条</b>里。</li>
+<li>每个定位点一收到就写进文件，app 被杀最多丢最后一两秒。</li>
+</ul>
+<p>需要知道的：</p>
+<ul>
+<li><b>锁屏也会继续记录</b>。为此 app 会在后台使用定位，iOS 状态栏会显示定位标志。只有打开记录时才这样。</li>
+<li>GPS 不需要网络，<b>飞行模式下也能用</b>。</li>
+<li>一直开着 GPS 比较<b>耗电</b>（大约每小时 5–10%），不坐飞机时可以关掉。</li>
+<li>打开记录时会顺便打开 GPS 跟随。</li>
+</ul>
+<h3>看记下来的飞行</h3>
+<p>在列表里点一次飞行，页面关闭，回到主地图：</p>
+<ul>
+<li>轨迹按高度着色（和其他飞机的颜色一样：低空黄绿，巡航紫色）画在<b>主地图上，和航图叠在一起</b>，可以直接对照航路、离场、进场程序和计划的 Flight Path，看实际飞的和图上有什么不同。</li>
+<li>地图自动缩放到整段飞行。</li>
+<li>底部的卡片显示航线、日期、时长、距离和<b>高度剖面</b>。手指在剖面上左右拖，地图上的红点跟着在轨迹上移动，卡片显示那一刻的时间、高度、速度和航迹。</li>
+<li>卡片上的分享按钮导出 <b>GPX</b>，Google Earth 和各种地图软件都能打开。</li>
+<li>点 ✕ 关闭卡片，轨迹也一起消失。</li>
+<li>起点、终点 5 公里内有已导入的机场时，航线写成 <code>ZSPD → ZYCC</code>；没有就写 <code>—</code>。</li>
+<li>列表里左滑删除。</li>
+</ul>
+<p>同一个开关在 <b>ADS-B 设置 → My Flights</b> 里也有。</p>
+
+<div class="pager">
+<a href="adsb-terrain.html"><small>上一篇</small>地形与障碍物</a>
+</div>
+<footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>
