@@ -60,7 +60,7 @@
 <h1>Receiver 接收机</h1>
 <p class="lede">这是 App 里的“万能”页面：想听哪个频率就调到哪个频率，用瀑布图找信号。其它页面都是为某一类信号专门做的，这一页什么都能收。</p>
 
-<figure class="phone"><img class="shot" src="../img/receiver.png" alt="Receiver 页面：频率、电平表、静噪和增益滑块、解调方式、频谱和瀑布图"></figure>
+<figure class="phone"><img class="shot" src="../img/receiver.png" alt="接收机页面：频率、电平表、静噪和增益滑块、解调方式、频谱和瀑布图"></figure>
 
 <h2>三步上手</h2>
 <ol class="steps">
@@ -73,7 +73,7 @@
 <div class="parts">
 <div class="part"><img src="../img/receiver-part-frequency.png" alt="频率和播放按钮"><div><b class="name">频率和播放按钮</b><p>大号数字是正在收听的频率，点它可以直接输入。下面一行小字：<b>hw</b> 是接收机硬件实际停在的频率（App 会故意让它偏开一点，避开接收机中心的杂散），后面是解调方式和通带宽度。</p></div></div>
 <div class="part"><img src="../img/receiver-part-meter.png" alt="信号电平表"><div><b class="name">电平表</b><p>当前接收到的信号强弱，单位 dBFS（0 是满刻度）。右边的 <b>gain 15/28</b> 是接收机当前的增益档位，App 会自动调节：信号太强时降低，太弱时升高，不用手动管。</p></div></div>
-<div class="part"><img src="../img/receiver-part-sliders.png" alt="静噪和 AGC 滑块"><div><b class="name">SQL 静噪和 AGC 音量</b><p><b>SQL</b>：没人说话时把沙沙声关掉。滑块上的小竖线是当前实测的噪声水平，把滑块拖到它右边一点就行；右边显示 <b>OPEN</b>（有信号，出声）或 <b>shut</b>（没信号，静音）。<b>AGC</b>：自动把声音放大到滑块设定的响度，右边的数字是实际加了多少增益。</p></div></div>
+<div class="part"><img src="../img/receiver-part-sliders.png" alt="静噪和 AGC 滑块"><div><b class="name">SQL 静噪和 AGC 音量</b><p><b>SQL</b>：没人说话时把沙沙声关掉。滑块上的小竖线是当前实测的噪声水平，把滑块拖到它右边一点就行；右边显示 <b>开</b>（有信号，出声）或 <b>关闭</b>（没信号，静音）。<b>AGC</b>：自动把声音放大到滑块设定的响度，右边的数字是实际加了多少增益。</p></div></div>
 <div class="part"><img src="../img/receiver-part-chips.png" alt="解调方式和功能按钮"><div><b class="name">解调方式和功能按钮</b><p>左边选解调方式。按钮亮着表示开启：<b>SQL</b> 静噪开关；<b>FIL1 / 2 / 3</b> 通带宽度（窄 / 标准 / 宽），点一下轮换；<b>MONI</b> 强制打开静噪，听一下弱信号；<b>NCH</b> 滤掉接收机自身产生的固定啸叫；<b>NR</b> 降噪，能压低底噪，但声音会略微发空。后两个在 WFM 下不显示，因为它们是为语音设计的。</p></div></div>
 <div class="part"><img src="../img/receiver-part-span.png" alt="显示范围和步进按钮"><div><b class="name">显示范围和步进</b><p>左边 <b>− +</b> 缩放瀑布图的显示范围，中间的数字是当前能看到的宽度。右边 <b>‹ ›</b> 移动一个步进，<b>« »</b> 移动十个步进，中间的数字是步进大小，点它可以改（航空用 25k，FM 广播用 100k）。</p></div></div>
 <div class="part"><img src="../img/receiver-part-stats.png" alt="状态数字"><div><b class="name">状态数字</b><p>出问题时看这里。<b>link</b> 实际收到的采样率；<b>iqdrop</b> 手机来不及处理而丢掉的样本，应为 0；<b>under</b> 扬声器等不到声音的次数；<b>ring</b> 音频缓冲占用。详见<a href="troubleshoot.html">连不上怎么办</a>。</p></div></div>
@@ -113,18 +113,18 @@
 <p>按钮变绿表示正在用同步检波。<a href="page-atc.html">ATC</a> 页面始终用 MAG：航空频道常有几部发射机同时发、载波差几千赫，同步检波只能锁住其中一个，其余的会变成啸叫。</p>
 
 <h2>D-STAR 数字语音</h2>
-<p>方式选 <b>NFM/DIG</b> 并调到 D-STAR 的频率，就能听到数字语音，看到对方的呼号、留言、位置，还能收图片；收到的通联都记在右上角时钟图标的 <b>RX History</b> 里。这部分内容比较多，单独写了一篇：<a href="page-dstar.html">D-STAR 数字语音 →</a>。八重洲的 System Fusion、DMR、NXDN 和 P25 也在同一个方式里接收：<a href="page-ysf.html">YSF 数字语音 →</a>、<a href="page-dmr.html">DMR 数字语音 →</a>、<a href="page-nxdn.html">NXDN 数字语音 →</a>、<a href="page-p25.html">P25 数字语音 →</a></p>
+<p>方式选 <b>NFM/DIG</b> 并调到 D-STAR 的频率，就能听到数字语音，看到对方的呼号、留言、位置，还能收图片；收到的通联都记在右上角时钟图标的 <b>接收记录</b> 里。这部分内容比较多，单独写了一篇：<a href="page-dstar.html">D-STAR 数字语音 →</a>。八重洲的 System Fusion、DMR、NXDN 和 P25 也在同一个方式里接收：<a href="page-ysf.html">YSF 数字语音 →</a>、<a href="page-dmr.html">DMR 数字语音 →</a>、<a href="page-nxdn.html">NXDN 数字语音 →</a>、<a href="page-p25.html">P25 数字语音 →</a></p>
 
 <h2>设置里和这一页有关的项</h2>
 <table>
 <tr><th>设置项</th><th>作用</th></tr>
-<tr><td><b>Sample rate</b></td><td>采样率，决定瀑布图一次能看到多宽。1.024 MSPS 对网络要求低，适合日常用；2.4 MSPS 能看到 2.4 MHz 宽，适合找信号，但需要更好的 Wi-Fi。</td></tr>
-<tr><td><b>Waterfall</b></td><td><b>Whole band</b>（默认）：画面固定显示接收机收到的整段频谱，标记在上面移动。<b>Station</b>：正在听的频率始终在画面中间。</td></tr>
+<tr><td><b>采样率</b></td><td>决定瀑布图一次能看到多宽。1.024 MSPS 对网络要求低，适合日常用；2.4 MSPS 能看到 2.4 MHz 宽，适合找信号，但需要更好的 Wi-Fi。</td></tr>
+<tr><td><b>瀑布图</b></td><td><b>整个频段</b>（默认）：画面固定显示接收机收到的整段频谱，标记在上面移动。<b>台站</b>：正在听的频率始终在画面中间。</td></tr>
 <tr><td><b>Crystal error</b></td><td>频率校准，在接收机的编辑页里，见<a href="connect.html">在 App 里连接</a>。</td></tr>
 </table>
 
 <h2>这一页还是“监视器”</h2>
-<p>当别的页面（比如 ADS-B 或 AIS）正在使用接收机时，切到 Receiver 页面可以看到它们那个频段的瀑布图，例如 ADS-B 运行时这里显示 1090 MHz。这时页面顶部会写明是哪个页面在用。想自己用，直接点播放，另一个页面会自动停下。</p>
+<p>当别的页面（比如 ADS-B 或 AIS）正在使用接收机时，切到 接收机页面可以看到它们那个频段的瀑布图，例如 ADS-B 运行时这里显示 1090 MHz。这时页面顶部会写明是哪个页面在用。想自己用，直接点播放，另一个页面会自动停下。</p>
 
 <h2>常见情况</h2>
 <table>
@@ -142,12 +142,12 @@
 <p>频率数字右边的圆点就是录音按钮，在不同方式下作用不同：</p>
 <table>
 <tr><th>方式</th><th>按钮</th><th>怎么录</th></tr>
-<tr><td><b>NFM/DIG</b></td><td>红色实心圆，下面写 <b>AUTO REC</b></td><td>自动录：静噪每打开一次（有人按下发射），就录成 RX History 里的一条。短于半秒的毛刺不录；10 秒内静噪开开关关 4 次以上（静噪设得太低在抖），会暂停录音，等它安静下来再恢复。自动录音默认关闭，点一下打开，再点关掉。</td></tr>
+<tr><td><b>NFM/DIG</b></td><td>红色实心圆，下面写 <b>AUTO REC</b></td><td>自动录：静噪每打开一次（有人按下发射），就录成接收记录 里的一条。短于半秒的毛刺不录；10 秒内静噪开开关关 4 次以上（静噪设得太低在抖），会暂停录音，等它安静下来再恢复。自动录音默认关闭，点一下打开，再点关掉。</td></tr>
 <tr><td><b>WFM</b></td><td>空心圆</td><td>手动录：广播电台从不停播，没法按“一次发射”切分，所以播放时点一下开始录，再点一下停止。录的是立体声。</td></tr>
 </table>
 <p>只有打开了 <b>SQL</b> 才会自动录——静噪关着时听到的是一直不停的底噪，那不是一次发射。数字语音（D-STAR、YSF、DMR、NXDN、P25）本来就单独记录，带着呼号，所以不会再录成一条模拟录音。</p>
-<p>录音占用的空间在设置的 <b>Recording</b> 一栏里设上限（默认 2 GB），超过后从最旧的记录开始删，数字记录也算在内。</p>
-<p>Receiver 页面的 RX History 只列这一页收到的记录；ATC 页面的录音只在 ATC 页面自己的 RX History 里。</p>
+<p>录音占用的空间在设置的 <b>录音</b> 一栏里设上限（默认 2 GB），超过后从最旧的记录开始删，数字记录也算在内。</p>
+<p>接收机页面的接收记录 只列这一页收到的记录；ATC 页面的录音只在 ATC 页面自己的接收记录 里。</p>
 
 <div class="pager">
 <a href="page-radio.html"><small>上一篇</small>Radio 收音机</a>

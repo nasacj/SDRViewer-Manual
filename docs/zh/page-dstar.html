@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>D-STAR 数字语音 · SDRViewer 使用手册</title>
-<meta name="description" content="在 Receiver 页面接收 D-STAR：实时卡片、语音、位置和图片，以及 RX History 里的记录。">
+<meta name="description" content="在接收机页面接收 D-STAR：实时卡片、语音、位置和图片，以及接收记录 里的记录。">
 <link rel="stylesheet" href="../assets/style.css?v=0829cc99">
 <script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
 <script src="../assets/site.js?v=0829cc99"></script>
@@ -58,18 +58,18 @@
 </nav>
 <main>
 <h1>D-STAR 数字语音</h1>
-<p class="lede">D-STAR 是业余无线电里常见的数字语音制式。SDRViewer 在 Receiver 页面里接收它：能听到语音，看到对方的呼号、留言和位置，还能收对方发来的图片。收到的每一次通联都会存下来。</p>
+<p class="lede">D-STAR 是业余无线电里常见的数字语音制式。SDRViewer 在接收机页面里接收它：能听到语音，看到对方的呼号、留言和位置，还能收对方发来的图片。收到的每一次通联都会存下来。</p>
 
 <h2>怎么开始收</h2>
 <ol class="steps">
-<li><strong>调到 D-STAR 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入频率，比如本地的 D-STAR 直频或中继的下行频率。</li>
+<li><strong>调到 D-STAR 的频率</strong>在 <a href="page-receiver.html">接收机</a>页面输入频率，比如本地的 D-STAR 直频或中继的下行频率。</li>
 <li><strong>解调方式选 NFM/DIG</strong>点左边蓝色的方式按钮，选 <b>NFM/DIG</b>（八重洲的 <a href="page-ysf.html">System Fusion</a> 和 <a href="page-dmr.html">DMR</a> 也在这个方式里一起接收）。来了 D-STAR 信号，按钮右上角出现 <b>D-STAR</b> 标签；同一频率上的模拟调频通话也照常播放。</li>
 <li><strong>点播放，等人发射</strong>有人发射时，页面下方会弹出一张卡片，扬声器里播放解码后的语音。</li>
 </ol>
 <div class="warn"><p><b>频率要准。</b>D-STAR 的信道只有 6.25 kHz 宽，接收机的频率偏一点就完全解不出来。使用前先完成<a href="connect.html">频率校准</a>。另外手持机离接收机太近（几米之内）信号会过强，反而解不出来，拉开距离再试。</p></div>
 
 <h2>收语音时弹出的卡片</h2>
-<figure class="phone"><img class="shot" src="../img/dstar-card-voice.png" alt="Receiver 页面在 NFM/DIG 方式下，下方弹出一张 D-STAR 卡片"><figcaption>有人发射时，卡片出现在瀑布图下方；发射结束后停留几秒再消失。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/dstar-card-voice.png" alt="接收机页面在 NFM/DIG 方式下，下方弹出一张 D-STAR 卡片"><figcaption>有人发射时，卡片出现在瀑布图下方；发射结束后停留几秒再消失。</figcaption></figure>
 <div class="parts">
 <div class="part"><img src="../img/dstar-card-only.png" alt="D-STAR 卡片的内容"><div><b class="name">卡片上的内容</b>
 <p><b>第一行</b>：对方的呼号和后缀（通常是机型，如 ID52）。左边的绿点表示正在接收，右上角的 RX 同理。</p>
@@ -87,12 +87,12 @@
 <li>一张 640×480 的照片分成 1200 块，用快速数据方式发送大约需要两分钟；小尺寸的 160×120 是 80 块。</li>
 <li>发图期间对方通常不说话，所以没有语音，这是正常的。</li>
 <li>信号不好丢了几块时，图片仍然会显示，只是丢的那几块用相邻的内容填补。</li>
-<li>发射结束后，完整的图片保存进 RX History。</li>
+<li>发射结束后，完整的图片保存进接收记录。</li>
 </ul>
 
-<h2>RX History：收到过的通联</h2>
-<p>点 Receiver 页面右上角的<b>时钟图标</b>打开。每一次收到的 D-STAR 发射是一条记录，最新的在最上面。</p>
-<figure class="phone"><img class="shot" src="../img/dstar-history.png" alt="RX History 列表：三条记录，分别带语音、图片和位置"></figure>
+<h2>接收记录：收到过的通联</h2>
+<p>点接收机页面右上角的<b>时钟图标</b>打开。每一次收到的 D-STAR 发射是一条记录，最新的在最上面。</p>
+<figure class="phone"><img class="shot" src="../img/dstar-history.png" alt="接收记录 列表：三条记录，分别带语音、图片和位置"></figure>
 <table>
 <tr><th>列表上的标记</th><th>含义</th></tr>
 <tr><td>左边的缩略图</td><td>有图片的记录显示图片缩略图，其它显示声波图标。</td></tr>
@@ -125,7 +125,7 @@
 <tr><td>有卡片但没有声音</td><td>对方在发图片或数据，没有语音；或者手机静音了。</td></tr>
 <tr><td>语音有点“机器人”腔</td><td>数字语音编码本身的特点，再加上 App 用的是开源解码器，音质会比原厂电台略差。</td></tr>
 <tr><td>没有显示距离和方位</td><td>对方没有发位置，或者你没有填自己的位置。</td></tr>
-<tr><td>RX History 是空的</td><td>记录只在一次发射结束后才保存；纯噪声触发的“假接收”会被自动丢弃。</td></tr>
+<tr><td>接收记录 是空的</td><td>记录只在一次发射结束后才保存；纯噪声触发的“假接收”会被自动丢弃。</td></tr>
 </table>
 
 <div class="pager">

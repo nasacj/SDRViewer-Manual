@@ -163,7 +163,12 @@ def build(lang):
         target = name if others[name] else "index"
         other_href = (f"{other}/{target}.html" if lang == ROOT else f"../{target}.html")
         # Fragments name images and assets as on the root-language page.
-        body = body.replace('src="img/', f'src="{base}img/')
+        # A screenshot showing the app's own words is kept once per language, in
+        # img/<lang>/; one with none (a map, a waterfall) is shared, in img/.
+        body = re.sub(r'src="img/([^"]+)"',
+                      lambda m: f'src="{base}img/{lang}/{m[1]}"'
+                      if os.path.exists(os.path.join(OUT, "img", lang, m[1])) else f'src="{base}img/{m[1]}"',
+                      body)
         body = body.replace('href="data/', f'href="{base}data/')
         page = TEMPLATE.format(version=version(), title=html.escape(title), summary=html.escape(summary), logo=LOGO, base=base,
                                nav="\n".join(nav), body=body, pager="\n".join(pager), other_href=other_href,

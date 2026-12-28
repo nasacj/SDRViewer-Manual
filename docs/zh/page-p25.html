@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>P25 数字语音 · SDRViewer 使用手册</title>
-<meta name="description" content="在 Receiver 页面接收 APCO P25 第一阶段：单元 ID、组号、NAC，加密标记，集群控制信道（含第二阶段）的系统信息，语音和 RX History。">
+<meta name="description" content="在接收机页面接收 APCO P25 第一阶段：单元 ID、组号、NAC，加密标记，集群控制信道（含第二阶段）的系统信息，语音和接收记录。">
 <link rel="stylesheet" href="../assets/style.css?v=0829cc99">
 <script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
 <script src="../assets/site.js?v=0829cc99"></script>
@@ -58,18 +58,18 @@
 </nav>
 <main>
 <h1>P25 数字语音</h1>
-<p class="lede">P25（APCO Project 25）是北美公共安全通信的数字标准，警察、消防、公用事业用得最多。SDRViewer 接收的是 <b>第一阶段（Phase 1）</b>：12.5 kHz 信道，C4FM 调制，也能收联播系统用的 CQPSK。<b>第二阶段（Phase 2，TDMA）</b>目前只读控制信道，不解语音。接收方式和 <a href="page-dmr.html">DMR</a>、<a href="page-nxdn.html">NXDN</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个 RX History。</p>
+<p class="lede">P25（APCO Project 25）是北美公共安全通信的数字标准，警察、消防、公用事业用得最多。SDRViewer 接收的是 <b>第一阶段（Phase 1）</b>：12.5 kHz 信道，C4FM 调制，也能收联播系统用的 CQPSK。<b>第二阶段（Phase 2，TDMA）</b>目前只读控制信道，不解语音。接收方式和 <a href="page-dmr.html">DMR</a>、<a href="page-nxdn.html">NXDN</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个接收记录。</p>
 
 <h2>怎么开始收</h2>
 <ol class="steps">
-<li><strong>调到 P25 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入语音信道或控制信道的频率。</li>
+<li><strong>调到 P25 的频率</strong>在 <a href="page-receiver.html">接收机</a>页面输入语音信道或控制信道的频率。</li>
 <li><strong>方式选 NFM/DIG</strong>来了 P25 信号，按钮右上角出现 <b>P25</b> 标签；有人说话就播放数字语音，信号结束标签消失，模拟调频照常播放。</li>
 <li><strong>点播放，等人发射</strong>有人发射时，页面下方弹出卡片。</li>
 </ol>
 <div class="warn"><p><b>频率要准。</b>接收机频率偏了就解不出来，使用前先完成<a href="connect.html">频率校准</a>。</p></div>
 
 <h2>通话卡片</h2>
-<figure class="phone"><img class="shot" src="../img/p25-card.png" alt="Receiver 页面下方的 P25 卡片：源 ID、组号和 NAC"></figure>
+<figure class="phone"><img class="shot" src="../img/p25-card.png" alt="接收机页面下方的 P25 卡片：源 ID、组号和 NAC"></figure>
 <table>
 <tr><th>位置</th><th>含义</th></tr>
 <tr><td>ID 1</td><td>说话的电台的单元号。P25 在空中不发呼号，只发号码。通话一开头的头帧会先给出组号，这时第一行可能先显示组号，接着换成 ID。</td></tr>
@@ -81,7 +81,7 @@
 
 <h2>集群控制信道</h2>
 <figure class="phone"><img class="shot" src="../img/p25-control.png" alt="P25 控制信道卡片：正在进行的通话、WACN、System、NAC、RFSS、Site 和 Adjacent"></figure>
-<p>集群系统有一个一直在发的控制信道，用来告诉电台“这是哪个系统、哪个站点、去哪个频率通话”。调到控制信道上，卡片显示 <b>P25 Control Channel</b>（第二阶段系统显示 <b>P25 Phase 2 Control Channel</b>）：</p>
+<p>集群系统有一个一直在发的控制信道，用来告诉电台“这是哪个系统、哪个站点、去哪个频率通话”。调到控制信道上，卡片显示 <b>P25 控制信道</b>（第二阶段系统显示 <b>P25 Phase 2 控制信道</b>）：</p>
 <table>
 <tr><th>内容</th><th>含义</th></tr>
 <tr><td>WACN · System · NAC</td><td>广域网号、系统号和 NAC，合起来标识一个集群系统。</td></tr>
@@ -89,9 +89,9 @@
 <tr><td>Adjacent</td><td>这个站点广播的相邻站点编号。</td></tr>
 <tr><td>→ TG 1401 500.725 ENC</td><td>正在进行的通话：控制信道把哪个组分到了哪个频率（通话授权）。<b>ENC</b> 是加密通话，<b>DATA</b> 是数据呼叫。一个组十秒钟没再出现在授权里，就认为这次通话结束了。</td></tr>
 </table>
-<p>控制信道不是通话，不存进 RX History。它在调频下听起来是一片嗡嗡声，所以收到控制信道时扬声器保持安静。接收机不会自动跟着去语音信道。想听哪个组，<b>点一下卡片</b>，在弹出的列表里选那个组，接收机就调到它的频率；听完要回到控制信道，再把频率调回来。</p>
+<p>控制信道不是通话，不存进接收记录。它在调频下听起来是一片嗡嗡声，所以收到控制信道时扬声器保持安静。接收机不会自动跟着去语音信道。想听哪个组，<b>点一下卡片</b>，在弹出的列表里选那个组，接收机就调到它的频率；听完要回到控制信道，再把频率调回来。</p>
 
-<h2>RX History 里的 P25 记录</h2>
+<h2>接收记录 里的 P25 记录</h2>
 <figure class="phone"><img class="shot" src="../img/p25-record.png" alt="一条 P25 记录：模式 P25、NAC、源 ID、目标和组呼"></figure>
 <p>和其它数字制式的记录在同一个列表里，左边的标签写着 <b>P25</b>。详情页的“对方”一栏有：源 ID、目标、组呼还是单呼、NAC；加密的通话还会写出算法和密钥编号。</p>
 

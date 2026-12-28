@@ -291,21 +291,21 @@ tio -b 2000000 /dev/tty.usbserial-XXXX       # Mac（先 brew install tio）</co
 <table>
 <tr><th>项目</th><th>填什么</th></tr>
 <tr><td><b>TCP / UDP</b></td><td>选 <b>UDP</b></td></tr>
-<tr><td><b>Host</b></td><td><code>rtlsdr.local</code>，连不上就填 <code>192.168.7.1</code></td></tr>
-<tr><td><b>Port</b></td><td><code>1235</code></td></tr>
+<tr><td><b>主机</b></td><td><code>rtlsdr.local</code>，连不上就填 <code>192.168.7.1</code></td></tr>
+<tr><td><b>端口</b></td><td><code>1235</code></td></tr>
 </table>
 <p>1234 端口是标准的 TCP 版 <code>rtl_tcp</code>，也能用，但在 Wi-Fi 上 UDP 更快，而且丢了数据 App 能知道丢在哪里。第一次连接时 iOS 会问是否允许 App 访问本地网络，选<b>允许</b>。</p></li>
 
 <li><strong>采样率调成 1.024 MSPS</strong>
-<p>在 <b>Receiver</b> 页面的设置里，<b>Sample rate</b> 一栏选 <b>1.024 MSPS</b>。这个设置对 Receiver、Radio、ATC 三个页面都有效（要先停止播放才能改）。</p>
+<p>在 <b>接收机</b> 页面的设置里，<b>采样率</b> 一栏选 <b>1.024 MSPS</b>。这个设置对 接收机、收音机、ATC 三个页面都有效（要先停止播放才能改）。</p>
 <p>原因：每个采样 2 个字节，1.024 MSPS 是 16.4 Mbit/s，Wi-Fi 很轻松；2.4 MSPS 是 38.4 Mbit/s，已经超过板子的 Wi-Fi 能力，会丢数据，听起来就是断断续续。</p></li>
 
 <li><strong>ADS-B：打开“只传幅度”</strong>
-<p>在 <b>ADS-B</b> 页面的设置里，打开 <b>UDP: magnitude only (half the data)</b>。这个开关只有接收机选了 UDP 时才能打开（默认就是开的）。</p>
+<p>在 <b>ADS-B</b> 页面的设置里，打开 <b>UDP：只传幅度（数据量减半）</b>。这个开关只有接收机选了 UDP 时才能打开（默认就是开的）。</p>
 <p>ADS-B 用 2 MSPS 接收，完整的 I/Q 数据是 32 Mbit/s，贴着板子 Wi-Fi 的上限；ADS-B 解码其实只需要信号的强弱，只传幅度数据量减半，就不会丢了。</p></li>
 </ol>
 
-<div class="ok"><p>设置好之后点播放。先去 <a href="page-radio.html">Radio</a> 页面搜一下 FM 广播，最容易确认一切正常。</p></div>
+<div class="ok"><p>设置好之后点播放。先去 <a href="page-radio.html">收音机</a>页面搜一下 FM 广播，最容易确认一切正常。</p></div>
 
 <h2>指示灯的含义</h2>
 <p>不接电脑、用充电宝带出去时，靠板子上的灯看它在干什么。板子上有一个 RGB 灯，还有两个单色灯：丝印 <b>W</b> 的黄灯和丝印 <b>C</b> 的白灯。三个灯用同一套语言：</p>

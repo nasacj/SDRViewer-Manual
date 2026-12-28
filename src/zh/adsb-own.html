@@ -1,7 +1,7 @@
 <!-- 自己的位置与飞行记录 | 红箭头、GPS 精度圈、跟随、自己的速度航迹面板，以及自动记录自己的每一次飞行。 -->
 <h1>自己的位置与飞行记录</h1>
 <p>坐在飞机上用 SDRViewer 时，你自己也是一架飞机，但你收不到自己这架飞机的 ADS-B（它离天线太近，信号太强）。所以这一页讲的全部来自<b>手机自己的 GPS</b>：你在哪里、往哪飞、飞多快多高，以及把每一次飞行记下来。</p>
-<div class="note"><p>这些功能都要打开 <b>GPS 跟随</b>：Receiver 页面的设置 → <b>我的位置</b> → <b>跟随我的位置</b>。打开飞行记录时也会自动打开它。手动输入的固定位置没有航向、速度，也没有精度圈。</p></div>
+<div class="note"><p>这些功能都要打开 <b>GPS 跟随</b>：接收机页面的设置 → <b>我的位置</b> → <b>跟随我的位置</b>。打开飞行记录时也会自动打开它。手动输入的固定位置没有航向、速度，也没有精度圈。</p></div>
 
 <h2>红箭头</h2>
 <div class="pair">
@@ -42,12 +42,12 @@
 <li>地速低于 10 m/s 时不显示时间。</li>
 </ul>
 
-<h2>自动记录我的飞行（My Flights）</h2>
+<h2>自动记录我的飞行</h2>
 <div class="pair">
-<figure class="phone"><img class="shot" src="img/adsb-myflights-list.png" alt="My Flights 页面：开关、状态和飞行列表"><figcaption>记录按钮打开的页面：上面是开关和状态，下面是记下来的飞行。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/adsb-myflights-list.png" alt="我的飞行 页面：开关、状态和飞行列表"><figcaption>记录按钮打开的页面：上面是开关和状态，下面是记下来的飞行。</figcaption></figure>
 <figure class="phone"><img class="shot" src="img/adsb-myflights-map.png" alt="一次飞行画在主地图上，下面是高度剖面卡片"><figcaption>点一次飞行：轨迹按高度着色画在主地图上，和航图叠在一起。</figcaption></figure>
 </div>
-<p>航图按钮左边的<b>记录按钮</b>（圆点）打开 My Flights 页面，最上面是开关 <b>Record my flights</b>。打开后，每次起飞自动开始记录，落地自动结束，一次飞行存成一条。按钮的样子说明状态：</p>
+<p>航图按钮左边的<b>记录按钮</b>（圆点）打开 我的飞行 页面，最上面是开关 <b>记录我的飞行</b>。打开后，每次起飞自动开始记录，落地自动结束，一次飞行存成一条。按钮的样子说明状态：</p>
 <ul>
 <li><b>灰色</b>：关闭。</li>
 <li><b>红色</b>：开着，等待起飞。</li>
@@ -72,7 +72,7 @@
 <h3>录制时的航迹</h3>
 <figure class="phone"><img class="shot" src="img/adsb-myflights-live.png" alt="正在记录的飞行：从浦东起飞的航迹按高度着色，一直连到红箭头"><figcaption>正在记录：这次飞行的航迹跟在红箭头后面，颜色随高度变化。</figcaption></figure>
 <p>正在记录一次飞行时，这次飞的航迹会<b>实时画在红箭头后面</b>，按高度着色，地图和雷达图上都有。航迹每 3 秒更新一次，最后一点到箭头之间的那一小段随每个 GPS 点更新，所以线总是接在箭头上。</p>
-<p>不想看到它时，在 My Flights 页面的开关下面关掉 <b>Draw this flight's track</b>，或者在 <b>ADS-B 设置 → My Flights</b> 里关掉 <b>Draw the flight being recorded</b>。两处是同一个设置，默认打开；关掉只是不画，记录照常进行。打开一条历史飞行时，地图上只画那一条。</p>
+<p>不想看到它时，在 我的飞行 页面的开关下面关掉 <b>画出本次飞行的航迹</b>，或者在 <b>ADS-B 设置 → 我的飞行</b> 里关掉 <b>画出正在记录的飞行</b>。两处是同一个设置，默认打开；关掉只是不画，记录照常进行。打开一条历史飞行时，地图上只画那一条。</p>
 <h3>看记下来的飞行</h3>
 <p>在列表里点一次飞行，页面关闭，回到主地图：</p>
 <ul>
@@ -84,4 +84,4 @@
 <li>起点、终点 5 公里内有已导入的机场时，航线写成 <code>ZSPD → ZYCC</code>；没有就写 <code>—</code>。</li>
 <li>列表里左滑删除。</li>
 </ul>
-<p>同一个开关在 <b>ADS-B 设置 → My Flights</b> 里也有，旁边是录制时画不画航迹的开关。</p>
+<p>同一个开关在 <b>ADS-B 设置 → 我的飞行</b> 里也有，旁边是录制时画不画航迹的开关。</p>

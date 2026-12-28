@@ -1,17 +1,17 @@
-<!-- NXDN 数字语音 | 在 Receiver 页面接收 NXDN：NXDN48 和 NXDN96 自动识别，单元 ID、组号、RAN、台站别名，语音和 RX History。 -->
+<!-- NXDN 数字语音 | 在接收机页面接收 NXDN：NXDN48 和 NXDN96 自动识别，单元 ID、组号、RAN、台站别名，语音和接收记录。 -->
 <h1>NXDN 数字语音</h1>
-<p class="lede">NXDN 是建伍（Kenwood）和艾可慕（Icom，叫 IDAS）的数字制式，多见于商用和公共服务对讲。它有两种速率：<b>NXDN48</b>（6.25 kHz 信道）和 <b>NXDN96</b>（12.5 kHz 信道）。SDRViewer 两种同时监听、自动识别，接收方式和 <a href="page-dmr.html">DMR</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个 RX History。</p>
+<p class="lede">NXDN 是建伍（Kenwood）和艾可慕（Icom，叫 IDAS）的数字制式，多见于商用和公共服务对讲。它有两种速率：<b>NXDN48</b>（6.25 kHz 信道）和 <b>NXDN96</b>（12.5 kHz 信道）。SDRViewer 两种同时监听、自动识别，接收方式和 <a href="page-dmr.html">DMR</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个接收记录。</p>
 
 <h2>怎么开始收</h2>
 <ol class="steps">
-<li><strong>调到 NXDN 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入频率。</li>
+<li><strong>调到 NXDN 的频率</strong>在 <a href="page-receiver.html">接收机</a>页面输入频率。</li>
 <li><strong>方式选 NFM/DIG</strong>来了 NXDN 信号，按钮右上角出现 <b>NXDN</b> 标签并播放数字语音；信号结束标签消失，模拟调频照常播放。不用事先知道是 NXDN48 还是 NXDN96。</li>
 <li><strong>点播放，等人发射</strong>有人发射时，页面下方弹出卡片。</li>
 </ol>
 <div class="warn"><p><b>频率要准。</b>NXDN48 的信道只有 6.25 kHz，接收机频率偏一点就解不出来。使用前先完成<a href="connect.html">频率校准</a>。</p></div>
 
 <h2>卡片上的内容</h2>
-<figure class="phone"><img class="shot" src="img/nxdn-card.png" alt="Receiver 页面下方的 NXDN 卡片：台站别名、组号、速率、ID 和 RAN"></figure>
+<figure class="phone"><img class="shot" src="img/nxdn-card.png" alt="接收机页面下方的 NXDN 卡片：台站别名、组号、速率、ID 和 RAN"></figure>
 <table>
 <tr><th>位置</th><th>含义</th></tr>
 <tr><td>第一行</td><td>对方是谁。建伍电台会在空中发一个名字（台站别名），收到就显示它；没有的话显示 <b>ID</b> 加对方的单元号。NXDN 在空中不发呼号，只发号码。别名分几段发，通话开始后两三秒才收齐，在那之前先显示 ID。</td></tr>
@@ -20,7 +20,7 @@
 <tr><td>ENC</td><td>对方加密了。卡片照常显示，记录照常保存，但<b>不播放语音</b>。</td></tr>
 </table>
 
-<h2>RX History 里的 NXDN 记录</h2>
+<h2>接收记录 里的 NXDN 记录</h2>
 <figure class="phone"><img class="shot" src="img/nxdn-record.png" alt="一条 NXDN 记录：模式 NXDN48、RAN、别名、源 ID、目标和速率"></figure>
 <p>和其它数字制式的记录在同一个列表里。详情页的“对方”一栏有：别名（空中）、源 ID、目标、组呼还是单呼、速率和 RAN。如果对方按着发射却没说话（中继报台号时常这样），播放按钮下会写明这段语音是静音的。</p>
 

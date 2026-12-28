@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DMR 数字语音 · SDRViewer 使用手册</title>
-<meta name="description" content="在 Receiver 页面接收 DMR：时隙、色码、ID 和呼号，语音和 RX History。">
+<meta name="description" content="在接收机页面接收 DMR：时隙、色码、ID 和呼号，语音和接收记录。">
 <link rel="stylesheet" href="../assets/style.css?v=0829cc99">
 <script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
 <script src="../assets/site.js?v=0829cc99"></script>
@@ -58,18 +58,18 @@
 </nav>
 <main>
 <h1>DMR 数字语音</h1>
-<p class="lede">DMR（数字移动无线电）是摩托罗拉、海能达等手台和不少业余中继用的数字制式，一个频道分成两个时隙，可以同时跑两路通话。SDRViewer 接收它的方式和 <a href="page-dstar.html">D-STAR</a>、<a href="page-ysf.html">YSF</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个 RX History，不用另选。</p>
+<p class="lede">DMR（数字移动无线电）是摩托罗拉、海能达等手台和不少业余中继用的数字制式，一个频道分成两个时隙，可以同时跑两路通话。SDRViewer 接收它的方式和 <a href="page-dstar.html">D-STAR</a>、<a href="page-ysf.html">YSF</a> 一样：同一个 <b>NFM/DIG</b> 方式、同一张卡片、同一个接收记录，不用另选。</p>
 
 <h2>怎么开始收</h2>
 <ol class="steps">
-<li><strong>调到 DMR 的频率</strong>在 <a href="page-receiver.html">Receiver</a> 页面输入频率，比如本地 DMR 中继的下行频率。</li>
+<li><strong>调到 DMR 的频率</strong>在 <a href="page-receiver.html">接收机</a>页面输入频率，比如本地 DMR 中继的下行频率。</li>
 <li><strong>方式选 NFM/DIG</strong>来了 DMR 信号，按钮右上角出现 <b>DMR</b> 标签并播放数字语音；信号结束标签消失，模拟调频照常播放。</li>
 <li><strong>点播放，等人发射</strong>有人发射时，页面下方弹出卡片，扬声器里播放解码后的语音。</li>
 </ol>
 <div class="warn"><p><b>频率要准。</b>和其它数字制式一样，接收机频率偏了就解不出来。使用前先完成<a href="connect.html">频率校准</a>。</p></div>
 
 <h2>卡片上的内容</h2>
-<figure class="phone"><img class="shot" src="../img/dmr-card.png" alt="Receiver 页面下方的 DMR 卡片：呼号、组呼号、时隙和色码"></figure>
+<figure class="phone"><img class="shot" src="../img/dmr-card.png" alt="接收机页面下方的 DMR 卡片：呼号、组呼号、时隙和色码"></figure>
 <table>
 <tr><th>位置</th><th>含义</th></tr>
 <tr><td>第一行</td><td>对方是谁：电台在空中发来的名字（Talker Alias），没有的话是查到的呼号，都没有就是 7 位 DMR ID。</td></tr>
@@ -86,10 +86,10 @@
 <li><b>你导入的 RadioID 用户表。</b>全球业余 DMR ID 都在 <a href="https://radioid.net/database/dumps">RadioID.net</a> 登记。它的条款不允许把这张表内置进 App，所以需要你用自己的 RadioID 账号下载 <code>user.csv</code>，在设置里导入。导入后整张表在手机本地，查询不联网。</li>
 <li><b>在线查询</b>（默认打开）。上面两个都查不到时，向 RadioID.net 查这一个 ID，结果保存在手机里，下次不再查。这会把收到的 ID 发给 RadioID.net；不希望这样就在设置里关掉。</li>
 </ol>
-<figure class="phone"><img class="shot" src="../img/dmr-settings.png" alt="设置里的 DMR ID 一栏：导入按钮、在线查询开关和下载链接"><figcaption>Receiver 页面左上角齿轮 → 设置 → <b>DMR ID</b>。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/dmr-settings.png" alt="设置里的 DMR ID 一栏：导入按钮、在线查询开关和下载链接"><figcaption>接收机页面左上角齿轮 → 设置 → <b>DMR ID</b>。</figcaption></figure>
 <p>记录里保存的是 ID 本身，呼号是显示时才查的。所以以后导入了新的用户表，旧记录也会显示出呼号。</p>
 
-<h2>RX History 里的 DMR 记录</h2>
+<h2>接收记录 里的 DMR 记录</h2>
 <figure class="phone"><img class="shot" src="../img/dmr-record.png" alt="一条 DMR 记录：播放按钮、通联、对方和信号"></figure>
 <p>和 D-STAR、YSF 的记录在同一个列表里，左边的标签写着 <b>DMR</b>。详情页的“对方”一栏有：别名（空中）、呼号、姓名、所在地、源 ID、目标、组呼还是单呼、时隙、色码，以及信道类型——<b>中继下行</b>（中继发出来的）、<b>手台上行</b>（手台发给中继的）或<b>直通</b>（手台对手台）。</p>
 

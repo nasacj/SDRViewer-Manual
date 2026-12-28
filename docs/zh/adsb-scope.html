@@ -63,8 +63,8 @@
 <p>中心是你的接收位置，一圈圈是距离（公里），外圈是方位角。每架飞机是一个小圆圈，后面拖着一串点是它刚飞过的轨迹，前面伸出的一条线是按当前速度一分钟后会到的位置。</p>
 <div class="parts">
 <div class="part"><img src="../img/adsb-part-label.png" alt="一架飞机的标牌"><div><b class="name">标牌怎么读</b><p>和真实管制雷达的标牌是同一套格式。从上到下：<br><b>A4301</b>　应答机编码 4301<br><b>DEMO01</b>　呼号（航班号）<br><b>023↓08 145</b>　高度 2300 英尺，正在下降，每分钟约 800 英尺；地速 145 节<br><b>A321 M</b>　机型空客 A321，尾流等级中型（H 是重型）</p></div></div>
-<div class="part"><img src="../img/adsb-part-legend.png" alt="左下角的图例"><div><b class="name">颜色和图例</b><p>颜色按飞行阶段分：<b>En route</b> 巡航（6000 米以上）、<b>Approach</b> 进近和离场、<b>Tower</b> 起降阶段（900 米以下）、<b>Ground</b> 地面。后面的数字是各有几架。<b>点一下图例里的某一行，可以隐藏这一类</b>，比如只留下正在起降的飞机。</p></div></div>
-<div class="part"><img src="../img/adsb-part-buttons.png" alt="右下角的按钮"><div><b class="name">移动和缩放</b><p>像地图一样用手指拖动、双指缩放，或者用 <b>+ / −</b>。距离圈始终以你的接收位置为中心。<b>箭头</b>回到自己的位置；<b>auto range</b> 自动选一个能装下所有飞机的范围。右下角的数字是当前范围，以及有几架飞机在屏幕之外。</p></div></div>
+<div class="part"><img src="../img/adsb-part-legend.png" alt="左下角的图例"><div><b class="name">颜色和图例</b><p>颜色按飞行阶段分：<b>En route</b> 巡航（6000 米以上）、<b>进近</b> 进近和离场、<b>Tower</b> 起降阶段（900 米以下）、<b>Ground</b> 地面。后面的数字是各有几架。<b>点一下图例里的某一行，可以隐藏这一类</b>，比如只留下正在起降的飞机。</p></div></div>
+<div class="part"><img src="../img/adsb-part-buttons.png" alt="右下角的按钮"><div><b class="name">移动和缩放</b><p>像地图一样用手指拖动、双指缩放，或者用 <b>+ / −</b>。距离圈始终以你的接收位置为中心。<b>箭头</b>回到自己的位置；<b>自动量程</b> 自动选一个能装下所有飞机的范围。右下角的数字是当前范围，以及有几架飞机在屏幕之外。</p></div></div>
 </div>
 
 <h2>点一架飞机</h2>
@@ -73,7 +73,7 @@
 <figure class="phone"><img class="shot" src="../img/adsb-page.png" alt="展开后的飞机详情：照片和全部数据"><figcaption>向上拉开卡片：照片和全部数据。</figcaption></figure>
 </div>
 <p>卡片左边是离你多远、在哪个方向，下面是机型和 24 位地址；联网查到起飞和目的机场时，距离那一格换成航线和已飞的比例。右边是一块<b>小 PFD</b>，见下一节。</p>
-<p>向上拉开是详情页：飞机的<b>照片</b>，下面是气压高度和卫星高度、选定高度、升降率、地速、航迹、坐标、24 位地址，以及收到了多少条报文。联网时还会查出<b>注册号、航空公司、起飞和目的机场</b>。照片来自 planespotters.net，左下角是摄影师的署名，点照片打开它在 planespotters 上的页面；要显示照片，需要在 ADS-B 设置的 <b>Photo contact</b> 里填一个网址或邮箱，这是 planespotters 对每个应用的要求。图里的飞机和照片都是演示用的。</p>
+<p>向上拉开是详情页：飞机的<b>照片</b>，下面是气压高度和卫星高度、选定高度、升降率、地速、航迹、坐标、24 位地址，以及收到了多少条报文。联网时还会查出<b>注册号、航空公司、起飞和目的机场</b>。照片来自 planespotters.net，左下角是摄影师的署名，点照片打开它在 planespotters 上的页面；要显示照片，需要在 ADS-B 设置的 <b>照片联系方式</b> 里填一个网址或邮箱，这是 planespotters 对每个应用的要求。图里的飞机和照片都是演示用的。</p>
 
 <h3>卡片上的 PFD</h3>
 <div class="part"><img src="../img/adsb-pfd.png" alt="卡片右边的小 PFD"><div><b class="name">飞机自己报告的仪表</b><p>PFD（主飞行显示器）是机长正前方那块屏。这里的每一项都按真 PFD 的位置摆放，数据都来自飞机在 ADS-B 里发出来的报文，或者由这些报文直接算出。图里这架演示飞机正在爬升、向右转弯。</p></div></div>

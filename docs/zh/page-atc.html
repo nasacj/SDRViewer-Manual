@@ -66,13 +66,13 @@
 
 <h2>三步上手</h2>
 <ol class="steps">
-<li><strong>导入数据文件</strong>第一次打开时页面写着 <b>No airspace data</b>，点 <b>Choose a file</b> 选你的 JSON 文件。只需要做一次。</li>
+<li><strong>导入数据文件</strong>第一次打开时页面写着 <b>还没有空域数据</b>，点 <b>选择文件</b> 选你的 JSON 文件。只需要做一次。</li>
 <li><strong>告诉它你在哪</strong>点右上角的<b>定位箭头</b>，在弹出的 Position 页里选一种方式：
 <figure><img class="shot" src="../img/atc-position.png" alt="Position 页：使用定位、输入坐标、或从列表里选机场"></figure>
 <ul>
-<li><b>Use my location</b>：用手机的定位。</li>
-<li><b>Typed coordinates</b>：自己输入纬度、经度和高度（米）。西经和南纬写负数。</li>
-<li><b>Choose an airport</b>：直接从列表里选一个机场，离你最近的排在前面，也可以搜索代码或名字。在机舱里定位常常不可用，这是最省事的办法。</li>
+<li><b>使用我的位置</b>：用手机的定位。</li>
+<li><b>输入的坐标</b>：自己输入纬度、经度和高度（米）。西经和南纬写负数。</li>
+<li><b>选择机场</b>：直接从列表里选一个机场，离你最近的排在前面，也可以搜索代码或名字。在机舱里定位常常不可用，这是最省事的办法。</li>
 </ul></li>
 <li><strong>点一个频率</strong>回到页面，下面就是这个机场的频率表。点右边的频率数字开始收听。建议先点 <b>ATIS</b>：它是循环播放的录音，一直有信号，最适合确认一切正常。</li>
 </ol>
@@ -86,27 +86,27 @@
 <tr><td>3</td><td><b>Ramp</b> 机坪</td><td>登机口附近的推出和开车，按航站楼分区。</td><td>129.325 – 131.450</td></tr>
 <tr><td>4</td><td><b>Ground</b> 地面</td><td>滑行路线：走哪条滑行道，到哪条跑道外等待。</td><td>121.650（北区）<br>121.750（南区）</td></tr>
 <tr><td>5</td><td><b>Tower</b> 塔台</td><td>起飞和落地许可。最容易听到、也最有画面感的一个频率。</td><td>133.900（北区）<br>120.950（南区）</td></tr>
-<tr><td>6</td><td><b>Approach</b> 进近 / 离场</td><td>机场周围几十公里：给离场的飞机爬升和转弯，把进场的飞机排好队送上五边。</td><td>124.300、124.500、124.900 …</td></tr>
+<tr><td>6</td><td><b>进近</b> 进近 / 离场</td><td>机场周围几十公里：给离场的飞机爬升和转弯，把进场的飞机排好队送上五边。</td><td>124.300、124.500、124.900 …</td></tr>
 <tr><td>7</td><td><b>Center</b> 区调</td><td>巡航阶段的区域管制，一个扇区管几百公里。</td><td>需要带扇区的数据，见下文</td></tr>
 </table>
 <p>落地的飞机顺序反过来：区调 → 进近 → 塔台 → 地面 → 机坪。配合 <a href="page-adsb.html">ADS-B</a> 页面一起用更有意思：在雷达上看到一架飞机正在五边，切到塔台频率，就能听到它的落地许可。</p>
 
 <h2>页面上的东西</h2>
 <div class="parts">
-<div class="part"><img src="../img/atc-part-where.png" alt="当前位置和机场"><div><b class="name">你在哪</b><p>大字是识别出的机场（或者覆盖你所在位置的管制扇区）。下面一行是位置的来源、坐标和高度。位置是很久以前的会提示 <b>locate again</b>；没有高度时显示 <b>altitude unknown</b>，这时所有频率都会列出来。</p></div></div>
+<div class="part"><img src="../img/atc-part-where.png" alt="当前位置和机场"><div><b class="name">你在哪</b><p>大字是识别出的机场（或者覆盖你所在位置的管制扇区）。下面一行是位置的来源、坐标和高度。位置是很久以前的会提示 <b>重新定位</b>；没有高度时显示 <b>高度未知</b>，这时所有频率都会列出来。</p></div></div>
 <div class="part"><img src="../img/atc-part-player.png" alt="播放条和小瀑布图"><div><b class="name">播放条和瀑布图</b><p>左边是播放 / 停止，旁边是正在听的频率。下面的小瀑布图显示这个频率附近约 1 MHz 的信号：航空通话是断断续续的，有人说话时会出现一小段亮条。<b>Watching … inside · outside</b> 一行说明当前这次调谐能同时“看到”列表里的几个频率。</p></div></div>
-<div class="part"><img src="../img/atc-part-filters.png" alt="静噪、陷波、降噪和阈值滑块"><div><b class="name">Squelch、Notch、NR</b><p><b>Squelch</b> 静噪：没人说话时静音，下面的滑块调门限，右边显示门限和实测值。<b>Notch</b> 陷波：滤掉接收机自身的固定啸叫。<b>NR</b> 降噪：压低底噪，声音会略微发空。再下面一行告诉你要听完列表里所有频率，接收机需要调谐几次。</p></div></div>
-<div class="part"><img src="../img/atc-part-list.png" alt="机场频率列表"><div><b class="name">频率列表</b><p>每一行是一个席位：名字在左，频率在右，有备用频率时并排显示。<b>蓝色</b>的是正在听的；有信号的频率旁边会亮起<b>绿灯</b>，表示此刻有人在说话，点过去就能听到。灰掉并标着 <b>not at this altitude</b> 的，是按你现在的高度用不到的频率（比如在巡航高度时的地面和塔台）。</p></div></div>
+<div class="part"><img src="../img/atc-part-filters.png" alt="静噪、陷波、降噪和阈值滑块"><div><b class="name">静噪、陷波、NR</b><p><b>静噪</b>：没人说话时静音，下面的滑块调门限，右边显示门限和实测值。<b>陷波</b>：滤掉接收机自身的固定啸叫。<b>NR</b> 降噪：压低底噪，声音会略微发空。再下面一行告诉你要听完列表里所有频率，接收机需要调谐几次。</p></div></div>
+<div class="part"><img src="../img/atc-part-list.png" alt="机场频率列表"><div><b class="name">频率列表</b><p>每一行是一个席位：名字在左，频率在右，有备用频率时并排显示。<b>蓝色</b>的是正在听的；有信号的频率旁边会亮起<b>绿灯</b>，表示此刻有人在说话，点过去就能听到。灰掉并标着 <b>不在此高度</b> 的，是按你现在的高度用不到的频率（比如在巡航高度时的地面和塔台）。</p></div></div>
 </div>
 
 <h2>指示灯：哪个频率有人在说话</h2>
 <p>接收机一次能看到约 1 MHz 宽的频谱，落在这个范围里的频率可以同时被监视，不用一个个去试：</p>
 <table>
 <tr><th>状态</th><th>含义</th></tr>
-<tr><td><b>listening</b>（蓝）</td><td>你正在听的频率。</td></tr>
-<tr><td><b>signal</b>（绿）</td><td>这个频率此刻有信号。</td></tr>
-<tr><td><b>quiet</b>（灰）</td><td>在监视范围内，现在没人说话。</td></tr>
-<tr><td><b>not watched</b></td><td>不在当前的监视范围内，状态未知。点它，接收机会调过去。</td></tr>
+<tr><td><b>正在接收</b>（蓝）</td><td>你正在听的频率。</td></tr>
+<tr><td><b>有信号</b>（绿）</td><td>这个频率此刻有信号。</td></tr>
+<tr><td><b>安静</b>（灰）</td><td>在监视范围内，现在没人说话。</td></tr>
+<tr><td><b>未监视</b></td><td>不在当前的监视范围内，状态未知。点它，接收机会调过去。</td></tr>
 </table>
 <div class="note"><p>“没亮灯”不等于“没人用”。管制通话一分钟里可能只有几句，多看一会儿再下结论。</p></div>
 
@@ -116,7 +116,7 @@
 <ul>
 <li>标题变成覆盖你所在位置和高度的扇区，比如某个区域管制或进近扇区。</li>
 <li><b>Candidate sectors</b> 列出所有符合的扇区，带主频率、备用频率和高度范围。</li>
-<li><b>Covers the place, not the altitude</b> 是水平位置在范围内、但高度不符的扇区数量。爬升或下降后它们才会用到。</li>
+<li><b>覆盖此地点，但不覆盖此高度</b> 是水平位置在范围内、但高度不符的扇区数量。爬升或下降后它们才会用到。</li>
 <li>坐飞机时很有用：在巡航高度听到的是区域管制，下降后依次换成进近、塔台。</li>
 </ul>
 <p>洛杉矶示例里没有扇区，所以只能按机场列频率，这也完全够用。</p>
@@ -124,7 +124,7 @@
 <h2>常见情况</h2>
 <table>
 <tr><th>现象</th><th>原因和办法</th></tr>
-<tr><td>页面显示 No airspace data</td><td>还没有导入数据文件，见<a href="data-file.html">航图数据文件</a>。</td></tr>
+<tr><td>页面显示 还没有空域数据</td><td>还没有导入数据文件，见<a href="data-file.html">航图数据文件</a>。</td></tr>
 <tr><td>显示 Outside published airspace，没有频率</td><td>你所在的位置离数据里的任何机场都超过 30 公里，也不在任何扇区内。点右上角的箭头，直接选一个机场。</td></tr>
 <tr><td>点了频率，一直没有声音</td><td>管制通话是间歇的，等一会儿；或者先点 ATIS 确认能收到。还要确认接收机做过<a href="connect.html">频率校准</a>：航空信道很窄，偏一点就收不到。</td></tr>
 <tr><td>只能收到塔台和进近，收不到地面</td><td>地面席位的天线低、功率小，离机场几公里以外通常就收不到了。</td></tr>
@@ -140,7 +140,7 @@
 <li>一个频率连续 30 秒以上一直有信号，当作干扰：这段删掉，频率上标一个橙色的 <b>IGN</b>，暂时不录；等这个信号消失 5 秒后自动恢复。</li>
 <li><b>ATIS</b> 是循环广播，后台不录；你点了某个 ATIS 频率在听的时候才录它，按 5 分钟一段保存。</li>
 </ul>
-<figure class="phone"><img class="shot" src="../img/atc-history.png" alt="ATC RX History：按机场和频率命名的录音列表"><figcaption>右上角的时钟图标打开 <b>ATC RX History</b>，这里只列 ATC 的录音，右上角的垃圾桶也只删这些。点一条就播放，再点暂停；左侧按钮显示播放还是暂停，整行的底色就是播放进度。回放时接收机的声音自动静音，录音照常进行，播完恢复。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/atc-history.png" alt="ATC 接收记录：按机场和频率命名的录音列表"><figcaption>右上角的时钟图标打开 <b>ATC 接收记录</b>，这里只列 ATC 的录音，右上角的垃圾桶也只删这些。点一条就播放，再点暂停；左侧按钮显示播放还是暂停，整行的底色就是播放进度。回放时接收机的声音自动静音，录音照常进行，播完恢复。</figcaption></figure>
 
 <div class="pager">
 <a href="page-aviation.html"><small>上一篇</small>Aviation 航空数据链</a>

@@ -105,7 +105,7 @@
 <p>中国台湾民航局的 AIP 公开在网上，不需要注册，但没有整本下载，只有网页版，每一期一个目录。所以导入时不选文件，而是把那一期的网址交给 App：</p>
 <ol class="steps">
 <li><strong>找到要导入的那一期</strong>打开 <a href="https://ais.caa.gov.tw/eaip/">https://ais.caa.gov.tw/eaip/</a>，进入当前生效（或你想要）的那一期，例如 2026-10-29 生效的 AMDT 05/26，地址是 <code>https://ais.caa.gov.tw/eaip/AIRAC%20AIP%20AMDT%2005-26_2026_10_29/index.html</code>。复制浏览器地址栏里的网址，填到 <code>index.html</code> 或只填到那一期的目录都可以。</li>
-<li><strong>在 AIP data 页粘贴</strong>在 <b>Import a file</b> 下面那一行输入框里粘贴网址，点 <b>Import</b>。App 会从官网下载这一期的 70 个页面，以及各机场程序图后面附的 57 份编码表 PDF（“Aeronautical Data of …”），解析成一个数据库，然后把下载的文件删掉。</li>
+<li><strong>在 AIP data 页粘贴</strong>在 <b>导入文件</b> 下面那一行输入框里粘贴网址，点 <b>导入</b>。App 会从官网下载这一期的 70 个页面，以及各机场程序图后面附的 57 份编码表 PDF（“Aeronautical Data of …”），解析成一个数据库，然后把下载的文件删掉。</li>
 </ol>
 <p>可以提前导入已经公布、还没生效的下一期。新一期导入后会替换旧的一期，并列出改了什么。</p>
 <div class="note"><p>韩国、中国香港和中国台湾的 AIP 同样受各自发布机构的版权保护，可以查阅，但不能再分发。App 不附带，只在你的设备上读取你自己下载的文件。</p></div>
@@ -113,17 +113,17 @@
 <h3>马来西亚：AIP 的 PDF 完整版</h3>
 <p>马来西亚民航局（CAAM）的 AIP 公开下载，不需要注册。打开 <a href="https://aip.caam.gov.my/aip/eAIP/history-en-MS.html">马来西亚 eAIP 的发布历史页面</a>，进入当前生效的那一期，下载 <b>“Complete AIP in PDF”</b>，是一个约 350 MB 的 <code>WM-aip-en-MS.pdf</code>。程序的编码表在 PDF 里是图片，要用系统的文字识别逐张读，导入时间较长。</p>
 <h3>新加坡：AIP 网页版，导入时填网址</h3>
-<p>新加坡民航局（CAAS）的 AIP 只有网页版，没有整本下载，和中国台湾一样，导入时把那一期的网址交给 App。在新加坡 AIM 网站上进入当前生效的那一期 AIP，复制浏览器地址栏里形如 <code>https://aim-sg.caas.gov.sg/aim-content/uploads/aip/16-NOV-2026/AIP/2026-10-29-000000/html/index-en-GB.html</code> 的网址，在 AIP data 页的输入框里粘贴后点 <b>Import</b>。App 显示的版本是这一期的生效日期（如 29 OCT 2026）；同一个生效日期 CAAS 可能会重新发布几次，内容相同。</p>
+<p>新加坡民航局（CAAS）的 AIP 只有网页版，没有整本下载，和中国台湾一样，导入时把那一期的网址交给 App。在新加坡 AIM 网站上进入当前生效的那一期 AIP，复制浏览器地址栏里形如 <code>https://aim-sg.caas.gov.sg/aim-content/uploads/aip/16-NOV-2026/AIP/2026-10-29-000000/html/index-en-GB.html</code> 的网址，在 AIP data 页的输入框里粘贴后点 <b>导入</b>。App 显示的版本是这一期的生效日期（如 29 OCT 2026）；同一个生效日期 CAAS 可能会重新发布几次，内容相同。</p>
 <div class="note"><p>马来西亚和新加坡的 AIP 同样受发布机构的版权保护，App 不附带，只在你的设备上读取。</p></div>
 
 <h2>在 App 里导入</h2>
 <ol class="steps">
 <li><strong>把压缩包放到 iPhone 或 iPad 上</strong>用隔空投送、iCloud 云盘，或者连上电脑后通过“文件”App，放到任何“文件”App 能看到的位置。不用解压。</li>
-<li><strong>打开 AIP data 页</strong>在 <b>ATC</b> 页或 <b>ADS-B</b> 页点右上角的齿轮进入设置，点 <b>AIP data</b> 这一行。</li>
+<li><strong>打开 AIP data 页</strong>在 <b>ATC</b> 页或 <b>ADS-B</b> 页点右上角的齿轮进入设置，点 <b>AIP 数据</b> 这一行。</li>
 <li><strong>点 Import a file，选中压缩包</strong>选好之后导入就开始了。</li>
 </ol>
-<figure><img class="shot" src="../img/aip-settings.png" alt="设置里的 AIP data 一行"><figcaption>设置里的 <b>AIP data</b> 一行，下面写着当前用的是哪些数据。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/aip-page.png" alt="AIP data 页上的 Import a file"><figcaption>点进去之后的页面：已导入的出版物、<b>Import a file</b> 按钮，以及当前版本能直接读取的文件清单（Reads）。</figcaption></figure>
+<figure><img class="shot" src="../img/aip-settings.png" alt="设置里的 AIP data 一行"><figcaption>设置里的 <b>AIP 数据</b> 一行，下面写着当前用的是哪些数据。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aip-page.png" alt="AIP data 页上的 Import a file"><figcaption>点进去之后的页面：已导入的出版物、<b>导入文件</b> 按钮，以及当前版本能直接读取的文件清单（Reads）。</figcaption></figure>
 
 <h2>导入过程中</h2>
 <figure class="phone"><img class="shot" src="../img/aip-progress.png" alt="导入进行中：转圈和进度文字"><figcaption>导入进行中。进度文字说明正在做哪一步、做到第几个。</figcaption></figure>
