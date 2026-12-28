@@ -28,13 +28,13 @@
 <div class="part"><img src="img/aviation-part-row.png" alt="时间线上的一条报文"><div><b class="name">一条报文上的标记</b><p><b>TX</b> 是飞机发出的，<b>RX</b> 是地面发给飞机的。<b>标签</b> 后面是报文的类型代码（B9、A9、B3…）。右边是收到它的频率。<b>推定归属</b> 表示这条报文本身没写航班号，是根据同一架飞机前后的报文归到这个航班的。标题那一行是报文的类型，下面是解读出来的各项内容。</p></div></div>
 </div>
 <p>解读用的语言跟着 iPhone 的系统语言走：系统是中文时，字段名是中文，机场代码后面会带上机场名；系统是英文时，整页都是英文。收到的原文、机场代码、航班号这些数据本身不翻译。</p>
-<figure class="phone"><img class="shot" src="img/aviation-clearance-zh.png" alt="放行许可的中文解读"><figcaption>同一条放行许可，中文显示。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aviation-clearance-en.png" alt="系统语言为英文时的放行许可"><figcaption>同一条放行许可，系统语言是英文时的样子。</figcaption></figure>
 
 <h2>MCDU 样式</h2>
 <p>同样的报文还可以按驾驶舱里 MCDU 屏幕的样子来显示，和 <a href="adsb-flightpath.html">Flight Path</a> 页面一个风格：灰色小字的项目名在上，大字的内容在下，一行两项，字体是专为驾驶舱显示屏设计的 B612。报文内容一点不变，只是换一种画法，随时可以切回来。</p>
 <div class="pair">
-<figure class="phone"><img class="shot" src="img/aviation-mcdu-zh.png" alt="MCDU 样式的一架飞机的报文"><figcaption>一架飞机的报文，MCDU 样式。</figcaption></figure>
-<figure class="phone"><img class="shot" src="img/aviation-mcdu-clearance-zh.png" alt="MCDU 样式的放行许可"><figcaption>放行许可，MCDU 样式。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aviation-mcdu.png" alt="MCDU 样式的一架飞机的报文"><figcaption>一架飞机的报文，MCDU 样式。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aviation-mcdu-clearance.png" alt="MCDU 样式的放行许可"><figcaption>放行许可，MCDU 样式。</figcaption></figure>
 </div>
 <p>这是一个设置，三个地方都能切换，切换后会一直保持：</p>
 <ul>
@@ -50,7 +50,7 @@
 <tr><td>白色</td><td>报文说了什么，以及收到的原文。</td></tr>
 <tr><td>琥珀色</td><td>提醒：<b>推定归属</b>，或者某项解读依据的是航空公司的习惯而不是标准。</td></tr>
 </table>
-<figure class="phone"><img class="shot" src="img/aviation-mcdu-list-zh.png" alt="MCDU 样式的飞机列表"><figcaption>飞机列表：每架飞机最近一条报文写在 &lt; 开头的一行里。</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/aviation-mcdu-list.png" alt="MCDU 样式的飞机列表"><figcaption>飞机列表：每架飞机最近一条报文写在 &lt; 开头的一行里。</figcaption></figure>
 <p>在列表里，每架飞机下面用 <b>&lt;</b> 开头的一行写出它最近的一条报文，就像驾驶舱列出收到的报文那样，不用点进去就能看出每架飞机在做什么。</p>
 <div class="note"><p>收到的原文保留发送方自己的换行。真正的 MCDU 一行只有 24 个字符，而地面系统写这些报文时大约按 40 个字符一行，硬塞进 24 列会把大部分报文再折一次，反而更难读。所以这里只借用了 MCDU 的外观，没有用它的宽度。</p></div>
 

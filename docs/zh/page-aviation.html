@@ -60,7 +60,7 @@
 <h1>Aviation 航空数据链</h1>
 <p class="lede">飞机和地面之间除了说话，还一直在互发文字：要通播、要放行许可、报告推出和起飞时刻、收天气。这些报文走的是 ACARS 和 VDL2 数据链。这一页把它们收下来，按飞机和航班排好，并把常见的报文解读成一张看得懂的表。</p>
 
-<figure class="phone"><img class="shot" src="../img/aviation.png" alt="一架飞机的报文时间线"><figcaption>一架飞机起飞前的报文，按时间排列。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation.png" alt="一架飞机的报文时间线"><figcaption>一架飞机起飞前的报文，按时间排列。</figcaption></figure>
 
 <div class="note"><p><b>关于截图。</b>本页的报文是为手册编写的演示数据：飞机 .NDEMO1、航班 XD0101 都不存在，内容仿照真实报文的格式，背景设在洛杉矶。你收到的真实报文样子相同。收到的内容请只用于自己学习，并遵守当地的法规。</p></div>
 
@@ -74,8 +74,8 @@
 
 <h2>三层：飞机 → 航班 → 报文</h2>
 <div class="pair">
-<figure class="phone"><img class="shot" src="../img/aviation-list.png" alt="收到过报文的飞机列表"><figcaption>第一层：收到过的每一架飞机。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/aviation-out.png" alt="一条报文的详情"><figcaption>第三层：一条报文的详情。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-list.png" alt="收到过报文的飞机列表"><figcaption>第一层：收到过的每一架飞机。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-out.png" alt="一条报文的详情"><figcaption>第三层：一条报文的详情。</figcaption></figure>
 </div>
 <ul>
 <li><b>飞机</b>：按注册号（相当于飞机的车牌）列出，下面的小字是它执飞的航班号，右边是报文数量（8/13 表示 13 条里有 8 条是有内容的）和最后一次收到的时间。</li>
@@ -83,16 +83,16 @@
 <li><b>报文</b>：点任意一条，看完整解读。<b>WHAT IT SAYS</b> 是解读出来的内容，<b>AS RECEIVED</b> 是收到的原文，一个字都不改。</li>
 </ul>
 <div class="parts">
-<div class="part"><img src="../img/aviation-part-row.png" alt="时间线上的一条报文"><div><b class="name">一条报文上的标记</b><p><b>TX</b> 是飞机发出的，<b>RX</b> 是地面发给飞机的。<b>标签</b> 后面是报文的类型代码（B9、A9、B3…）。右边是收到它的频率。<b>推定归属</b> 表示这条报文本身没写航班号，是根据同一架飞机前后的报文归到这个航班的。标题那一行是报文的类型，下面是解读出来的各项内容。</p></div></div>
+<div class="part"><img src="../img/zh/aviation-part-row.png" alt="时间线上的一条报文"><div><b class="name">一条报文上的标记</b><p><b>TX</b> 是飞机发出的，<b>RX</b> 是地面发给飞机的。<b>标签</b> 后面是报文的类型代码（B9、A9、B3…）。右边是收到它的频率。<b>推定归属</b> 表示这条报文本身没写航班号，是根据同一架飞机前后的报文归到这个航班的。标题那一行是报文的类型，下面是解读出来的各项内容。</p></div></div>
 </div>
 <p>解读用的语言跟着 iPhone 的系统语言走：系统是中文时，字段名是中文，机场代码后面会带上机场名；系统是英文时，整页都是英文。收到的原文、机场代码、航班号这些数据本身不翻译。</p>
-<figure class="phone"><img class="shot" src="../img/aviation-clearance-zh.png" alt="放行许可的中文解读"><figcaption>同一条放行许可，中文显示。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/aviation-clearance-en.png" alt="系统语言为英文时的放行许可"><figcaption>同一条放行许可，系统语言是英文时的样子。</figcaption></figure>
 
 <h2>MCDU 样式</h2>
 <p>同样的报文还可以按驾驶舱里 MCDU 屏幕的样子来显示，和 <a href="adsb-flightpath.html">Flight Path</a> 页面一个风格：灰色小字的项目名在上，大字的内容在下，一行两项，字体是专为驾驶舱显示屏设计的 B612。报文内容一点不变，只是换一种画法，随时可以切回来。</p>
 <div class="pair">
-<figure class="phone"><img class="shot" src="../img/aviation-mcdu-zh.png" alt="MCDU 样式的一架飞机的报文"><figcaption>一架飞机的报文，MCDU 样式。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/aviation-mcdu-clearance-zh.png" alt="MCDU 样式的放行许可"><figcaption>放行许可，MCDU 样式。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-mcdu.png" alt="MCDU 样式的一架飞机的报文"><figcaption>一架飞机的报文，MCDU 样式。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-mcdu-clearance.png" alt="MCDU 样式的放行许可"><figcaption>放行许可，MCDU 样式。</figcaption></figure>
 </div>
 <p>这是一个设置，三个地方都能切换，切换后会一直保持：</p>
 <ul>
@@ -108,7 +108,7 @@
 <tr><td>白色</td><td>报文说了什么，以及收到的原文。</td></tr>
 <tr><td>琥珀色</td><td>提醒：<b>推定归属</b>，或者某项解读依据的是航空公司的习惯而不是标准。</td></tr>
 </table>
-<figure class="phone"><img class="shot" src="../img/aviation-mcdu-list-zh.png" alt="MCDU 样式的飞机列表"><figcaption>飞机列表：每架飞机最近一条报文写在 &lt; 开头的一行里。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-mcdu-list.png" alt="MCDU 样式的飞机列表"><figcaption>飞机列表：每架飞机最近一条报文写在 &lt; 开头的一行里。</figcaption></figure>
 <p>在列表里，每架飞机下面用 <b>&lt;</b> 开头的一行写出它最近的一条报文，就像驾驶舱列出收到的报文那样，不用点进去就能看出每架飞机在做什么。</p>
 <div class="note"><p>收到的原文保留发送方自己的换行。真正的 MCDU 一行只有 24 个字符，而地面系统写这些报文时大约按 40 个字符一行，硬塞进 24 列会把大部分报文再折一次，反而更难读。所以这里只借用了 MCDU 的外观，没有用它的宽度。</p></div>
 
@@ -129,8 +129,8 @@
 
 <h3>放行许可里写了什么</h3>
 <div class="pair">
-<figure class="phone"><img class="shot" src="../img/aviation-clearance.png" alt="放行许可报文的解读"><figcaption>放行许可：每一项都拆开列出。</figcaption></figure>
-<figure class="phone"><img class="shot" src="../img/aviation-atis.png" alt="数字通播报文的解读"><figcaption>数字通播：跑道、气压、放行频率。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-clearance.png" alt="放行许可报文的解读"><figcaption>放行许可：每一项都拆开列出。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-atis.png" alt="数字通播报文的解读"><figcaption>数字通播：跑道、气压、放行频率。</figcaption></figure>
 </div>
 <table>
 <tr><th>字段</th><th>含义</th></tr>
@@ -148,7 +148,7 @@
 <h3>把离场程序画到地图上</h3>
 <p>放行许可里的 <b>ORCKA5</b> 只是一个名字。如果你导入了<a href="data-file.html">航图数据文件</a>，报文下面会出现一个按钮 <b>Show departure ORCKA5 · 25R on the map</b>，点一下：</p>
 <div class="pair">
-<figure class="phone"><img class="shot" src="../img/aviation-departure-map.png" alt="卫星图上画出的 ORCKA5 离场程序"><figcaption>许可里的那条离场程序，画在卫星图上。</figcaption></figure>
+<figure class="phone"><img class="shot" src="../img/zh/aviation-departure-map.png" alt="卫星图上画出的 ORCKA5 离场程序"><figcaption>许可里的那条离场程序，画在卫星图上。</figcaption></figure>
 <figure class="phone"><img class="shot" src="../img/adsb-map-sid.png" alt="ADS-B 页面里的同一条离场程序和飞机"><figcaption>ADS-B 页面里的同一条程序，上面有正在飞的飞机。</figcaption></figure>
 </div>
 <p>这架飞机接下来要飞的路线就在眼前：从 25R 跑道起飞，经 DOCKR、KLIPR、KEGGS、COOPP，到 ORCKA。地图下面列出了每一个航路点。</p>

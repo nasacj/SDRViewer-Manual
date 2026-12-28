@@ -60,7 +60,7 @@
 <h1>Aviation data link</h1>
 <p class="lede">Besides talking, aircraft and the ground exchange text all the time: asking for the ATIS, asking for a clearance, reporting pushback and take-off times, receiving weather. Those messages travel over ACARS and VDL2. This page receives them, files them by aircraft and flight, and reads the common ones into a table anyone can follow.</p>
 
-<figure class="phone"><img class="shot" src="img/aviation.png" alt="One aircraft's messages in order"><figcaption>One aircraft's messages before departure, in order.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation.png" alt="One aircraft's messages in order"><figcaption>One aircraft's messages before departure, in order.</figcaption></figure>
 
 <div class="note"><p><b>About the pictures.</b> The messages here were written for this manual: the aircraft .NDEMO1 and flight XD0101 do not exist, the text follows the format of real messages, and the setting is Los Angeles. What you receive looks the same. Keep what you receive for your own study, and follow your local law.</p></div>
 
@@ -74,8 +74,8 @@
 
 <h2>Three levels: aircraft → flight → message</h2>
 <div class="pair">
-<figure class="phone"><img class="shot" src="img/aviation-list.png" alt="The aircraft heard"><figcaption>First: every aircraft heard.</figcaption></figure>
-<figure class="phone"><img class="shot" src="img/aviation-out.png" alt="One message in full"><figcaption>Third: one message in full.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-list.png" alt="The aircraft heard"><figcaption>First: every aircraft heard.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-out.png" alt="One message in full"><figcaption>Third: one message in full.</figcaption></figure>
 </div>
 <ul>
 <li><b>Aircraft</b>: listed by registration (the aircraft's number plate), with the flight it is operating in small type, the message count on the right (8/13 means 8 of 13 carry content) and when it was last heard.</li>
@@ -83,7 +83,7 @@
 <li><b>Message</b>: tap one for the whole reading. <b>WHAT IT SAYS</b> is what was read out of it, and <b>AS RECEIVED</b> is the text exactly as it arrived.</li>
 </ul>
 <div class="parts">
-<div class="part"><img src="img/aviation-part-row.png" alt="One message in the list"><div><b class="name">The marks on a message</b><p><b>TX</b> was sent by the aircraft and <b>RX</b> was sent to it by the ground. After <b>LBL</b> is the message's type code (B9, A9, B3…). On the right is the frequency it arrived on. <b>inferred</b> means the message itself named no flight, and was filed under this one from the same aircraft's other messages. The title line is the kind of message, with its fields below.</p></div></div>
+<div class="part"><img src="img/en/aviation-part-row.png" alt="One message in the list"><div><b class="name">The marks on a message</b><p><b>TX</b> was sent by the aircraft and <b>RX</b> was sent to it by the ground. After <b>LBL</b> is the message's type code (B9, A9, B3…). On the right is the frequency it arrived on. <b>inferred</b> means the message itself named no flight, and was filed under this one from the same aircraft's other messages. The title line is the kind of message, with its fields below.</p></div></div>
 </div>
 <p>The reading follows the iPhone's language: with the system set to Chinese the field names are in Chinese and airport names follow their codes; set to English, the whole page is English. What was received — the raw text, airport codes, flight numbers — is never translated.</p>
 <figure class="phone"><img class="shot" src="img/aviation-clearance-zh.png" alt="A clearance read in Chinese"><figcaption>The same clearance in Chinese.</figcaption></figure>
@@ -91,8 +91,8 @@
 <h2>MCDU style</h2>
 <p>The same messages can be drawn the way a cockpit's MCDU screen draws them, in the style of the <a href="adsb-flightpath.html">Flight Path</a> page: a small grey label over a large value, two to a line, in the B612 typeface made for cockpit displays. Nothing in the messages changes, only how they are drawn, and you can switch back at any time.</p>
 <div class="pair">
-<figure class="phone"><img class="shot" src="img/aviation-mcdu.png" alt="An aircraft's messages in MCDU style"><figcaption>An aircraft's messages in MCDU style.</figcaption></figure>
-<figure class="phone"><img class="shot" src="img/aviation-mcdu-clearance.png" alt="A departure clearance in MCDU style"><figcaption>The departure clearance in MCDU style.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-mcdu.png" alt="An aircraft's messages in MCDU style"><figcaption>An aircraft's messages in MCDU style.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-mcdu-clearance.png" alt="A departure clearance in MCDU style"><figcaption>The departure clearance in MCDU style.</figcaption></figure>
 </div>
 <p>It is one setting, switched from three places, and it stays as you leave it:</p>
 <ul>
@@ -108,7 +108,7 @@
 <tr><td>White</td><td>What the message says, and the text as it arrived.</td></tr>
 <tr><td>Amber</td><td>A warning: <b>INFERRED</b>, or a note that a reading follows an airline's custom rather than a standard.</td></tr>
 </table>
-<figure class="phone"><img class="shot" src="img/aviation-mcdu-list.png" alt="The aircraft list in MCDU style"><figcaption>The aircraft list: each one's latest message on a &lt; line.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-mcdu-list.png" alt="The aircraft list in MCDU style"><figcaption>The aircraft list: each one's latest message on a &lt; line.</figcaption></figure>
 <p>In the list, each aircraft shows its latest message on a line that starts with <b>&lt;</b>, the way a cockpit lists the messages it has received, so you can see what each one is doing without opening it.</p>
 <div class="note"><p>The text as received keeps the sender's own line breaks. A real MCDU is 24 characters wide, but the ground systems write these messages about 40 wide, so squeezing them into 24 would break most of them a second time; only the look is borrowed, not the width.</p></div>
 
@@ -129,8 +129,8 @@
 
 <h3>What a clearance says</h3>
 <div class="pair">
-<figure class="phone"><img class="shot" src="img/aviation-clearance.png" alt="A departure clearance read into fields"><figcaption>The clearance, one field at a time.</figcaption></figure>
-<figure class="phone"><img class="shot" src="img/aviation-atis.png" alt="A digital ATIS read into fields"><figcaption>The digital ATIS: runway, pressure, clearance frequency.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-clearance.png" alt="A departure clearance read into fields"><figcaption>The clearance, one field at a time.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-atis.png" alt="A digital ATIS read into fields"><figcaption>The digital ATIS: runway, pressure, clearance frequency.</figcaption></figure>
 </div>
 <table>
 <tr><th>Field</th><th>Meaning</th></tr>
@@ -148,7 +148,7 @@
 <h3>The departure, drawn on the map</h3>
 <p><b>ORCKA5</b> in the clearance is only a name. With an <a href="data-file.html">airspace data file</a> imported, a button appears under the message, <b>Show departure ORCKA5 · 25R on the map</b>. Tap it:</p>
 <div class="pair">
-<figure class="phone"><img class="shot" src="img/aviation-departure-map.png" alt="The ORCKA5 departure drawn over satellite imagery"><figcaption>The departure in the clearance, over satellite imagery.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/aviation-departure-map.png" alt="The ORCKA5 departure drawn over satellite imagery"><figcaption>The departure in the clearance, over satellite imagery.</figcaption></figure>
 <figure class="phone"><img class="shot" src="img/adsb-map-sid.png" alt="The same departure on the ADS-B page, with aircraft"><figcaption>The same procedure on the ADS-B page, with the traffic on it.</figcaption></figure>
 </div>
 <p>There is the route this aircraft is about to fly: off runway 25R, by DOCKR, KLIPR, KEGGS and COOPP to ORCKA. Every fix is listed under the map.</p>
