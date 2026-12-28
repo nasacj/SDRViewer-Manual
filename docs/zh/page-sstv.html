@@ -70,7 +70,7 @@
 <div class="note"><p><b>等图时把 NR 关掉；信号弱时把 SQL 也关掉。</b>降噪会把 SSTV 的音调当成噪声削弱；静噪在信号起伏时会关上，关着的那几秒里收不到图像，那几行就丢了。</p></div>
 
 <h2>收图时弹出的卡片</h2>
-<figure class="pair"><img class="shot" src="../img/sstv-card-1.png" alt="接收机页面下方的 SSTV 卡片，图片画了一半"><img class="shot" src="../img/sstv-card-2.png" alt="同一张图收完时的卡片"><figcaption>同一张 Robot 36 图片：收到一半时和收完时。</figcaption></figure>
+<figure class="pair"><img class="shot" src="../img/zh/sstv-card-1.png" alt="接收机页面下方的 SSTV 卡片，图片画了一半"><img class="shot" src="../img/zh/sstv-card-2.png" alt="同一张图收完时的卡片"><figcaption>同一张 Robot 36 图片：收到一半时和收完时。</figcaption></figure>
 <ul>
 <li><b>标题</b>：图片的方式。SSTV 写出具体模式（如 Robot 36、Martin 1、PD 120）；传真写 FAX 和它的规格（IOC 576）。</li>
 <li><b>左边的圆点</b>：绿色表示正在接收，收完变灰。</li>
@@ -107,7 +107,7 @@
 <p>全屏时可以双指缩放、双击放大或还原、拖动查看局部。点左上角的 ✕ 或向下滑动关闭，右上角同样可以分享。传真图很大，放大后才看得清等压线上的数字。</p>
 
 <h2>无线电传真</h2>
-<figure class="pair"><img class="shot" src="../img/fax-card.png" alt="接收一张气象传真时的卡片"><img class="shot" src="../img/zh/fax-detail.png" alt="接收记录 里一张收完的气象传真"><figcaption>左：接收中的传真卡片；右：收完后在接收记录 里的记录。</figcaption></figure>
+<figure class="pair"><img class="shot" src="../img/zh/fax-card.png" alt="接收一张气象传真时的卡片"><img class="shot" src="../img/zh/fax-detail.png" alt="接收记录 里一张收完的气象传真"><figcaption>左：接收中的传真卡片；右：收完后在接收记录 里的记录。</figcaption></figure>
 <p>传真每分钟 120 行，一张图通常要 10 到 20 分钟。App 用开头 30 秒的定相信号找到每一行的起点，同时测出发射台和你的设备之间的时钟误差并自动纠正，所以收到的图是正的，不会歪。图片结束时电台发 5 秒停止信号，卡片随即收尾；如果停止信号因为信号衰落没收到，下一张图开头的起始信号也会让上一张收尾。</p>
 <p>传真开头只说明宽度，不说明有多长，要等到停止音才知道整张图的高度。所以卡片里只画已经收到的部分，像传真机出纸一样随着行数慢慢变高；高到 4:3 以后就不再长高，只显示最新收到的部分。完整的整张图存在接收记录 里，全屏可以放大查看。</p>
 <p><b>收听要点：</b>解调方式用 <b>USB</b>，输入的频率要比电台公布的频率<b>低 1.9 kHz</b>（这是通用的“刻度频率”算法）。要从一张图的<b>开头</b>开始收：目前 App 靠开头的起始信号认出传真，中途才开始收的那一张会认不出来，等下一张即可。各台的播出时间表可以在 NOAA 的《全球海事无线电传真播出时间表》里查到。</p>
