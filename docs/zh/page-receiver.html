@@ -60,7 +60,7 @@
 <h1>Receiver 接收机</h1>
 <p class="lede">这是 App 里的“万能”页面：想听哪个频率就调到哪个频率，用瀑布图找信号。其它页面都是为某一类信号专门做的，这一页什么都能收。</p>
 
-<figure class="phone"><img class="shot" src="../img/receiver.png" alt="接收机页面：频率、电平表、静噪和增益滑块、解调方式、频谱和瀑布图"></figure>
+<figure class="phone"><img class="shot" src="../img/zh/receiver.png" alt="接收机页面：频率、电平表、静噪和增益滑块、解调方式、频谱和瀑布图"></figure>
 
 <h2>三步上手</h2>
 <ol class="steps">
@@ -72,8 +72,8 @@
 <h2>页面上的东西</h2>
 <div class="parts">
 <div class="part"><img src="../img/receiver-part-frequency.png" alt="频率和播放按钮"><div><b class="name">频率和播放按钮</b><p>大号数字是正在收听的频率，点它可以直接输入。下面一行小字：<b>hw</b> 是接收机硬件实际停在的频率（App 会故意让它偏开一点，避开接收机中心的杂散），后面是解调方式和通带宽度。</p></div></div>
-<div class="part"><img src="../img/receiver-part-meter.png" alt="信号电平表"><div><b class="name">电平表</b><p>当前接收到的信号强弱，单位 dBFS（0 是满刻度）。右边的 <b>gain 15/28</b> 是接收机当前的增益档位，App 会自动调节：信号太强时降低，太弱时升高，不用手动管。</p></div></div>
-<div class="part"><img src="../img/receiver-part-sliders.png" alt="静噪和 AGC 滑块"><div><b class="name">SQL 静噪和 AGC 音量</b><p><b>SQL</b>：没人说话时把沙沙声关掉。滑块上的小竖线是当前实测的噪声水平，把滑块拖到它右边一点就行；右边显示 <b>开</b>（有信号，出声）或 <b>关闭</b>（没信号，静音）。<b>AGC</b>：自动把声音放大到滑块设定的响度，右边的数字是实际加了多少增益。</p></div></div>
+<div class="part"><img src="../img/zh/receiver-part-meter.png" alt="信号电平表"><div><b class="name">电平表</b><p>当前接收到的信号强弱，单位 dBFS（0 是满刻度）。右边的 <b>gain 15/28</b> 是接收机当前的增益档位，App 会自动调节：信号太强时降低，太弱时升高，不用手动管。</p></div></div>
+<div class="part"><img src="../img/zh/receiver-part-sliders.png" alt="静噪和 AGC 滑块"><div><b class="name">SQL 静噪和 AGC 音量</b><p><b>SQL</b>：没人说话时把沙沙声关掉。滑块上的小竖线是当前实测的噪声水平，把滑块拖到它右边一点就行；右边显示 <b>开</b>（有信号，出声）或 <b>关闭</b>（没信号，静音）。<b>AGC</b>：自动把声音放大到滑块设定的响度，右边的数字是实际加了多少增益。</p></div></div>
 <div class="part"><img src="../img/receiver-part-chips.png" alt="解调方式和功能按钮"><div><b class="name">解调方式和功能按钮</b><p>左边选解调方式。按钮亮着表示开启：<b>SQL</b> 静噪开关；<b>FIL1 / 2 / 3</b> 通带宽度（窄 / 标准 / 宽），点一下轮换；<b>MONI</b> 强制打开静噪，听一下弱信号；<b>NCH</b> 滤掉接收机自身产生的固定啸叫；<b>NR</b> 降噪，能压低底噪，但声音会略微发空。后两个在 WFM 下不显示，因为它们是为语音设计的。</p></div></div>
 <div class="part"><img src="../img/receiver-part-span.png" alt="显示范围和步进按钮"><div><b class="name">显示范围和步进</b><p>左边 <b>− +</b> 缩放瀑布图的显示范围，中间的数字是当前能看到的宽度。右边 <b>‹ ›</b> 移动一个步进，<b>« »</b> 移动十个步进，中间的数字是步进大小，点它可以改（航空用 25k，FM 广播用 100k）。</p></div></div>
 <div class="part"><img src="../img/receiver-part-stats.png" alt="状态数字"><div><b class="name">状态数字</b><p>出问题时看这里。<b>link</b> 实际收到的采样率；<b>iqdrop</b> 手机来不及处理而丢掉的样本，应为 0；<b>under</b> 扬声器等不到声音的次数；<b>ring</b> 音频缓冲占用。详见<a href="troubleshoot.html">连不上怎么办</a>。</p></div></div>
@@ -138,7 +138,7 @@
 </table>
 
 <h2>录音</h2>
-<figure><img class="shot" src="../img/rec-button.png" alt="频率右边的 AUTO REC 按钮"></figure>
+<figure><img class="shot" src="../img/zh/rec-button.png" alt="频率右边的 AUTO REC 按钮"></figure>
 <p>频率数字右边的圆点就是录音按钮，在不同方式下作用不同：</p>
 <table>
 <tr><th>方式</th><th>按钮</th><th>怎么录</th></tr>
