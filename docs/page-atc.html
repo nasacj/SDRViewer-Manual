@@ -60,7 +60,7 @@
 <h1>ATC</h1>
 <p class="lede">The page for listening to air traffic control. Rather than leave you to remember frequencies, it takes the airport you are at and lists its ATIS, clearance, ground, tower and approach frequencies, each a tap away.</p>
 
-<figure class="phone"><img class="shot" src="img/atc.png" alt="The ATC page placed at Los Angeles International, with the airport's frequencies listed"><figcaption>The ATC page placed at Los Angeles International (as it looks with no receiver connected).</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/atc.png" alt="The ATC page placed at Los Angeles International, with the airport's frequencies listed"><figcaption>The ATC page placed at Los Angeles International (as it looks with no receiver connected).</figcaption></figure>
 
 <div class="note"><p><b>This page needs airspace data.</b> The frequencies come from a data file you import; the app has none of its own. If you have not imported one, see <a href="data-file.html">Airspace data file</a>, which offers a Los Angeles example. The pictures here use it.</p></div>
 
@@ -68,7 +68,7 @@
 <ol class="steps">
 <li><strong>Import a data file</strong>The first time, the page says <b>No airspace data</b>. Tap <b>Choose a file</b> and pick your JSON. Once is enough.</li>
 <li><strong>Say where you are</strong>Tap the <b>location arrow</b> at the top right and choose one of the ways on the Position sheet:
-<figure><img class="shot" src="img/atc-position.png" alt="The Position sheet: use my location, typed coordinates, or choose an airport"></figure>
+<figure><img class="shot" src="img/en/atc-position.png" alt="The Position sheet: use my location, typed coordinates, or choose an airport"></figure>
 <ul>
 <li><b>Use my location</b>: the phone's own fix.</li>
 <li><b>Typed coordinates</b>: latitude, longitude and altitude in metres. West and south are negative.</li>
@@ -93,10 +93,10 @@
 
 <h2>What is on the page</h2>
 <div class="parts">
-<div class="part"><img src="img/atc-part-where.png" alt="Where you are"><div><b class="name">Where you are</b><p>The heading is the airport recognised (or the sector that covers your position). The line beneath gives where the position came from, the coordinates and the altitude. An old position says <b>locate again</b>; with no altitude it says <b>altitude unknown</b> and every frequency is listed.</p></div></div>
-<div class="part"><img src="img/atc-part-player.png" alt="Player and waterfall"><div><b class="name">Player and waterfall</b><p>Play and stop on the left, with the frequency being heard. The small waterfall shows about 1 MHz round it: air traffic speech comes and goes, and a short bright streak is somebody talking. The <b>Watching … inside · outside</b> line says how many of the listed frequencies this one tuning can see at once.</p></div></div>
-<div class="part"><img src="img/atc-part-filters.png" alt="Squelch, notch, noise reduction and the threshold slider"><div><b class="name">Squelch, Notch, NR</b><p><b>Squelch</b> silences the gaps; the slider sets its threshold, shown with the measured level. <b>Notch</b> removes the steady tones the receiver makes itself. <b>NR</b> lowers the hiss and leaves the voice a little hollow. The line below says how many tunings it would take to hear every frequency in the list.</p></div></div>
-<div class="part"><img src="img/atc-part-list.png" alt="The airport's frequencies"><div><b class="name">The frequency list</b><p>One row per position: its name on the left and its frequency on the right, with a standby frequency beside it where there is one. <b>Blue</b> is the one being heard. A <b>green lamp</b> beside a frequency means somebody is talking there now: tap it and you hear them. Rows dimmed and marked <b>not at this altitude</b> are not in use at your height, such as ground and tower from the cruise.</p></div></div>
+<div class="part"><img src="img/en/atc-part-where.png" alt="Where you are"><div><b class="name">Where you are</b><p>The heading is the airport recognised (or the sector that covers your position). The line beneath gives where the position came from, the coordinates and the altitude. An old position says <b>locate again</b>; with no altitude it says <b>altitude unknown</b> and every frequency is listed.</p></div></div>
+<div class="part"><img src="img/en/atc-part-player.png" alt="Player and waterfall"><div><b class="name">Player and waterfall</b><p>Play and stop on the left, with the frequency being heard. The small waterfall shows about 1 MHz round it: air traffic speech comes and goes, and a short bright streak is somebody talking. The <b>Watching … inside · outside</b> line says how many of the listed frequencies this one tuning can see at once.</p></div></div>
+<div class="part"><img src="img/en/atc-part-filters.png" alt="Squelch, notch, noise reduction and the threshold slider"><div><b class="name">Squelch, Notch, NR</b><p><b>Squelch</b> silences the gaps; the slider sets its threshold, shown with the measured level. <b>Notch</b> removes the steady tones the receiver makes itself. <b>NR</b> lowers the hiss and leaves the voice a little hollow. The line below says how many tunings it would take to hear every frequency in the list.</p></div></div>
+<div class="part"><img src="img/en/atc-part-list.png" alt="The airport's frequencies"><div><b class="name">The frequency list</b><p>One row per position: its name on the left and its frequency on the right, with a standby frequency beside it where there is one. <b>Blue</b> is the one being heard. A <b>green lamp</b> beside a frequency means somebody is talking there now: tap it and you hear them. Rows dimmed and marked <b>not at this altitude</b> are not in use at your height, such as ground and tower from the cruise.</p></div></div>
 </div>
 
 <h2>The lamps: which frequency is active</h2>
@@ -111,15 +111,16 @@
 <div class="note"><p>No lamp does not mean no traffic. A controller may speak a few times a minute; watch a while before deciding.</p></div>
 
 <h2>With sector data: by position and altitude</h2>
-<figure class="phone"><img class="shot" src="img/atc-sectors.png" alt="The ATC page at altitude, listing the en-route sector that covers the position"><figcaption>A file with sectors, at 7500 m (an invented file made for demonstration).</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/atc-sectors.png" alt="The ATC page at altitude, listing the en-route sector that covers the position"><figcaption>Over Kansas at 10,500 m, with the FAA's data imported: Denver Center and its nearest remote sites.</figcaption></figure>
 <p>If your data file has sectors, the page also answers "who has me now":</p>
 <ul>
 <li>The heading becomes the sector covering your position and altitude, an en-route or approach sector.</li>
 <li><b>Candidate sectors</b> lists every one that fits, with its frequency, standby frequency and vertical extent.</li>
+<li>A US centre has no frequency of its own; its <b>remote sites</b> do. The nearest few are listed with their distance, nearest first: near, not assigned, since nothing published says which site works the airspace overhead.</li>
 <li><b>Covers the place, not the altitude</b> counts sectors over your position at another height. They come into play as you climb or descend.</li>
 <li>Useful as a passenger: en-route control in the cruise, then approach and tower on the way down.</li>
 </ul>
-<p>The Los Angeles example has no sectors, so it lists by airport only, which is all most listening needs.</p>
+<p>Without sector data the page lists by airport only, which is all most listening needs.</p>
 
 <h2>Common situations</h2>
 <table>
@@ -140,7 +141,7 @@
 <li>A frequency with a signal up for more than 30 seconds without a break is taken as interference: that stretch is deleted, the frequency is marked with an orange <b>IGN</b> and not recorded until the signal has been gone five seconds, then it comes back by itself.</li>
 <li><b>ATIS</b> is a loop and is not recorded in the background; it is recorded while you are listening to it, in five-minute pieces.</li>
 </ul>
-<figure class="phone"><img class="shot" src="img/atc-history.png" alt="ATC RX History: recordings named by airport and frequency"><figcaption>The clock at the top right opens <b>ATC RX History</b>, which lists only ATC recordings; its trash deletes only those. Tap a row to play it and again to pause; the button on the left shows which, and the row fills as it plays. While a recording plays the live receiver is muted — recording carries on — and it comes back when playback stops.</figcaption></figure>
+<figure class="phone"><img class="shot" src="img/en/atc-history.png" alt="ATC RX History: recordings named by airport and frequency"><figcaption>The clock at the top right opens <b>ATC RX History</b>, which lists only ATC recordings; its trash deletes only those. Tap a row to play it and again to pause; the button on the left shows which, and the row fills as it plays. While a recording plays the live receiver is muted — recording carries on — and it comes back when playback stops.</figcaption></figure>
 
 <div class="pager">
 <a href="page-aviation.html"><small>Previous</small>Aviation</a>
