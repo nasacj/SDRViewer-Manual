@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>订阅与价格 · SDRViewer 使用手册</title>
+<meta name="description" content="哪些功能免费，APRS 订阅和航空订阅各包含什么，7 天试用，价格。">
+<link rel="stylesheet" href="../assets/style.css?v=0829cc99">
+<script>window.MANUAL = {copy: "复制", copied: "已复制"};</script>
+<script src="../assets/site.js?v=0829cc99"></script>
+</head>
+<body data-soon="编写中">
+<header class="top">
+  <button class="iconbtn" id="menu" aria-label="目录">☰</button>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0a7cff"/><path d="M5 20c2.5 0 2.5-9 5-9s2.5 12 5 12 2.5-15 5-15 2.5 12 5 12 1.7-4 2-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SDRViewer <small>使用手册</small></span></a>
+  <span class="spacer"></span>
+  <a class="iconbtn langlink" href="../subscriptions.html">English</a>
+  <button class="iconbtn" id="theme" aria-label="切换深色或浅色">◐</button>
+</header>
+<div class="layout">
+<nav class="side">
+<h4>开始</h4>
+<a href="index.html">首页</a>
+<a href="start.html">需要准备什么</a>
+<a class="on" href="subscriptions.html">订阅与价格</a>
+<h4>安装 rtl_tcp</h4>
+<a href="install-macos.html">macOS</a>
+<a href="install-windows.html">Windows</a>
+<a href="install-linux.html">Linux</a>
+<a href="install-pi.html">树莓派</a>
+<a href="bridge-bl618.html">BL618 无线小板</a>
+<h4>连接</h4>
+<a href="connect.html">在 App 里连接</a>
+<a href="troubleshoot.html">连不上怎么办</a>
+<h4>航图数据</h4>
+<a href="aip-import.html">直接导入各国 AIP</a>
+<a href="data-file.html">航图数据文件（JSON）</a>
+<h4>各页面说明</h4>
+<a href="pages.html">页面一览</a>
+<a href="page-radio.html">Radio 收音机</a>
+<a href="page-receiver.html">Receiver 接收机</a>
+<a class="sub" href="page-dstar.html">D-STAR 数字语音</a>
+<a class="sub" href="page-ysf.html">YSF 数字语音</a>
+<a class="sub" href="page-dmr.html">DMR 数字语音</a>
+<a class="sub" href="page-nxdn.html">NXDN 数字语音</a>
+<a class="sub" href="page-p25.html">P25 数字语音</a>
+<a class="sub" href="page-sstv.html">SSTV 与无线电传真</a>
+<a href="page-aviation.html">Aviation 航空数据链</a>
+<a href="page-atc.html">ATC 航空管制</a>
+<a href="page-aprs.html">APRS</a>
+<a href="page-ais.html">AIS 船舶</a>
+<a href="page-adsb.html">ADS-B 飞机</a>
+<a class="sub" href="adsb-scope.html">雷达图与飞机卡片</a>
+<a class="sub" href="adsb-chart.html">叠加航图</a>
+<a class="sub" href="adsb-flightpath.html">Flight Path 飞行路径</a>
+<a class="sub" href="adsb-map.html">地图与机场地面</a>
+<a class="sub" href="adsb-terrain.html">地形与障碍物</a>
+<a class="sub" href="adsb-own.html">自己的位置与飞行记录</a>
+<h4>关于</h4>
+<a href="privacy.html">隐私政策</a>
+</nav>
+<main>
+<h1>订阅与价格</h1>
+<p class="lede">收音机、接收机和各种解码都免费。APRS 页面和航空相关的高级功能各有一个订阅，第一次下载后有 7 天免费试用，期间所有功能都能用。</p>
+<div class="note"><p>公测期间（TestFlight）订阅不实际扣款：点订阅即可免费解锁全部功能，用来测试购买和恢复购买。</p></div>
+
+<h2>免费的部分</h2>
+<ul>
+<li><b>收音机</b>：搜台、立体声、2D 和 3D 频谱。</li>
+<li><b>接收机</b>：NFM、AM、SSB，D-STAR、YSF、DMR、NXDN、P25 数字语音，SSTV 和无线电传真，接收记录。</li>
+<li><b>AIS 船舶</b>。</li>
+<li><b>航空数据链</b>：ACARS 和 VDL2 的接收和解读。</li>
+<li><b>ADS-B</b>：接收、雷达图、地图和卫星底图、飞机卡片和 PFD、历史记录，以及你自己位置的红箭头。</li>
+</ul>
+
+<h2>APRS 订阅</h2>
+<p>整个 APRS 页面：从 RTL-SDR、电台音频或 KISS TNC 解码 APRS，台站地图和卫星图、轨迹和气象，消息和公告，以及发送你自己的位置信标。</p>
+
+<h2>航空订阅</h2>
+<ul>
+<li><b>ATC 页面</b>：你所在位置的管制频率，以及后台录音。</li>
+<li>ADS-B 上的<b>航图</b>：航路、导航台、离场和进场程序、扇区、FIR、MSA，以及 Flight Path 飞行路径规划。</li>
+<li><b>地形</b>等高线和<b>障碍物</b>。</li>
+<li>机场的<b>滑行道和停机位</b>（卫星底图本身免费）。</li>
+<li>直接<b>导入各国 AIP</b> 数据。</li>
+<li><b>我的飞行</b>：用手机 GPS 记录自己的飞行，以及本机的速度、航迹和高度面板。</li>
+<li>航空页里 ACARS 收到的<b>起飞许可</b>，把离场程序画在机场卫星图上。</li>
+</ul>
+
+<h2>7 天免费试用</h2>
+<p>从你的 Apple 账户第一次下载 SDRViewer 那天算起，7 天内两个订阅的所有功能都能用，不需要先订阅。试用期是按 App Store 的下载记录算的：删除重装、换一台设备，都不会重新开始。各页面设置里的"订阅"一栏会显示还剩几天。</p>
+
+<h2>没有订阅时是什么样</h2>
+<ul>
+<li>APRS 页面和 ATC 页面整页显示订阅介绍，底部的标签栏照常可以切到别的页面。</li>
+<li>其他页面照常使用，付费的按钮变灰、带一把小锁，点一下弹出订阅介绍，关掉就回到原来的页面。</li>
+<li>试用期在使用中到期时，正在显示的付费内容（比如地图上的航图、打开着的飞行记录）会立即收起。</li>
+<li>已经导入的 AIP 数据和记录下来的飞行都不会删除，订阅以后照常可以看到。</li>
+</ul>
+
+<h2>价格</h2>
+<p>每个订阅都有月、季度、半年、年四种，自动续期。下表是美国和中国的价格；其他地区按 App Store 的换算，以 App 里显示的为准。</p>
+<table>
+<tr><th></th><th>月</th><th>季度</th><th>半年</th><th>年</th></tr>
+<tr><td>APRS</td><td>$1.29 / ¥8</td><td>$3.49 / ¥22</td><td>$5.99 / ¥38</td><td>$9.99 / ¥68</td></tr>
+<tr><td>航空</td><td>$2.99 / ¥22</td><td>$7.99 / ¥58</td><td>$13.99 / ¥98</td><td>$24.99 / ¥168</td></tr>
+</table>
+
+<h2>订阅、恢复和取消</h2>
+<ul>
+<li>订阅由苹果通过你的 Apple 账户销售和扣款，SDRViewer 看不到你的付款信息。</li>
+<li>换了手机或重装以后，在设置的"订阅"一栏点<b>恢复购买</b>。</li>
+<li>在 iPhone 的<b>设置 → Apple 账户 → 订阅</b>里可以更换时长或取消。至少在当期结束前 24 小时取消，下一期才不会扣款。</li>
+<li>iAPRS 是另一个 App，它的订阅和 SDRViewer 的 APRS 订阅互不通用。</li>
+</ul>
+
+<div class="pager">
+<a href="start.html"><small>上一篇</small>需要准备什么</a>
+<a class="next" href="install-macos.html"><small>下一篇</small>在 macOS 上安装 rtl_tcp</a>
+</div>
+<footer>SDRViewer 使用手册 · 内容随 App 更新。发现错误或有看不懂的地方，欢迎告诉作者。</footer>
+</main>
+</div>
+</body>
+</html>

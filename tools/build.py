@@ -19,7 +19,8 @@ SRC, OUT = os.path.join(ROOT, "src"), os.path.join(ROOT, "docs")
 
 # (page, Chinese label, English label)
 NAV = [
-    (("开始", "Start"), [("index", "首页", "Home"), ("start", "需要准备什么", "What you need")]),
+    (("开始", "Start"), [("index", "首页", "Home"), ("start", "需要准备什么", "What you need"),
+                       ("subscriptions", "订阅与价格", "Subscriptions and prices")]),
     (("安装 rtl_tcp", "Install rtl_tcp"), [("install-macos", "macOS", "macOS"), ("install-windows", "Windows", "Windows"),
                                          ("install-linux", "Linux", "Linux"), ("install-pi", "树莓派", "Raspberry Pi"),
                                          ("bridge-bl618", "BL618 无线小板", "BL618 Wi-Fi board")]),
