@@ -45,6 +45,7 @@ NAV = [
                                   ("adsb-map", "地图与机场地面", "Map and airport ground"),
                                   ("adsb-terrain", "地形与障碍物", "Terrain and obstacles"),
                                   ("adsb-own", "自己的位置与飞行记录", "Your position and My Flights")])]),
+    (("关于", "About"), [("privacy", "隐私政策", "Privacy policy")]),
 ]
 
 

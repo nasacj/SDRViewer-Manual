@@ -1,0 +1,38 @@
+<!-- Privacy policy | What SDRViewer does with your data: nothing leaves the device except the requests listed here. -->
+<h1>SDRViewer Privacy Policy</h1>
+<p class="lede">Effective 29 December 2026. SDRViewer collects no personal data, has no accounts, and sends nothing about you to us or to any analytics, advertising or tracking service.</p>
+
+<p>SDRViewer is a receiver for software-defined radios. The radio (an RTL-SDR or similar) is connected to a computer running <code>rtl_tcp</code>; the app connects to it over your network and does all the signal processing on your device.</p>
+
+<h2>What stays on your device</h2>
+<p>Everything SDRViewer receives and decodes — audio, pictures, ADS-B, AIS, ACARS, APRS and the receive history — is kept in the app's own storage on your device. So are the airspace data you import, your receiver list and your settings. If you turn on My Flights, your phone's GPS track is recorded on the device while a flight is being recorded. None of it is uploaded anywhere. You can delete records from within the app, and deleting the app removes all of it.</p>
+
+<h2>Permissions</h2>
+<ul>
+<li><b>Local network</b> — to connect to the <code>rtl_tcp</code> server, or a KISS TNC, at the address you enter.</li>
+<li><b>Location</b>, if you allow it — to show how far away and in which direction a station, ship or aircraft is, to find the air traffic control sectors around you, to place your own aircraft on the ADS-B map and record My Flights, and, on the APRS page, as your beacon's position if you choose GPS. Your location is not sent to us or to any online service.</li>
+<li><b>Microphone</b> — on the APRS page only, to decode packets from a radio's audio when you turn listening on. The audio is processed as it arrives and is never recorded or sent anywhere.</li>
+<li><b>Photos</b> (add only) — to save a received SSTV or fax picture when you ask it to.</li>
+</ul>
+
+<h2>Network</h2>
+<p>Apart from your own receiver, SDRViewer contacts these services, and only for the purpose given. Like any web request, each one exposes your IP address to that service; SDRViewer sends no identifiers, location or usage data with them.</p>
+<ul>
+<li><b>Maps</b>: street maps from OpenFreeMap (tiles.openfreemap.org), satellite imagery from Esri (server.arcgisonline.com), and elevation data for terrain from the Terrain Tiles open dataset on Amazon S3. These requests reveal the map area being viewed.</li>
+<li><b>Aircraft details</b> on the ADS-B page: the aircraft's 24-bit ICAO address is sent to hexdb.io, adsbdb.com and planespotters.net to look up its registration, type, route and photo. Nothing about you is sent, and received ADS-B data is not uploaded.</li>
+<li><b>DMR names</b>: a DMR radio ID heard on the air is looked up on radioid.net, if that switch is on in Settings.</li>
+<li><b>Airspace data</b>: when you enter the address of an official AIP edition, it is downloaded from that address (for example ais.caa.gov.tw or aim-sg.caas.gov.sg).</li>
+<li><b>Apple's App Store</b>, for subscriptions (below).</li>
+</ul>
+
+<h2>Subscriptions</h2>
+<p>The APRS and Aviation subscriptions are sold and managed by Apple through your Apple Account. Apple handles the payment; SDRViewer never sees your payment details, name or email. The app checks with Apple's StoreKit, on the device, whether a subscription is active and when the app was first downloaded, for the free trial. See <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
+
+<h2>What you transmit on the radio</h2>
+<p>On the APRS page you can send position beacons and messages through your radio or KISS TNC. Like all amateur radio traffic this is public by design: it carries your callsign and, for a beacon, your position at the precision you choose, and anyone listening can receive it. Nothing is transmitted until you have entered your callsign and confirmed you hold an amateur licence.</p>
+
+<h2>Children</h2>
+<p>SDRViewer collects no data from anyone, including children.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new version will be posted on this page with a new effective date. Questions: <a href="mailto:cj.nasa@gmail.com">cj.nasa@gmail.com</a>.</p>
