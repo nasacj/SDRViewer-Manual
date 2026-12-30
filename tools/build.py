@@ -167,9 +167,9 @@ def build(lang):
         # Fragments name images and assets as on the root-language page.
         # A screenshot showing the app's own words is kept once per language, in
         # img/<lang>/; one with none (a map, a waterfall) is shared, in img/.
-        body = re.sub(r'src="img/([^"]+)"',
-                      lambda m: f'src="{base}img/{lang}/{m[1]}"'
-                      if os.path.exists(os.path.join(OUT, "img", lang, m[1])) else f'src="{base}img/{m[1]}"',
+        body = re.sub(r'(src|poster)="img/([^"]+)"',
+                      lambda m: f'{m[1]}="{base}img/{lang}/{m[2]}"'
+                      if os.path.exists(os.path.join(OUT, "img", lang, m[2])) else f'{m[1]}="{base}img/{m[2]}"',
                       body)
         body = body.replace('href="data/', f'href="{base}data/')
         page = TEMPLATE.format(version=version(), title=html.escape(title), summary=html.escape(summary), logo=LOGO, base=base,

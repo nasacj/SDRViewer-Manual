@@ -4,6 +4,10 @@
 
 <figure class="phone"><img class="shot" src="img/radio.png" alt="收音机页面：电台列表、当前频率、立体声指示和频谱"></figure>
 
+<h2 id="demo">演示视频</h2>
+<figure class="phone"><video class="shot" src="img/radio-demo.mp4" poster="img/radio-demo-poster.jpg" controls muted playsinline preload="metadata"></video>
+<figcaption>iPhone 连着树莓派上的 RTL-SDR（rtl_tcp），实时收本地的 FM 广播：按播放后频谱出来，切到 3D，再点电台卡片换台。53 秒，没有声音。</figcaption></figure>
+
 <h2>第一次使用：搜台</h2>
 <ol class="steps">
 <li><strong>刚打开时是空的</strong>第一次进入 收音机页面，电台列表里什么都没有，写着 <b>还没有电台</b>。点右上角的 <b>扫描</b> 开始搜台。
@@ -28,7 +32,7 @@
 
 <h2>3D 频谱</h2>
 <p>点频谱窗口角上的 <b>2D / 3D</b> 切到 3D：频谱变成一片从斜上方俯视的地形。每一帧频谱是地形的一排，最新的在最前面，越早的越往后、越暗；高度是信号强度，颜色也按强度从蓝、青、绿、黄到红，所以底噪是连绵的蓝色小山，电台是一道彩色的山脊。底边标着频率，红线和顶上的三角是正在收听的频率。</p>
-<div class="part"><img src="img/radio-3d.png" alt="3D 频谱：蓝色的底噪和 103.7 MHz 电台的彩色山脊"><div><b class="name">3D 频谱</b><p>103.7 MHz 的一段录音回放出来的样子。前面的山脊是刚收到的，往后是过去二十秒左右的历史。</p></div></div>
+<div class="part"><img src="img/radio-3d.png" alt="3D 频谱：蓝色的底噪和 103.7 MHz 电台的彩色山脊"><div><b class="name">3D 频谱</b><p>手机实时接收 101.7 MHz 的样子。前面的山脊是刚收到的，往后是过去二十秒左右的历史。</p></div></div>
 <p>上下拖动或捏合可以调节显示的电平范围，和 2D 时一样；低于这个范围的部分压成平地，拖高下限（或按 <b>CAL</b>），噪声就变平，只剩电台立着。在 3D 里点一下，按最前面一排的频率调谐。3D 只在收音机页面有：找弱信号、点着调台，2D 更好用。</p>
 
 <h2>设置</h2>

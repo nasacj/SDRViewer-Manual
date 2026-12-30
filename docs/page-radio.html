@@ -65,6 +65,10 @@
 
 <figure class="phone"><img class="shot" src="img/radio.png" alt="The Radio page: station list, frequency, stereo indicator and spectrum"></figure>
 
+<h2 id="demo">Demo video</h2>
+<figure class="phone"><video class="shot" src="img/radio-demo.mp4" poster="img/radio-demo-poster.jpg" controls muted playsinline preload="metadata"></video>
+<figcaption>An iPhone connected to an RTL-SDR on a Raspberry Pi (rtl_tcp), receiving local FM broadcasts live: press play and the spectrum appears, switch to 3D, then tap station cards to change station. 53 seconds, no sound.</figcaption></figure>
+
 <h2>The first time: scan</h2>
 <ol class="steps">
 <li><strong>It starts empty</strong>The first time you open the Radio page the station list has nothing in it and says <b>No stations yet</b>. Tap <b>Scan</b> at the top right.
@@ -89,7 +93,7 @@
 
 <h2>3D spectrum</h2>
 <p>Tap <b>2D / 3D</b> at the corner of the spectrum window for the 3D view: the spectrum becomes a landscape seen from above and in front. Each frame is one row of terrain, the newest at the front and older ones receding and dimming behind it; the height is the signal level, and so is the colour, from blue through cyan, green and yellow to red — the noise floor is rolling blue hills and a station is a coloured ridge. Frequencies run along the front edge, and the red line with the triangle above it is the frequency you are listening to.</p>
-<div class="part"><img src="img/radio-3d.png" alt="3D spectrum: blue noise and the coloured ridge of a station on 103.7 MHz"><div><b class="name">3D spectrum</b><p>A recording of 103.7 MHz played back. The ridge at the front has just arrived; behind it are the last twenty seconds or so.</p></div></div>
+<div class="part"><img src="img/radio-3d.png" alt="3D spectrum: blue noise and the coloured ridge of a station on 103.7 MHz"><div><b class="name">3D spectrum</b><p>Live reception of 101.7 MHz on the phone. The ridge at the front has just arrived; behind it are the last twenty seconds or so.</p></div></div>
 <p>Drag up and down or pinch to set the level range, just as in 2D; anything below the bottom of that range lies flat, so raising the floor (or <b>CAL</b>) flattens the noise and leaves only the stations standing. A tap in 3D tunes by the front row. 3D is on the Radio page only: for finding weak signals and tapping to tune, 2D works better.</p>
 
 <h2>Settings</h2>
